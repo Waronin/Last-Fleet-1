@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Mines_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 166fedafbc8803d418d439f706e1a2e7, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 5599359175640481864
+  m_TableData:
+  - m_Id: 880357376
+    m_Localized: Minenfeld legen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 922300416
+    m_Localized: Keine Minen an Bord.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 922300417
+    m_Localized: Der Minenleger hat keine Besatzung.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 922300418
+    m_Localized: Zeige eine Zone an, um ein Minenfeld zu legen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926494720
+    m_Localized: 'Minen: {count}/{capacity} (noch {fields:plural:{} Feld|{} Felder})'
+    m_Metadata:
+      m_Items:
+      - rid: 5599359175640481864
+  - m_Id: 930689024
+    m_Localized: 'Legt Minenfeld: {dropped}/{total}'
+    m_Metadata:
+      m_Items:
+      - rid: 5599359175640481864
+  - m_Id: 930689025
+    m_Localized: "Fliegt zum Nachladen zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930689026
+    m_Localized: 'Minenfeld platzieren: Linksklick schickt den Minenleger, Rechtsklick oder B bricht ab.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930689027
+    m_Localized: Minenfeld abgebrochen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930689028
+    m_Localized: '{ship} legt ein Feld aus {mines} Minen.'
+    m_Metadata:
+      m_Items:
+      - rid: 5599359175640481864
+  - m_Id: 930689029
+    m_Localized: '{ship}: Minenfeld gelegt.'
+    m_Metadata:
+      m_Items:
+      - rid: 5599359175640481864
+  - m_Id: 930689030
+    m_Localized: "{ship} hat keine Minen mehr und fliegt zum Nachladen zur\xFCck."
+    m_Metadata:
+      m_Items:
+      - rid: 5599359175640481864
+  - m_Id: 930689031
+    m_Localized: "{ship} hat {mines} Minen f\xFCr {metal:0} Metall nachgeladen."
+    m_Metadata:
+      m_Items:
+      - rid: 5599359175640481864
+  - m_Id: 930689032
+    m_Localized: "{ship} hat nur {mines} Minen f\xFCr {metal:0} Metall nachgeladen: zu wenig Metall."
+    m_Metadata:
+      m_Items:
+      - rid: 5599359175640481864
+  - m_Id: 930689033
+    m_Localized: Minentreffer
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5599359175640481864
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 926494720
+        - id: 930689024
+        - id: 930689028
+        - id: 930689029
+        - id: 930689030
+        - id: 930689031
+        - id: 930689032

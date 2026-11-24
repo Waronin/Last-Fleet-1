@@ -12,6 +12,7 @@
         "LastFleet.Exploration",
         "LastFleet.Shared",
         "LastFleet.TacticalWeapons",
+        "LastFleet.Mines",
         "LastFleet.Shared.Editor"
     ],
     "includePlatforms": [

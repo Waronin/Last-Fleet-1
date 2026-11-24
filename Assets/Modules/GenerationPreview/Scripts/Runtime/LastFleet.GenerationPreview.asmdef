@@ -20,6 +20,7 @@
         "LastFleet.Localization",
         "LastFleet.Shared",
         "LastFleet.TacticalWeapons",
+        "LastFleet.Mines",
         "LastFleet.Galaxy",
         "LastFleet.StarSystem",
         "LastFleet.Zones",

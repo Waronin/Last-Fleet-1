@@ -231,6 +231,12 @@ namespace LastFleet.Combat
         /// <summary>A weapon hit: the shield takes what it can, the rest goes to the hull.</summary>
         public void DealHit(ShipAgent attacker, ShipAgent target, float damage)
         {
+            DealHit(target, damage, CombatTexts.WeaponFireCause.Format(("attacker", attacker.DisplayName)));
+        }
+
+        /// <summary>A hit without a shooting ship, e.g. a mine: shield first, then hull, with its own cause of loss.</summary>
+        public void DealHit(ShipAgent target, float damage, GameText cause)
+        {
             if (target == null || !target.TryGetComponent(out ShipDurability durability))
             {
                 return;
@@ -239,7 +245,7 @@ namespace LastFleet.Combat
             float throughShield = target.TryGetComponent(out ShipShield shield) ? shield.Absorb(damage) : damage;
             if (throughShield > 0f)
             {
-                durability.ApplyDamage(throughShield, CombatTexts.WeaponFireCause.Format(("attacker", attacker.DisplayName)));
+                durability.ApplyDamage(throughShield, cause);
             }
         }
 

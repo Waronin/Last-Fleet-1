@@ -53,7 +53,7 @@ Scale: 1 unit = 100 m, a zone is 50 km (500 units) in radius.
 | Round speed | 150 units/s | instant | 150 units/s |
 | Attack run speed / break-off | 30 / 25 | 30 / 25 | – |
 | Self-defense when idle | on | off (hunts instead) | always fires (turrets) |
-| Hangar | – | – | 8 slots, 1 launch per second |
+| Hangar | – | – | 10 slots (2 × 4 fighters, 2 minelayers), 1 launch per second |
 | Wreck on destruction | 25 metal (1 salvage slot) | 25 metal (1 salvage slot) | 6 pieces × 150 metal |
 | Explosion size | 1.2 | 1.2 | 14 |
 | Obstacle / cover radius | – | – | 6 (liner 6.5, refinery 4.5) |
@@ -122,6 +122,8 @@ Newest first. Note the date, the setup, what happened and the version of the val
   never use ammunition, so no fighter has to be resupplied. Instead, warships get extra **tactical
   weapons** (for example **EMP missiles**), and only those use ammunition. The cruiser's EMP missile is
   built (see the TacticalWeapons module); stunned ships drift and hold their fire (`ShipAgent.Stun`).
+- **Minelayers** (decided 2026-11-24): the second small warship lays mine fields that only Pronin set
+  off; mines are ammunition reloaded from metal. See the Mines module.
 - **Hazards** (shards, gas, radiation) only hit the player's registry; the GDD wants them for both
   sides. Shields do not block hazards.
 - **Capture**: `TransferTo` exists, but what happens to ships docked in a captured carrier and to its

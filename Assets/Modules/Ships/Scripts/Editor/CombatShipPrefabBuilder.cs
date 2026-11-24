@@ -30,7 +30,8 @@ namespace LastFleet.Ships.Editor
         const float HalfZoneRangeUnits = 250f;
 
         const float CruiserHull = 3500f;
-        const int CruiserHangarCapacity = 8;
+        // Two fighter squads of four and a squad of two minelayers.
+        const int CruiserHangarCapacity = 10;
         const float CruiserObstacleRadius = 6f;
         const float CruiserTank = 4500f;
         const float CruiserFuelPerKlick = 1f;
@@ -440,7 +441,7 @@ namespace LastFleet.Ships.Editor
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static void AddShield(GameObject root, float maximum, float rechargePerSecond, float rechargeDelaySeconds)
+        internal static void AddShield(GameObject root, float maximum, float rechargePerSecond, float rechargeDelaySeconds)
         {
             ShipShield shield = root.AddComponent<ShipShield>();
             SerializedObject serialized = new SerializedObject(shield);

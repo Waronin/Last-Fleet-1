@@ -10,6 +10,7 @@ using LastFleet.Hud;
 using LastFleet.Inspection;
 using LastFleet.LateSignals;
 using LastFleet.Localization;
+using LastFleet.Mines;
 using LastFleet.Mining;
 using LastFleet.People;
 using LastFleet.Provisions;
@@ -67,6 +68,7 @@ namespace LastFleet.GenerationPreview
         const int HarvestersPerSquad = 3;
         const int ShuttlesPerSquad = 2;
         const int FightersPerSquad = 4;
+        const int MinelayersPerSquad = 2;
         const int MaximumRecentNotices = 4;
         const float DeveloperLightDamage = 25f;
         const float DeveloperHeavyDamage = 100f;
@@ -128,6 +130,9 @@ namespace LastFleet.GenerationPreview
         [Tooltip("Optional. EMP missiles of the warships: firing, building and their notices.")]
         [SerializeField] EmpService _emp;
         [SerializeField] EmpTargetingInput _empTargeting;
+        [Tooltip("Optional. Mine fields of the minelayers: placing, reloading and their notices.")]
+        [SerializeField] MineService _mines;
+        [SerializeField] MineFieldTargetingInput _mineTargeting;
         [Tooltip("Optional. Small ships fly home to refuel below their threshold; set in the ship window.")]
         [SerializeField] FuelReturnService _fuelReturn;
         [Tooltip("Optional. Fleet modules; their notices go into the notice feed.")]
@@ -142,6 +147,8 @@ namespace LastFleet.GenerationPreview
         [SerializeField] ShipAgent _shuttlePrefab;
         [SerializeField] ShipAgent _cruiserPrefab;
         [SerializeField] ShipAgent _fighterPrefab;
+        [Tooltip("Optional. A squad of them starts in the cruiser's hangar.")]
+        [SerializeField] ShipAgent _minelayerPrefab;
         [SerializeField, Min(1f)] float _pickRadiusPixels = 14f;
 
         readonly List<ShipAgent> _singleShip = new List<ShipAgent>(1);
@@ -238,6 +245,11 @@ namespace LastFleet.GenerationPreview
                 _emp.Notice += ShowNotice;
                 _empTargeting.Notice += ShowNotice;
             }
+            if (_mines != null && _mineTargeting != null)
+            {
+                _mines.Notice += ShowNotice;
+                _mineTargeting.Notice += ShowNotice;
+            }
             if (_fuelReturn != null)
             {
                 _fuelReturn.Notice += ShowNotice;
@@ -285,7 +297,8 @@ namespace LastFleet.GenerationPreview
             }
             _shipInspection ??= new ShipSelectionInspection(Selection, _shipRegistry, _hangarInput, _repairs,
                 _emp != null && _empTargeting != null ? new EmpInspection(_emp, _empTargeting) : null,
-                _fuelReturn != null ? new FuelReturnInspection(_fuelReturn) : null);
+                _fuelReturn != null ? new FuelReturnInspection(_fuelReturn) : null,
+                _mines != null && _mineTargeting != null ? new MineInspection(_mines, _mineTargeting) : null);
             _shipPanel.Show(_shipInspection);
         }
 
@@ -335,6 +348,11 @@ namespace LastFleet.GenerationPreview
             {
                 _emp.Notice -= ShowNotice;
                 _empTargeting.Notice -= ShowNotice;
+            }
+            if (_mines != null && _mineTargeting != null)
+            {
+                _mines.Notice -= ShowNotice;
+                _mineTargeting.Notice -= ShowNotice;
             }
             if (_fuelReturn != null)
             {
@@ -886,7 +904,7 @@ namespace LastFleet.GenerationPreview
         }
 
         /// <summary>
-        /// The military part of the starting fleet: a cruiser with two fighter squads in its hangar, at the
+        /// The military part of the starting fleet: a cruiser with two fighter squads and a minelayer squad in its hangar, at the
         /// jump point of the current system. With the prologue it jumps in during the raid.
         /// </summary>
         void BringInMilitary()
@@ -905,6 +923,10 @@ namespace LastFleet.GenerationPreview
             Hangar fighterHangar = cruiser.GetComponent<Hangar>();
             _shipRegistry.SpawnSquadDocked(_fighterPrefab, fighterHangar, FightersPerSquad);
             _shipRegistry.SpawnSquadDocked(_fighterPrefab, fighterHangar, FightersPerSquad);
+            if (_minelayerPrefab != null)
+            {
+                _shipRegistry.SpawnSquadDocked(_minelayerPrefab, fighterHangar, MinelayersPerSquad);
+            }
         }
 
         /// <summary>

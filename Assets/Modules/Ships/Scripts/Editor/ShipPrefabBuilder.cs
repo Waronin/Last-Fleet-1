@@ -124,6 +124,7 @@ namespace LastFleet.Ships.Editor
             LoadOrCreateShuttle();
             LoadOrCreateTanker();
             CombatShipPrefabBuilder.RebuildAll();
+            MinePrefabBuilder.RebuildAll();
         }
 
         public static ShipAgent LoadOrCreateHarvester()

@@ -30,13 +30,16 @@ namespace LastFleet.Inspection
         readonly TankerRefuelingInspection _refueling;
         readonly EmpInspection _emp;
         readonly FuelReturnInspection _fuelReturn;
+        readonly MineInspection _mines;
 
         /// <param name="repairs">Optional; without it the window offers no repairs.</param>
         /// <param name="emp">Optional; without it the window offers no tactical weapons.</param>
         /// <param name="fuelReturn">Optional; without it the window offers no automatic refueling.</param>
+        /// <param name="mines">Optional; without it the window offers no mine fields.</param>
         public ShipSelectionInspection(ShipSelection selection, ShipRegistry registry, HangarCommandInput hangarCommands, RepairService repairs,
-            EmpInspection emp, FuelReturnInspection fuelReturn)
+            EmpInspection emp, FuelReturnInspection fuelReturn, MineInspection mines)
         {
+            _mines = mines;
             _selection = selection;
             _registry = registry;
             _hangarCommands = hangarCommands;
@@ -99,6 +102,7 @@ namespace LastFleet.Inspection
             _refueling.CollectActions(_selection.Ships, actions);
             _repairs?.CollectActions(_selection.Ships, actions);
             _emp?.CollectActions(_selection.Ships, actions);
+            _mines?.CollectActions(_selection.Ships, actions);
             _fuelReturn?.CollectActions(_selection.Ships, actions);
             bool canForm = _selection.Count > 1 && sameClass;
             actions.Add(new InspectionAction(InspectionTexts.FormSquadAction, FormSquadHint, canForm, InspectionTexts.FormSquadNeedsOneClass, () =>
@@ -124,6 +128,7 @@ namespace LastFleet.Inspection
             lines.Add(Hull(ship));
             _repairs?.Describe(ship, lines);
             _emp?.Describe(ship, lines);
+            _mines?.Describe(ship, lines);
             _fuelReturn?.Describe(ship, lines);
             if (ship.TryGetComponent(out ShipShield shield))
             {

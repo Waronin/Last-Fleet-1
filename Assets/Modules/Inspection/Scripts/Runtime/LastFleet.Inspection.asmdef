@@ -11,6 +11,7 @@
         "LastFleet.Localization",
         "LastFleet.Shared",
         "LastFleet.TacticalWeapons",
+        "LastFleet.Mines",
         "LastFleet.Ships",
         "LastFleet.ShipControl",
         "LastFleet.Mining",

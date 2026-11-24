@@ -25,6 +25,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 166fedafbc8803d418d439f706e1a2e7
+    m_Address: Assets/Modules/Mines/Data/Localization/Mines Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1af454265c18ddf43ab3f48577837798
     m_Address: Assets/Modules/Ships/Data/Localization/Ships Shared Data.asset
     m_ReadOnly: 1

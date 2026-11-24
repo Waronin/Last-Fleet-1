@@ -10,6 +10,7 @@ using LastFleet.Galaxy;
 using LastFleet.Hud;
 using LastFleet.Inspection;
 using LastFleet.LateSignals;
+using LastFleet.Mines;
 using LastFleet.Mining;
 using LastFleet.People;
 using LastFleet.Provisions;
@@ -187,6 +188,13 @@ namespace LastFleet.GenerationPreview.Editor
             EmpTargetingInput empTargeting = shipsObject.AddComponent<EmpTargetingInput>();
             EditorAssetUtility.SetReferences(empTargeting, ("_camera", cameraRig.Camera), ("_commandInput", shipInput), ("_emp", emp),
                 ("_previewMaterial", TacticalWeaponPrefabBuilder.LoadOrCreateTargetingMaterial()));
+            MineService mines = shipsObject.AddComponent<MineService>();
+            EditorAssetUtility.SetReferences(mines, ("_fleet", shipRegistry), ("_pronin", proninRegistry), ("_combat", combat),
+                ("_minePrefab", MinePrefabBuilder.LoadOrCreateMine()), ("_fieldPrefab", MinePrefabBuilder.LoadOrCreateField()),
+                ("_explosionPrefab", CombatEffectsBuilder.LoadOrCreateExplosion()));
+            MineFieldTargetingInput mineTargeting = shipsObject.AddComponent<MineFieldTargetingInput>();
+            EditorAssetUtility.SetReferences(mineTargeting, ("_camera", cameraRig.Camera), ("_commandInput", shipInput), ("_mines", mines),
+                ("_previewMaterial", MinePrefabBuilder.LoadOrCreatePlacingMaterial()));
             // Stunned ships of both sides get a ring, so the player sees whom the EMP holds.
             StunMarkerView stunMarkers = shipsObject.AddComponent<StunMarkerView>();
             SerializedObject stunMarkerData = new SerializedObject(stunMarkers);
@@ -276,9 +284,10 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_environment", environment), ("_cameraRig", cameraRig), ("_shipRegistry", shipRegistry),
                 ("_shipInput", shipInput), ("_groupInput", groupInput), ("_hangarInput", hangarInput), ("_mining", mining),
                 ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_jumpStatus", jumpStatus), ("_inspection", inspection), ("_shipPanel", shipPanel), ("_quests", quests),
-                ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
+                ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_mines", mines), ("_mineTargeting", mineTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
                 ("_cruiserPrefab", CombatShipPrefabBuilder.LoadOrCreateCruiser()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateFighter()),
+                ("_minelayerPrefab", MinePrefabBuilder.LoadOrCreateMinelayer()),
                 ("_refineryPrefab", ShipPrefabBuilder.LoadOrCreateRefinery()),
                 ("_tankerPrefab", ShipPrefabBuilder.LoadOrCreateTanker()),
                 ("_linerPrefab", ShipPrefabBuilder.LoadOrCreateLiner()),
