@@ -54,6 +54,38 @@ namespace LastFleet.Ships.Tests
         }
 
         [Test]
+        public void ShortMove_ReportsTheThrusterPushTowardsTheDestination()
+        {
+            ShipMotion motion = new ShipMotion(Settings, Vector2.zero, 0f);
+            motion.SetDestination(new Vector2(10f, 0f));
+
+            motion.Step(StepSeconds);
+
+            Assert.AreEqual(1f, motion.ThrusterThrottle.magnitude, 1e-3f, "A ship at rest starts at full thrust.");
+            Assert.Greater(Vector2.Dot(motion.ThrusterThrottle.normalized, Vector2.right), 0.99f);
+
+            Simulate(motion);
+            Assert.AreEqual(Vector2.zero, motion.ThrusterThrottle, "Thrusters are off once the ship rests.");
+
+            motion.Drift(StepSeconds);
+            Assert.AreEqual(Vector2.zero, motion.ThrusterThrottle);
+        }
+
+        [Test]
+        public void Turning_ReportsTheTurnDirection()
+        {
+            ShipMotion motion = new ShipMotion(Settings, Vector2.zero, 0f);
+            motion.SetPreciseDestination(Vector2.zero, 1f, 90f);
+
+            motion.Step(StepSeconds);
+            Assert.AreEqual(1f, motion.TurnThrottle, 1e-3f, "Turning clockwise at full rate.");
+
+            motion.SetPreciseDestination(Vector2.zero, 1f, -90f);
+            motion.Step(StepSeconds);
+            Assert.AreEqual(-1f, motion.TurnThrottle, 1e-3f);
+        }
+
+        [Test]
         public void LongMove_TurnsBurnsFlipsAndBrakes()
         {
             ShipMotion motion = new ShipMotion(Settings, Vector2.zero, 0f);

@@ -110,6 +110,26 @@ namespace LastFleet.Ships
         public float Speed => IsDocked ? 0f : _motion.Speed;
         public bool MainDriveActive => !IsDocked && _motion.MainDriveActive;
         public bool ThrustersActive => !IsDocked && _motion.ThrustersActive;
+
+        /// <summary>
+        /// The thrusters' push in the ship's own space (+z ahead, +x to starboard) as a fraction of
+        /// their full acceleration, e.g. for the steam jets of the nozzles.
+        /// </summary>
+        public Vector3 LocalThrusterThrottle
+        {
+            get
+            {
+                if (IsDocked || _motion == null)
+                {
+                    return Vector3.zero;
+                }
+                Vector2 throttle = _motion.ThrusterThrottle;
+                return Quaternion.Euler(0f, -_motion.HeadingDegrees, 0f) * new Vector3(throttle.x, 0f, throttle.y);
+            }
+        }
+
+        /// <summary>How fast the ship turns, -1 to 1 of its turn rate; positive turns clockwise seen from above.</summary>
+        public float TurnThrottle => IsDocked || _motion == null ? 0f : _motion.TurnThrottle;
         public float HeadingDegrees => _motion.HeadingDegrees;
         public float JumpChargeRemainingSeconds { get; private set; }
         public int QueuedOrderCount => _orders.Count;

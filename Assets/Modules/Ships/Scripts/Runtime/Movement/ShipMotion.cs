@@ -74,6 +74,15 @@ namespace LastFleet.Ships
         public bool MainDriveActive { get; private set; }
         public bool ThrustersActive { get; private set; }
 
+        /// <summary>
+        /// The thrusters' push in the last step on the zone plane, as a fraction of their full
+        /// acceleration: length 0 when they are off, up to 1 at full burn.
+        /// </summary>
+        public Vector2 ThrusterThrottle { get; private set; }
+
+        /// <summary>How fast the ship turned in the last step, -1 to 1 of its turn rate; positive turns clockwise from above.</summary>
+        public float TurnThrottle { get; private set; }
+
         /// <summary>True once the last destination has been reached and the ship stopped.</summary>
         public bool HasArrived { get; private set; }
 
@@ -200,8 +209,7 @@ namespace LastFleet.Ships
         /// </summary>
         public void Drift(float deltaTime)
         {
-            MainDriveActive = false;
-            ThrustersActive = false;
+            ResetDriveState();
             if (deltaTime > 0f)
             {
                 Position += Velocity * deltaTime;
@@ -232,8 +240,7 @@ namespace LastFleet.Ships
                 return;
             }
 
-            MainDriveActive = false;
-            ThrustersActive = false;
+            ResetDriveState();
             if (!MainDriveAvailable && UsesMainDrive(Phase))
             {
                 Phase = ShipMotionPhase.Maneuvering;
@@ -266,6 +273,14 @@ namespace LastFleet.Ships
 
             Velocity = Vector2.ClampMagnitude(Velocity, _settings.MaximumSpeed);
             Position += Velocity * deltaTime;
+        }
+
+        void ResetDriveState()
+        {
+            MainDriveActive = false;
+            ThrustersActive = false;
+            ThrusterThrottle = Vector2.zero;
+            TurnThrottle = 0f;
         }
 
         void StepAligning(float deltaTime)
@@ -425,13 +440,25 @@ namespace LastFleet.Ships
         void ApplyThrusters(Vector2 desiredVelocity, float deltaTime)
         {
             Vector2 corrected = Vector2.MoveTowards(Velocity, desiredVelocity, _settings.ThrusterAcceleration * deltaTime);
-            ThrustersActive |= (corrected - Velocity).sqrMagnitude > 1e-8f;
+            Vector2 change = corrected - Velocity;
+            ThrustersActive |= change.sqrMagnitude > 1e-8f;
+            float fullChange = _settings.ThrusterAcceleration * deltaTime;
+            if (fullChange > 0f)
+            {
+                ThrusterThrottle = Vector2.ClampMagnitude(ThrusterThrottle + change / fullChange, 1f);
+            }
             Velocity = corrected;
         }
 
         void RotateTowards(float targetHeadingDegrees, float deltaTime)
         {
-            HeadingDegrees = Mathf.MoveTowardsAngle(HeadingDegrees, targetHeadingDegrees, _settings.TurnRateDegreesPerSecond * deltaTime);
+            float fullTurnDegrees = _settings.TurnRateDegreesPerSecond * deltaTime;
+            float previousHeadingDegrees = HeadingDegrees;
+            HeadingDegrees = Mathf.MoveTowardsAngle(HeadingDegrees, targetHeadingDegrees, fullTurnDegrees);
+            if (fullTurnDegrees > 0f)
+            {
+                TurnThrottle = Mathf.Clamp(Mathf.DeltaAngle(previousHeadingDegrees, HeadingDegrees) / fullTurnDegrees, -1f, 1f);
+            }
         }
 
         static bool UsesMainDrive(ShipMotionPhase phase)
