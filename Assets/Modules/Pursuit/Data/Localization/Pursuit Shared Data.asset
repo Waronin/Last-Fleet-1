@@ -51,6 +51,10 @@ MonoBehaviour:
     m_Key: notice.bomber-wave
     m_Metadata:
       m_Items: []
+  - m_Id: 10177809334480896
+    m_Key: notice.jammer-launched
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

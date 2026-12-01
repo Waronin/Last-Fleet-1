@@ -35,9 +35,11 @@ namespace LastFleet.Ships
         public Vector3 BayWorldPosition => _bay.position;
 
         /// <summary>
-        /// No launches while set, e.g. while the fleet charges its large jump; landing stays possible.
-        /// Launch requests are refused meanwhile, not saved for later. When the hold ends, docked ships
-        /// that still have orders launch to carry them out.
+        /// No automatic launches while set, e.g. while the fleet charges its large jump: ships that would
+        /// go back to work on their own stay in, so nobody is left behind by accident. Landing stays
+        /// possible, and the player can still launch ships on purpose (<see cref="LaunchByPlayer"/>).
+        /// Other launch requests are refused meanwhile, not saved for later. When the hold ends, docked
+        /// ships that still have orders launch to carry them out.
         /// </summary>
         public bool LaunchesHeld
         {
@@ -100,6 +102,16 @@ namespace LastFleet.Ships
             Slots.RequestLaunch(ship);
         }
 
+        /// <summary>The player launches a docked ship on purpose; this goes through a hold, e.g. for a last defense while the fleet charges its jump.</summary>
+        public void LaunchByPlayer(ShipAgent ship)
+        {
+            if (ship.IsDerelict)
+            {
+                return;
+            }
+            Slots.RequestLaunch(ship);
+        }
+
         /// <summary>
         /// Drops the launch queue and the orders of every docked ship, e.g. after a fleet jump: their
         /// targets lay in the old system.
@@ -128,7 +140,8 @@ namespace LastFleet.Ships
 
         void Update()
         {
-            bool canLaunch = Carrier.Zone != null && Carrier.Activity != ShipActivity.ChargingJump && !LaunchesHeld;
+            // A hold empties the queue and refuses other requests, so whatever is queued meanwhile was launched by the player.
+            bool canLaunch = Carrier.Zone != null && Carrier.Activity != ShipActivity.ChargingJump;
             ShipAgent launching = Slots.Tick(Time.deltaTime, canLaunch);
             if (launching != null)
             {

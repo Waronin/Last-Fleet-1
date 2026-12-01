@@ -160,6 +160,10 @@ MonoBehaviour:
     m_Localized: Pronin Bomber
     m_Metadata:
       m_Items: []
+  - m_Id: 12491176434806784
+    m_Localized: Pronin Jammer
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

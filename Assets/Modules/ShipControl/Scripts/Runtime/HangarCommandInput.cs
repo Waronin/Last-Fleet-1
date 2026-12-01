@@ -80,11 +80,14 @@ namespace LastFleet.ShipControl
             LaunchShips(_commandInput.Selection.Ships);
         }
 
-        /// <summary>Queues the docked ones among the given ships for launch.</summary>
+        /// <summary>
+        /// Queues the docked ones among the given ships for launch. This also works while the fleet charges
+        /// its jump, as a last defense; ships still outside when it jumps stay behind, so that gets a warning.
+        /// </summary>
         public void LaunchShips(IReadOnlyList<ShipAgent> ships)
         {
             int launching = 0;
-            int held = 0;
+            int duringJumpCharge = 0;
             foreach (ShipAgent ship in ships)
             {
                 if (!ship.IsDocked)
@@ -93,20 +96,16 @@ namespace LastFleet.ShipControl
                 }
                 if (ship.DockedIn.LaunchesHeld)
                 {
-                    held++;
-                    continue;
+                    duringJumpCharge++;
                 }
-                ship.DockedIn.RequestLaunch(ship);
+                ship.DockedIn.LaunchByPlayer(ship);
                 launching++;
             }
 
-            if (held > 0)
+            Notice?.Invoke(launching > 0 ? ShipControlTexts.Launching.Format(("count", launching)) : ShipControlTexts.NoDockedShipsSelected);
+            if (duringJumpCharge > 0)
             {
-                Notice?.Invoke(ShipControlTexts.LaunchesHeld.Format(("count", held)));
-            }
-            if (launching > 0 || held == 0)
-            {
-                Notice?.Invoke(launching > 0 ? ShipControlTexts.Launching.Format(("count", launching)) : ShipControlTexts.NoDockedShipsSelected);
+                Notice?.Invoke(ShipControlTexts.LaunchDuringJumpCharge.Format(("count", duringJumpCharge)));
             }
         }
     }

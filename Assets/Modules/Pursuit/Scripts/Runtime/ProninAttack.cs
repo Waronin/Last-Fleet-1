@@ -13,7 +13,8 @@ namespace LastFleet.Pursuit
     /// The Pronin attack when the pursuit countdown runs out: a carrier arrives in a random zone of
     /// the system and launches a wave of fighters that each go for a random ship of the fleet; more
     /// waves follow while it lives; from a later jump of the run on, those waves also bring bombers
-    /// (<see cref="BomberWaveRules"/>). After the strike delay it hunts the fleet through the system: it
+    /// (<see cref="BomberWaveRules"/>), and later still the first wave brings a jump jammer
+    /// (<see cref="JammerWaveRules"/>). After the strike delay it hunts the fleet through the system: it
     /// jumps to the zone with the most of the fleet's capital ships, also to where they are jumping,
     /// and joins in with its guns. A new or stopped countdown ends the attack's control of the carrier.
     /// </summary>
@@ -43,6 +44,9 @@ namespace LastFleet.Pursuit
         [SerializeField, Min(0)] int _bombersPerWave = 1;
         [Tooltip("Waves bring no more bombers while this many of the carrier's bombers are alive.")]
         [SerializeField, Min(0)] int _maximumBombers = 2;
+        [SerializeField] ShipAgent _jammerPrefab;
+        [Tooltip("From this fleet jump of the run on, the first wave brings one jump jammer; the prologue's jump counts.")]
+        [SerializeField, Min(0)] int _jammerFirstJump = 4;
 
         readonly List<int> _capitalShipZones = new List<int>();
         readonly List<ShipAgent> _fighters = new List<ShipAgent>();
@@ -58,9 +62,9 @@ namespace LastFleet.Pursuit
         void Awake()
         {
             if (_pursuit == null || _zoneWorld == null || _fleet == null || _pronin == null || _carrierPrefab == null || _fighterPrefab == null ||
-                _bomberPrefab == null)
+                _bomberPrefab == null || _jammerPrefab == null)
             {
-                Debug.LogError("ProninAttack needs the pursuit clock, the zone world, both ship registries and the carrier, fighter and bomber prefabs.", this);
+                Debug.LogError("ProninAttack needs the pursuit clock, the zone world, both ship registries and the carrier, fighter, bomber and jammer prefabs.", this);
                 enabled = false;
                 return;
             }
@@ -145,8 +149,20 @@ namespace LastFleet.Pursuit
             _bombers.RemoveAll(bomber => bomber == null);
             int bombers = BomberWaveRules.BombersToLaunch(_waveNumber, _pursuit.JumpsThisRun, _bombers.Count, _bomberFirstJump, _bomberFirstWave,
                 _bombersPerWave, _maximumBombers);
-            bombers = Math.Min(bombers, FreeHangarSlots());
-            int fighters = Math.Min(_fightersPerWave, Math.Min(_maximumFighters - _fighters.Count, FreeHangarSlots() - bombers));
+            int jammers = Math.Min(JammerWaveRules.JammersToLaunch(_waveNumber, _pursuit.JumpsThisRun, _jammerFirstJump), FreeHangarSlots());
+            bombers = Math.Min(bombers, FreeHangarSlots() - jammers);
+            int fighters = Math.Min(_fightersPerWave, Math.Min(_maximumFighters - _fighters.Count, FreeHangarSlots() - jammers - bombers));
+
+            // The jammer leaves first, so it does not wait behind the whole wave.
+            if (jammers > 0)
+            {
+                Squad jammerSquad = _pronin.SpawnSquadDocked(_jammerPrefab, _hangar, jammers);
+                foreach (ShipAgent jammer in jammerSquad.Members)
+                {
+                    _hangar.RequestLaunch(jammer);
+                    Notice?.Invoke(PursuitTexts.JammerLaunched.Format(("ship", _carrier.DisplayName)));
+                }
+            }
 
             if (fighters > 0)
             {

@@ -15,6 +15,17 @@ namespace LastFleet.FleetJump
         /// <summary>{system}, {remaining}</summary>
         public static readonly GameTextKey ChargingStatus = new GameTextKey(Table, "status.charging");
 
+        /// <summary>{source}</summary>
+        public static readonly GameTextKey JammedStatus = new GameTextKey(Table, "status.jammed");
+
+        /// <summary>{count}</summary>
+        public static readonly GameTextKey ShipsOutsideStatus = new GameTextKey(Table, "status.ships-outside");
+
+        /// <summary>{source}</summary>
+        public static readonly GameTextKey Jammed = new GameTextKey(Table, "notice.jammed");
+
+        public static readonly GameTextKey JamLifted = new GameTextKey(Table, "notice.jam-lifted");
+
         public static readonly GameTextKey CancelButton = new GameTextKey(Table, "button.cancel");
         public static readonly GameTextKey ConfirmButton = new GameTextKey(Table, "button.confirm");
 

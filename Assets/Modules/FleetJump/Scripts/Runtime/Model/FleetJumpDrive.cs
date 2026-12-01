@@ -81,6 +81,24 @@ namespace LastFleet.FleetJump
         /// <summary>Lets time pass; returns true in the step in which a charge completes.</summary>
         public bool Advance(float deltaSeconds)
         {
+            return Advance(deltaSeconds, false);
+        }
+
+        /// <summary>
+        /// The same, but a paused charge (e.g. jammed) keeps what it has and waits; the cooldown runs on
+        /// regardless.
+        /// </summary>
+        public bool Advance(float deltaSeconds, bool isChargePaused)
+        {
+            if (isChargePaused && State == FleetJumpState.Charging)
+            {
+                if (deltaSeconds < 0f)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(deltaSeconds), "Time cannot run backwards.");
+                }
+                return false;
+            }
+
             if (deltaSeconds < 0f)
             {
                 throw new ArgumentOutOfRangeException(nameof(deltaSeconds), "Time cannot run backwards.");

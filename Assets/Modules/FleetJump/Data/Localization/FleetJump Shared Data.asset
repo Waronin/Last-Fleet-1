@@ -91,6 +91,22 @@ MonoBehaviour:
     m_Key: cause.left-behind
     m_Metadata:
       m_Items: []
+  - m_Id: 10154178734796800
+    m_Key: status.jammed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10154178743185408
+    m_Key: status.ships-outside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10154178743185409
+    m_Key: notice.jammed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10154178743185410
+    m_Key: notice.jam-lifted
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

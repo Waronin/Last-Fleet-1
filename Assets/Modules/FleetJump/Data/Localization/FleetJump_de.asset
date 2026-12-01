@@ -105,6 +105,25 @@ MonoBehaviour:
     m_Localized: "Zur\xFCcklassen beim Sprung"
     m_Metadata:
       m_Items: []
+  - m_Id: 10154178734796800
+    m_Localized: "Gest\xF6rt durch {source}, das Aufladen wartet"
+    m_Metadata:
+      m_Items:
+      - rid: 5599358707687751756
+  - m_Id: 10154178743185408
+    m_Localized: "{count:plural:1 kleines Schiff ist|{} kleine Schiffe sind} drau\xDFen und {count:plural:bleibt|bleiben} zur\xFCck"
+    m_Metadata:
+      m_Items:
+      - rid: 5599358707687751756
+  - m_Id: 10154178743185409
+    m_Localized: "{source} st\xF6rt unseren Sprungantrieb! Solange ein Kapitalschiff in seinem Ring ist, k\xF6nnen wir nicht springen."
+    m_Metadata:
+      m_Items:
+      - rid: 5599358707687751756
+  - m_Id: 10154178743185410
+    m_Localized: Unser Sprungantrieb ist wieder frei.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -123,3 +142,6 @@ MonoBehaviour:
         - id: 855191562
         - id: 855191563
         - id: 855191566
+        - id: 10154178734796800
+        - id: 10154178743185408
+        - id: 10154178743185409

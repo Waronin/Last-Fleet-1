@@ -105,6 +105,25 @@ MonoBehaviour:
     m_Localized: being left behind at the jump
     m_Metadata:
       m_Items: []
+  - m_Id: 10154178734796800
+    m_Localized: Jammed by {source}, the charge waits
+    m_Metadata:
+      m_Items:
+      - rid: 5599358707687751757
+  - m_Id: 10154178743185408
+    m_Localized: '{count:plural:1 small ship is|{} small ships are} outside and will stay behind'
+    m_Metadata:
+      m_Items:
+      - rid: 5599358707687751757
+  - m_Id: 10154178743185409
+    m_Localized: '{source} is jamming our jump drive! We cannot jump while a capital ship is inside its ring.'
+    m_Metadata:
+      m_Items:
+      - rid: 5599358707687751757
+  - m_Id: 10154178743185410
+    m_Localized: Our jump drive is free again.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -123,3 +142,6 @@ MonoBehaviour:
         - id: 855191562
         - id: 855191563
         - id: 855191566
+        - id: 10154178734796800
+        - id: 10154178743185408
+        - id: 10154178743185409

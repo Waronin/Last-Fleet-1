@@ -151,6 +151,10 @@ MonoBehaviour:
     m_Key: class.ProninBomber
     m_Metadata:
       m_Items: []
+  - m_Id: 12491176434806784
+    m_Key: class.ProninJammer
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

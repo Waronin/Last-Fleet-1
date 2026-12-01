@@ -144,6 +144,11 @@ namespace LastFleet.Mines
                 {
                     Notice?.Invoke(ReasonText(result));
                 }
+                else if (PlayerLaunches.LaunchHeldShipsWithOrders(new[] { _layer.Ship }) > 0)
+                {
+                    // Laying a field is a launch on purpose, also while the fleet charges its jump.
+                    Notice?.Invoke(ShipControlTexts.LaunchDuringJumpCharge.Format(("count", 1)));
+                }
                 EndTargeting();
             }
         }

@@ -104,6 +104,19 @@ namespace LastFleet.Ships.Tests
         }
 
         [Test]
+        public void Hangar_LaunchesWhatThePlayerLaunches_AlsoWhileHeld()
+        {
+            Hangar hangar = CreateHangar();
+            ShipAgent ship = CreateShip();
+            hangar.TryDock(ship);
+            hangar.LaunchesHeld = true;
+
+            // E.g. a last defense while the fleet charges its jump.
+            hangar.LaunchByPlayer(ship);
+            Assert.AreEqual(1, hangar.LaunchQueueCount);
+        }
+
+        [Test]
         public void Bay_IgnoresLaunchRequestsOfShipsNotDocked()
         {
             HangarBay bay = new HangarBay(4, LaunchInterval);

@@ -78,5 +78,24 @@ namespace LastFleet.FleetJump.Tests
             Assert.Throws<ArgumentOutOfRangeException>(() => Create().Advance(-1f));
             Assert.Throws<ArgumentOutOfRangeException>(() => Create().TryStartCharge(-1));
         }
+
+        [Test]
+        public void PausedCharge_KeepsItsProgress_AndGoesOnAfterwards()
+        {
+            FleetJumpDrive drive = Create(cooldown: 0f);
+            drive.TryStartCharge(4);
+            Assert.IsFalse(drive.Advance(20f));
+            Assert.IsFalse(drive.Advance(60f, true));
+            Assert.AreEqual(10f, drive.ChargeRemainingSeconds, 1e-4f);
+            Assert.IsTrue(drive.Advance(10f, false));
+        }
+
+        [Test]
+        public void Pausing_DoesNotHoldTheCooldown()
+        {
+            FleetJumpDrive drive = Create(cooldown: 300f);
+            drive.Advance(300f, true);
+            Assert.AreEqual(FleetJumpState.Ready, drive.State);
+        }
     }
 }

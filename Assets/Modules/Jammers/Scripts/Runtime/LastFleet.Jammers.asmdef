@@ -1,0 +1,22 @@
+{
+    "name": "LastFleet.Jammers",
+    "rootNamespace": "LastFleet.Jammers",
+    "references": [
+        "LastFleet.Shared",
+        "LastFleet.Ships",
+        "LastFleet.Zones",
+        "LastFleet.Space",
+        "LastFleet.StarSystem",
+        "LastFleet.FleetJump",
+        "LastFleet.Pursuit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -30,6 +30,9 @@ namespace LastFleet.Pursuit
         /// <summary>{ship}, {count}</summary>
         public static readonly GameTextKey BomberWave = new GameTextKey(Table, "notice.bomber-wave");
 
+        /// <summary>{ship}</summary>
+        public static readonly GameTextKey JammerLaunched = new GameTextKey(Table, "notice.jammer-launched");
+
         /// <summary>{ship}, {zone}</summary>
         public static readonly GameTextKey CarrierStrike = new GameTextKey(Table, "notice.carrier-strike");
     }

@@ -21,8 +21,8 @@ step during a run. Agreed with the designer on 2026-12-01 after a design discuss
 
 Rejected or postponed on the way: a bomber that also fires at small ships in range (less readable), a
 torpedo that cannot be shot down (the player could do nothing once it flies). Kept for later enemy types:
-plasma clouds that deny an area ("no escape"), passive jump-drive jammers that must be destroyed before the
-fleet can jump (needs a way out, so a run cannot lock up when no fighter is left), and a plasma cutter that
+plasma clouds that deny an area ("no escape"), passive jump-drive jammers (built since as the third type, see
+the Jammers module), and a plasma cutter that
 latches onto a capital ship's hull.
 
 ## Decisions

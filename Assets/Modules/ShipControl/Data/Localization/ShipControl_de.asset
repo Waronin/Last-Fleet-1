@@ -66,11 +66,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 6743102046643421297
-  - m_Id: 2346506719408128
-    m_Localized: "{count:plural:1 Schiff kann|{} Schiffe k\xF6nnen} nicht starten, solange der Sprungantrieb l\xE4dt."
-    m_Metadata:
-      m_Items:
-      - rid: 6743102046643421297
   - m_Id: 5481333559734272
     m_Localized: 'Auto-Tanken: {percent:cond:>0?unter {} %|aus}'
     m_Metadata:
@@ -108,6 +103,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 6743102046643421297
+  - m_Id: 12491174434123776
+    m_Localized: "{count:plural:1 Schiff startet|{} Schiffe starten}, w\xE4hrend der Sprungantrieb l\xE4dt. Rechtzeitig zur\xFCckholen, sonst {count:plural:bleibt es|bleiben sie} zur\xFCck!"
+    m_Metadata:
+      m_Items:
+      - rid: 6743102046643421297
   references:
     version: 2
     RefIds:
@@ -123,9 +123,9 @@ MonoBehaviour:
         - id: 343486467
         - id: 343486469
         - id: 2346400846786560
-        - id: 2346506719408128
         - id: 5481333559734272
         - id: 5481333589094400
         - id: 5481333589094403
         - id: 5481333589094404
         - id: 5481333589094405
+        - id: 12491174434123776

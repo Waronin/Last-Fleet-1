@@ -9,6 +9,7 @@ using LastFleet.FleetModules;
 using LastFleet.Galaxy;
 using LastFleet.Hud;
 using LastFleet.Inspection;
+using LastFleet.Jammers;
 using LastFleet.LateSignals;
 using LastFleet.Mines;
 using LastFleet.Mining;
@@ -231,12 +232,16 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_fleet", shipRegistry), ("_pronin", proninRegistry),
                 ("_carrierPrefab", CombatShipPrefabBuilder.LoadOrCreateProninCarrier()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateProninFighter()),
-                ("_bomberPrefab", BomberPrefabBuilder.LoadOrCreateBomber()));
+                ("_bomberPrefab", BomberPrefabBuilder.LoadOrCreateBomber()),
+                ("_jammerPrefab", JammerPrefabBuilder.LoadOrCreateJammer()));
             ThreatIndicator threatIndicator = supplyBarObject.AddComponent<ThreatIndicator>();
             EditorAssetUtility.SetReferences(threatIndicator, ("_pursuit", pursuit), ("_shipInput", shipInput));
 
             FleetJumpService fleetJump = pursuitObject.AddComponent<FleetJumpService>();
             EditorAssetUtility.SetReferences(fleetJump, ("_fleet", shipRegistry));
+            JammerService jammers = pursuitObject.AddComponent<JammerService>();
+            EditorAssetUtility.SetReferences(jammers, ("_fleet", shipRegistry), ("_pronin", proninRegistry), ("_zoneWorld", zoneWorld),
+                ("_fleetJump", fleetJump));
             JumpStatusIndicator jumpStatus = supplyBarObject.AddComponent<JumpStatusIndicator>();
             EditorAssetUtility.SetReferences(jumpStatus, ("_fleetJump", fleetJump), ("_shipInput", shipInput));
             FleetJumpDialog jumpDialog = supplyBarObject.AddComponent<FleetJumpDialog>();
@@ -311,7 +316,8 @@ namespace LastFleet.GenerationPreview.Editor
             DeveloperRaidInput raid = previewObject.AddComponent<DeveloperRaidInput>();
             EditorAssetUtility.SetReferences(raid, ("_controller", preview), ("_pronin", proninRegistry),
                 ("_proninFighterPrefab", CombatShipPrefabBuilder.LoadOrCreateProninFighter()),
-                ("_proninBomberPrefab", BomberPrefabBuilder.LoadOrCreateBomber()));
+                ("_proninBomberPrefab", BomberPrefabBuilder.LoadOrCreateBomber()),
+                ("_proninJammerPrefab", JammerPrefabBuilder.LoadOrCreateJammer()));
             SuccessToasts successToasts = supplyBarObject.AddComponent<SuccessToasts>();
             SuccessToastSources successSources = previewObject.AddComponent<SuccessToastSources>();
             EditorAssetUtility.SetReferences(successSources, ("_toasts", successToasts), ("_population", population), ("_combat", combat),

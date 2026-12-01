@@ -217,6 +217,17 @@ namespace LastFleet.ShipControl
                 return;
             }
 
+            IssueContextCommand(pointer, shift);
+            // A command is a launch on purpose, also while the fleet charges its jump.
+            int launched = PlayerLaunches.LaunchHeldShipsWithOrders(_selection.Ships);
+            if (launched > 0)
+            {
+                Notice?.Invoke(ShipControlTexts.LaunchDuringJumpCharge.Format(("count", launched)));
+            }
+        }
+
+        void IssueContextCommand(Vector2 pointer, bool shift)
+        {
             // Context command (GDD): right click on an enemy attacks it, a small ship without crew gets one
             // person from a selected ship, selected fighters on another of our
             // ships escort it (or its squad), on a deposit sends harvesters mining or scouts scanning, on an

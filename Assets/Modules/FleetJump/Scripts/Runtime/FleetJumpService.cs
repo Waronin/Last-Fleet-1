@@ -9,9 +9,11 @@ namespace LastFleet.FleetJump
 {
     /// <summary>
     /// The fleet's large jump to another star system (GDD: The jump). It plans a jump to a system in
-    /// range, charges the drive after the player's confirmation (no launches meanwhile, landing still
-    /// works) and then carries it out: every capital ship pays from its own tank, ships that cannot
-    /// pay and small ships outside a hangar of a jumping ship are lost. Placing the fleet in the new
+    /// range, charges the drive after the player's confirmation and then carries it out: every capital
+    /// ship pays from its own tank, ships that cannot pay and small ships outside a hangar of a jumping
+    /// ship are lost. While it charges, hangars launch nothing on their own, but the player may launch
+    /// ships as a last defense and must get them back in time. Interference such as a Pronin jammer
+    /// (<see cref="IFleetJumpInterference"/>) pauses the charge until it is gone. Placing the fleet in the new
     /// system is up to whoever owns the run, through <see cref="Jumped"/>; it then calls
     /// <see cref="ArrivedIn"/>, which starts the drive's cooldown.
     /// </summary>
@@ -21,9 +23,36 @@ namespace LastFleet.FleetJump
         [SerializeField] ShipRegistry _fleet;
 
         readonly List<ShipAgent> _jumpers = new List<ShipAgent>();
+        readonly List<IFleetJumpInterference> _interferences = new List<IFleetJumpInterference>();
         GalaxyLayout _galaxy;
         FleetJumpDrive _drive;
         GameText _holdReason;
+        int _smallShipsOutsideFrame = -1;
+        int _smallShipsOutside;
+
+        /// <summary>Who interferes with the jump right now, e.g. a Pronin jammer; null without interference.</summary>
+        public GameText InterferenceSource { get; private set; }
+
+        /// <summary>
+        /// While the drive charges: how many small ships would stay behind if it jumped now, because they are
+        /// not in a hangar of a jumping ship. 0 otherwise.
+        /// </summary>
+        public int SmallShipsLeftBehindIfJumpingNow
+        {
+            get
+            {
+                if (Drive == null || _drive.State != FleetJumpState.Charging)
+                {
+                    return 0;
+                }
+                if (_smallShipsOutsideFrame != Time.frameCount)
+                {
+                    _smallShipsOutsideFrame = Time.frameCount;
+                    _smallShipsOutside = Plan(_drive.TargetSystemIndex).SmallShipsLeftBehind.Count;
+                }
+                return _smallShipsOutside;
+            }
+        }
 
         /// <summary>The drive, or null before the fleet arrived anywhere.</summary>
         public FleetJumpDrive Drive => _galaxy != null ? _drive : null;
@@ -76,6 +105,19 @@ namespace LastFleet.FleetJump
         public void SetHold(GameText reason)
         {
             _holdReason = reason;
+        }
+
+        public void RegisterInterference(IFleetJumpInterference interference)
+        {
+            if (interference != null && !_interferences.Contains(interference))
+            {
+                _interferences.Add(interference);
+            }
+        }
+
+        public void UnregisterInterference(IFleetJumpInterference interference)
+        {
+            _interferences.Remove(interference);
         }
 
         /// <summary>Ends a running cooldown at once, e.g. when the prologue lets the fleet jump.</summary>
@@ -187,6 +229,10 @@ namespace LastFleet.FleetJump
             HoldLaunches(true);
             Notice?.Invoke(FleetJumpTexts.ChargeStarted.Format(("system", _galaxy.Systems[targetSystemIndex].Name),
                 ("remaining", ClockFormat.MinutesSeconds(_drive.ChargeRemainingSeconds))));
+            if (InterferenceSource != null)
+            {
+                Notice?.Invoke(FleetJumpTexts.Jammed.Format(("source", InterferenceSource)));
+            }
             return true;
         }
 
@@ -209,15 +255,38 @@ namespace LastFleet.FleetJump
 
         void Update()
         {
+            UpdateInterference();
             Advance(Time.deltaTime);
         }
 
         void Advance(float deltaSeconds)
         {
-            if (Drive != null && _drive.Advance(deltaSeconds))
+            if (Drive != null && _drive.Advance(deltaSeconds, InterferenceSource != null))
             {
                 Execute(_drive.TargetSystemIndex);
             }
+        }
+
+        /// <summary>Looks for interference and tells the player when it starts or stops, also before a charge, as a warning.</summary>
+        void UpdateInterference()
+        {
+            GameText source = null;
+            foreach (IFleetJumpInterference interference in _interferences)
+            {
+                if (interference.TryGetInterference(out source))
+                {
+                    break;
+                }
+                source = null;
+            }
+
+            bool wasJammed = InterferenceSource != null;
+            InterferenceSource = source;
+            if (Drive == null || wasJammed == (source != null))
+            {
+                return;
+            }
+            Notice?.Invoke(source != null ? FleetJumpTexts.Jammed.Format(("source", source)) : FleetJumpTexts.JamLifted);
         }
 
         /// <summary>The charge is complete; plans again, since tanks and hangars changed while it charged.</summary>

@@ -63,6 +63,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5599358707687751751
+  - m_Id: 10177809334480896
+    m_Localized: '{ship} is launching a jump jammer! While it is near our capital ships, we cannot jump.'
+    m_Metadata:
+      m_Items:
+      - rid: 5599358707687751751
   references:
     version: 2
     RefIds:
@@ -79,3 +84,4 @@ MonoBehaviour:
         - id: 1161375746
         - id: 14790461829120
         - id: 10163583828176896
+        - id: 10177809334480896
