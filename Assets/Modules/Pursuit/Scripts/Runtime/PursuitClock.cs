@@ -42,7 +42,10 @@ namespace LastFleet.Pursuit
             }
         }
 
-        /// <summary>Starts the countdown on an arrival; the jump count lets later systems bring more of the enemy.</summary>
+        /// <summary>
+        /// Starts the countdown on an arrival. The jump count makes later systems harder: a shorter countdown
+        /// and more of the enemy. When the countdown is shorter than in the last system, the notice says so.
+        /// </summary>
         public void Begin(int jumpsThisRun)
         {
             if (jumpsThisRun < 0)
@@ -51,8 +54,12 @@ namespace LastFleet.Pursuit
             }
             JumpsThisRun = jumpsThisRun;
             Reset?.Invoke();
-            Countdown = new PursuitCountdown(_settings);
-            Notice?.Invoke(PursuitTexts.CountdownStarted.Format(("remaining", ClockFormat.MinutesSeconds(Countdown.SecondsUntilArrival))));
+            Countdown = new PursuitCountdown(_settings, jumpsThisRun);
+            string remaining = ClockFormat.MinutesSeconds(Countdown.SecondsUntilArrival);
+            float shorterSeconds = jumpsThisRun > 0 ? _settings.ArrivalSecondsAfter(jumpsThisRun - 1) - Countdown.ArrivalSeconds : 0f;
+            Notice?.Invoke(shorterSeconds > 0f
+                ? PursuitTexts.CountdownShortened.Format(("remaining", remaining), ("shorter", Mathf.RoundToInt(shorterSeconds)))
+                : PursuitTexts.CountdownStarted.Format(("remaining", remaining)));
         }
 
         public void Stop()

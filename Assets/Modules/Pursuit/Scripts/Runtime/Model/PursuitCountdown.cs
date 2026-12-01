@@ -12,13 +12,18 @@ namespace LastFleet.Pursuit
     }
 
     /// <summary>
-    /// Countdown to the Pronin's arrival in the current system (GDD: game loop, early warning): one
-    /// fixed time, with a warning shortly before it runs out. Plain time in, phase out: time
-    /// compression later only feeds it more seconds.
+    /// Countdown to the Pronin's arrival in the current system (GDD: game loop, early warning): its time
+    /// gets shorter with every fleet jump of the run (<see cref="PursuitSettings.ArrivalSecondsAfter"/>),
+    /// with a warning shortly before it runs out. Plain time in, phase out: time compression later only
+    /// feeds it more seconds.
     /// </summary>
     public sealed class PursuitCountdown
     {
-        public PursuitCountdown(PursuitSettings settings)
+        public PursuitCountdown(PursuitSettings settings) : this(settings, 0)
+        {
+        }
+
+        public PursuitCountdown(PursuitSettings settings, int jumpsThisRun)
         {
             if (settings == null)
             {
@@ -26,7 +31,7 @@ namespace LastFleet.Pursuit
             }
             settings.Validate();
 
-            ArrivalSeconds = settings.ArrivalSeconds;
+            ArrivalSeconds = settings.ArrivalSecondsAfter(jumpsThisRun);
             WarningSeconds = Math.Max(0f, ArrivalSeconds - settings.WarningLeadSeconds);
             Phase = PhaseAt(0f);
         }

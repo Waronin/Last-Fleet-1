@@ -18,6 +18,9 @@ namespace LastFleet.Pursuit
         /// <summary>{remaining}</summary>
         public static readonly GameTextKey CountdownStarted = new GameTextKey(Table, "notice.countdown-started");
 
+        /// <summary>{remaining}, {shorter} in whole seconds</summary>
+        public static readonly GameTextKey CountdownShortened = new GameTextKey(Table, "notice.countdown-shortened");
+
         /// <summary>{remaining}</summary>
         public static readonly GameTextKey WarningIssued = new GameTextKey(Table, "notice.warning");
 

@@ -55,6 +55,10 @@ MonoBehaviour:
     m_Key: notice.jammer-launched
     m_Metadata:
       m_Items: []
+  - m_Id: 10191467657637888
+    m_Key: notice.countdown-shortened
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

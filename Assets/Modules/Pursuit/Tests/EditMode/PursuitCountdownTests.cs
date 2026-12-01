@@ -50,6 +50,35 @@ namespace LastFleet.Pursuit.Tests
         }
 
         [Test]
+        public void EveryJump_Takes33SecondsOff_DownTo8Minutes36()
+        {
+            PursuitSettings settings = new PursuitSettings();
+            Assert.AreEqual(780f, settings.ArrivalSecondsAfter(0), 1e-3f);
+            Assert.AreEqual(747f, settings.ArrivalSecondsAfter(1), 1e-3f);
+            Assert.AreEqual(615f, settings.ArrivalSecondsAfter(5), 1e-3f, "The finale with the prologue: 10:15.");
+            Assert.AreEqual(516f, settings.ArrivalSecondsAfter(8), 1e-3f, "8:36 after the 8th jump.");
+            Assert.AreEqual(516f, settings.ArrivalSecondsAfter(20), 1e-3f, "It never gets shorter.");
+        }
+
+        [Test]
+        public void Countdown_UsesTheTimeForTheJumpCount()
+        {
+            PursuitCountdown countdown = new PursuitCountdown(new PursuitSettings(), 2);
+            Assert.AreEqual(714f, countdown.SecondsUntilArrival, 1e-3f);
+            Assert.AreEqual(684f, countdown.WarningSeconds, 1e-3f);
+        }
+
+        [Test]
+        public void Minimum_NeverMakesTheFirstCountdownLonger()
+        {
+            PursuitSettings settings = new PursuitSettings(300f, 30f, 30f, 60f, 33f, 516f);
+            Assert.AreEqual(300f, settings.ArrivalSecondsAfter(0), 1e-3f);
+            Assert.AreEqual(300f, settings.ArrivalSecondsAfter(3), 1e-3f);
+            Assert.Throws<ArgumentOutOfRangeException>(() => settings.ArrivalSecondsAfter(-1));
+            Assert.Throws<ArgumentException>(() => new PursuitSettings(780f, 30f, 30f, 60f, -1f, 516f).Validate());
+        }
+
+        [Test]
         public void NegativeTime_IsRejected()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => Create().Advance(-1f));
