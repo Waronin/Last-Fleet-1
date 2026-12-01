@@ -27,6 +27,9 @@ namespace LastFleet.Pursuit
         /// <summary>{ship}, {count}</summary>
         public static readonly GameTextKey CarrierWave = new GameTextKey(Table, "notice.carrier-wave");
 
+        /// <summary>{ship}, {count}</summary>
+        public static readonly GameTextKey BomberWave = new GameTextKey(Table, "notice.bomber-wave");
+
         /// <summary>{ship}, {zone}</summary>
         public static readonly GameTextKey CarrierStrike = new GameTextKey(Table, "notice.carrier-strike");
     }

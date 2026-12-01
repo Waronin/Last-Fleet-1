@@ -58,6 +58,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5599358707687751752
+  - m_Id: 10163583828176896
+    m_Localized: '{ship} startet {count:plural:einen Bomber|{} Bomber} gegen unsere Kapitalschiffe!'
+    m_Metadata:
+      m_Items:
+      - rid: 5599358707687751752
   references:
     version: 2
     RefIds:
@@ -73,3 +78,4 @@ MonoBehaviour:
         - id: 6593948758016
         - id: 1161375746
         - id: 14790461829120
+        - id: 10163583828176896

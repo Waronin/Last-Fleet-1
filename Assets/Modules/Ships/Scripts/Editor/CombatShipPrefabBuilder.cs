@@ -184,8 +184,9 @@ namespace LastFleet.Ships.Editor
             ShipPrefabBuilder.AddCapitalWreckage(root, CruiserObstacleRadius);
             ShipPrefabBuilder.AddFuel(root, CruiserTank, CruiserFuelPerKlick, CruiserFuelPerAU);
             // Many light guns: they hold fighters off rather than chase them (GDD: capital ships fire automatically).
+            // They are also the fleet's point defense: Pronin torpedoes in range are shot down first.
             AddWeapons(root, new WeaponSettings(HalfZoneRangeUnits, 3f, 0.15f, 0.6f, 0.05f,
-                roundsPerBurst: 8, secondsBetweenBursts: 2.5f, firingArcDegrees: 360f, projectileSpeedUnitsPerSecond: 150f));
+                roundsPerBurst: 8, secondsBetweenBursts: 2.5f, firingArcDegrees: 360f, projectileSpeedUnitsPerSecond: 150f), pointDefense: true);
             AddProjectileView(root, turretMuzzles, 0.14f, 4f, 0.5f);
             ShipPrefabBuilder.AddPresentation(root, engineGlow, trail, bracket, 36f, 1f);
             CombatEffectsBuilder.AddHitFeedback(root, 0f, 0.6f);
@@ -425,10 +426,11 @@ namespace LastFleet.Ships.Editor
         }
 
         /// <summary>Adds weapons with the given balance values; the settings type validates them first.</summary>
-        static void AddWeapons(GameObject root, WeaponSettings settings)
+        static void AddWeapons(GameObject root, WeaponSettings settings, bool pointDefense = false)
         {
             ShipWeapons weapons = root.AddComponent<ShipWeapons>();
             SerializedObject serialized = new SerializedObject(weapons);
+            EditorAssetUtility.FindProperty(serialized, "_pointDefense").boolValue = pointDefense;
             EditorAssetUtility.FindProperty(serialized, "_weapon._rangeUnits").floatValue = settings.RangeUnits;
             EditorAssetUtility.FindProperty(serialized, "_weapon._damagePerHit").floatValue = settings.DamagePerHit;
             EditorAssetUtility.FindProperty(serialized, "_weapon._secondsBetweenShots").floatValue = settings.SecondsBetweenShots;

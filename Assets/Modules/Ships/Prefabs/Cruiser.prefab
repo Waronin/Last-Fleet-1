@@ -5053,6 +5053,7 @@ MonoBehaviour:
     _longHitChance: 0.05
     _firingArcDegrees: 360
     _projectileSpeedUnitsPerSecond: 150
+  _pointDefense: 1
 --- !u!114 &2926674477707529869
 MonoBehaviour:
   m_ObjectHideFlags: 0

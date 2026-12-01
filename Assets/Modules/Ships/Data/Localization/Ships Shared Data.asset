@@ -147,6 +147,10 @@ MonoBehaviour:
     m_Key: class.Minelayer
     m_Metadata:
       m_Items: []
+  - m_Id: 12476950924308480
+    m_Key: class.ProninBomber
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

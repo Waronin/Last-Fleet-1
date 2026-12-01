@@ -57,11 +57,13 @@ namespace LastFleet.Combat
         void OnEnable()
         {
             _weapons.Fired += OnFired;
+            _weapons.FiredAtInterceptable += OnFiredAtInterceptable;
         }
 
         void OnDisable()
         {
             _weapons.Fired -= OnFired;
+            _weapons.FiredAtInterceptable -= OnFiredAtInterceptable;
             // A ship that lands mid-burst must not leave its rounds hanging in the zone.
             foreach (Streak streak in _streaks)
             {
@@ -94,10 +96,20 @@ namespace LastFleet.Combat
 
         void OnFired(ShipAgent target, bool hit)
         {
+            Shoot(ShotAim.Point(target, hit, _missOffsetUnits), hit);
+        }
+
+        void OnFiredAtInterceptable(Vector3 targetWorldPosition, bool hit)
+        {
+            Shoot(ShotAim.Point(targetWorldPosition, hit, _missOffsetUnits), hit);
+        }
+
+        void Shoot(Vector3 aimPoint, bool hit)
+        {
             Transform muzzle = _muzzles[_nextMuzzle];
             _nextMuzzle = (_nextMuzzle + 1) % _muzzles.Length;
             Vector3 origin = muzzle.position;
-            Vector3 toAim = ShotAim.Point(target, hit, _missOffsetUnits) - origin;
+            Vector3 toAim = aimPoint - origin;
             if (toAim.sqrMagnitude < 1e-6f)
             {
                 return;

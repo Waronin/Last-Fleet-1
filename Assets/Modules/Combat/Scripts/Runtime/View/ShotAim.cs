@@ -8,7 +8,12 @@ namespace LastFleet.Combat
     {
         public static Vector3 Point(ShipAgent target, bool hit, float missOffsetUnits)
         {
-            Vector3 point = target.WorldPosition;
+            return Point(target.WorldPosition, hit, missOffsetUnits);
+        }
+
+        /// <summary>The same for a target that is no ship, e.g. a torpedo shot at by point defense.</summary>
+        public static Vector3 Point(Vector3 point, bool hit, float missOffsetUnits)
+        {
             if (hit)
             {
                 return point;

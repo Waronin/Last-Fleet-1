@@ -27,8 +27,10 @@ GDD references: *Kampf*, *Kleine Schiffe*, *Kapitalschiffe*, *Der Feind*, *Resso
 | `DestructionView` + `ExplosionEffect` | Combat/View | Explosion (fireball, shock ring, debris) in the zone where a ship is destroyed. Prefab: `Combat/Prefabs/Explosion`. |
 | `ShipWreckage` | Ships | On destruction the ship leaves a wreck: a `ResourceDeposit` of shape `Wreck` and resource `Metal`, added to the zone's run state. Harvesters salvage it with their normal mining loop and deliver the metal to the refinery. |
 | `CombatShipPrefabBuilder` + `CombatEffectsBuilder` | Ships/Editor | Build Cruiser, Fighter, ProninFighter and the explosion; all balance values below live there. |
-| `DeveloperRaidInput` | GenerationPreview | **P** drops 3 Pronin fighters into the viewed zone. |
-| `PursuitClock` + `ProninAttack` | Pursuit | Countdown (13 min) per system arrival. When it runs out, a Pronin carrier appears in a random zone (not the one with most of our capital ships) and launches 6 fighters that hunt random targets (`HuntTargetChoice.Random`: small or capital ships), then another wave every 60 s up to 12 living fighters (`CarrierSchedule`). After 30 s the carrier hunts: every 2 s it checks the zone with the most of our capital ships (counting ships still jumping there), jumps after them, stops 120 units short and fires its beams; it closes in again when they move away inside the zone. **T** skips the countdown 1 min ahead. |
+| `DeveloperRaidInput` | GenerationPreview | **P** drops 3 Pronin fighters into the viewed zone, **O** a Pronin bomber. |
+| `IInterceptable` + point defense | Combat | Things in flight that are no ships (the bomber's plasma torpedoes) register with `CombatService`; weapons with `_pointDefense` (the cruiser's turrets) fire at the nearest hostile one in range before any ship. See the Bombers module. |
+| `ICombatParticipant` | Combat | Ship components of other modules (the bomber's `BomberAttack`) get the combat service when their ship joins a side. |
+| `PursuitClock` + `ProninAttack` | Pursuit | Countdown (13 min) per system arrival. When it runs out, a Pronin carrier appears in a random zone (not the one with most of our capital ships) and launches 6 fighters that hunt random targets (`HuntTargetChoice.Random`: small or capital ships), then another wave every 60 s up to 12 living fighters (`CarrierSchedule`). After 30 s the carrier hunts: every 2 s it checks the zone with the most of our capital ships (counting ships still jumping there), jumps after them, stops 120 units short and fires its beams; it closes in again when they move away inside the zone. From the 2nd fleet jump of the run on, every wave from the second brings a bomber, at most 2 living (`BomberWaveRules`, `PursuitClock.JumpsThisRun`). **T** skips the countdown 1 min ahead. |
 
 Controls: right click on an enemy attacks it with the selected ships. Right click with fighters selected
 on another of our ships makes them escort it, or its squad, spread evenly around it. Fighters without
@@ -124,6 +126,14 @@ Newest first. Note the date, the setup, what happened and the version of the val
   built (see the TacticalWeapons module); stunned ships drift and hold their fire (`ShipAgent.Stun`).
 - **Minelayers** (decided 2026-11-24): the second small warship lays mine fields that only Pronin set
   off; mines are ammunition reloaded from metal. See the Mines module.
+- **Pronin bombers and point defense** (decided 2026-12-01): the second Pronin small warship flies straight
+  at the fleet's capital ships and fires slow plasma torpedoes that can be shot down. The cruiser's turrets
+  are point defense and take torpedoes in range first, the **only exception** to "no target priorities for
+  capital ships"; fighters never fire at torpedoes. See the Bombers module.
+- **Enemy types step by step** (decided 2026-12-01): a new Pronin type every 2 fleet jumps of a run. The
+  bomber is the first. Candidates for later types: plasma clouds that deny an area, passive jump-drive
+  jammers that must be destroyed before the fleet can jump (needs a way out so a run cannot lock up), and a
+  plasma cutter that latches onto a capital ship's hull.
 - **Hazards** (shards, gas, radiation) only hit the player's registry; the GDD wants them for both
   sides. Shields do not block hazards.
 - **Capture**: `TransferTo` exists, but what happens to ships docked in a captured carrier and to its

@@ -23,6 +23,7 @@ namespace LastFleet.Combat
         readonly List<FighterCombat> _escorts = new List<FighterCombat>();
         readonly List<ShipAgent> _candidates = new List<ShipAgent>();
         readonly List<ShipRegistry> _sides = new List<ShipRegistry>();
+        readonly List<IInterceptable> _interceptables = new List<IInterceptable>();
 
         /// <summary>Short feedback for the player, e.g. when an enemy is shot down.</summary>
         public event Action<GameText> Notice;
@@ -102,6 +103,88 @@ namespace LastFleet.Combat
         public bool HasLineOfFire(ShipAgent shooter, ShipAgent target)
         {
             return _obstacles == null || !_obstacles.IsLineBlocked(shooter, target);
+        }
+
+        /// <summary>Whether an obstacle of the zone lies on the line between two points, apart from the two given sources.</summary>
+        public bool IsLineBlocked(ZoneView zone, Vector3 fromWorld, Vector3 toWorld, object ignoredSource, object otherIgnoredSource)
+        {
+            if (_obstacles == null || zone == null)
+            {
+                return false;
+            }
+            return ObstacleAvoidance.IsLineBlocked(ObstacleField.PlanePosition(zone, fromWorld), ObstacleField.PlanePosition(zone, toWorld),
+                _obstacles.In(zone), ignoredSource, otherIgnoredSource);
+        }
+
+        /// <summary>Something point defense can shoot down starts to fly, e.g. a torpedo.</summary>
+        public void RegisterInterceptable(IInterceptable interceptable)
+        {
+            if (interceptable != null && !_interceptables.Contains(interceptable))
+            {
+                _interceptables.Add(interceptable);
+            }
+        }
+
+        public void UnregisterInterceptable(IInterceptable interceptable)
+        {
+            _interceptables.Remove(interceptable);
+        }
+
+        /// <summary>
+        /// What the ship's point defense shoots at: the nearest hostile interceptable in its zone within the
+        /// distance, or null. Point defense needs no free line of fire; it fires along the hull.
+        /// </summary>
+        public IInterceptable FindNearestInterceptable(ShipAgent ship, float maximumDistanceUnits)
+        {
+            IInterceptable nearest = null;
+            float bestDistanceSquared = maximumDistanceUnits * maximumDistanceUnits;
+            ZoneView zone = ship.Zone;
+            foreach (IInterceptable candidate in _interceptables)
+            {
+                if (candidate.IsGone || candidate.Zone != zone || !FactionRelations.AreHostile(ship.Allegiance, candidate.Allegiance))
+                {
+                    continue;
+                }
+                Vector3 offset = candidate.WorldPosition - ship.WorldPosition;
+                float distanceSquared = offset.x * offset.x + offset.z * offset.z;
+                if (distanceSquared <= bestDistanceSquared)
+                {
+                    bestDistanceSquared = distanceSquared;
+                    nearest = candidate;
+                }
+            }
+            return nearest;
+        }
+
+        /// <summary>
+        /// The fleet's capital ship nearest to the hunter by travel across the system, e.g. for a bomber, or
+        /// null. Stranded hulks are never picked: bombers go for the fleet.
+        /// </summary>
+        public ShipAgent FindNearestFleetCapitalShip(ShipAgent hunter)
+        {
+            if (!FactionRelations.AreHostile(hunter.Allegiance, _fleet.Allegiance))
+            {
+                return null;
+            }
+
+            ShipAgent best = null;
+            float bestCost = float.PositiveInfinity;
+            foreach (ShipAgent candidate in _fleet.Ships)
+            {
+                if (!candidate.IsCapital || candidate.IsDocked || candidate.Zone == null)
+                {
+                    continue;
+                }
+                ZoneView zone = candidate.Zone;
+                Vector3 local = zone.transform.InverseTransformPoint(candidate.WorldPosition);
+                float travel = ShipAvailability.TravelCost(hunter, zone.Record.PointOfInterestIndex, zone.Record.PointOfInterest.PositionAU, local);
+                if (travel < bestCost)
+                {
+                    bestCost = travel;
+                    best = candidate;
+                }
+            }
+            return best;
         }
 
         /// <summary>The nearest enemy flying in the ship's zone within the distance, in cover or not, or null.</summary>
@@ -408,6 +491,10 @@ namespace LastFleet.Combat
             if (ship.TryGetComponent(out AutonomousHunting hunting))
             {
                 hunting.Initialize(this);
+            }
+            foreach (ICombatParticipant participant in ship.GetComponents<ICombatParticipant>())
+            {
+                participant.Initialize(this);
             }
         }
 

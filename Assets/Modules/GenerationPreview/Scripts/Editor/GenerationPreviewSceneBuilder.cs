@@ -230,7 +230,8 @@ namespace LastFleet.GenerationPreview.Editor
             EditorAssetUtility.SetReferences(proninAttack, ("_pursuit", pursuit), ("_zoneWorld", zoneWorld),
                 ("_fleet", shipRegistry), ("_pronin", proninRegistry),
                 ("_carrierPrefab", CombatShipPrefabBuilder.LoadOrCreateProninCarrier()),
-                ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateProninFighter()));
+                ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateProninFighter()),
+                ("_bomberPrefab", BomberPrefabBuilder.LoadOrCreateBomber()));
             ThreatIndicator threatIndicator = supplyBarObject.AddComponent<ThreatIndicator>();
             EditorAssetUtility.SetReferences(threatIndicator, ("_pursuit", pursuit), ("_shipInput", shipInput));
 
@@ -309,7 +310,8 @@ namespace LastFleet.GenerationPreview.Editor
             EditorAssetUtility.SetReferences(overlay, ("_controller", preview));
             DeveloperRaidInput raid = previewObject.AddComponent<DeveloperRaidInput>();
             EditorAssetUtility.SetReferences(raid, ("_controller", preview), ("_pronin", proninRegistry),
-                ("_proninFighterPrefab", CombatShipPrefabBuilder.LoadOrCreateProninFighter()));
+                ("_proninFighterPrefab", CombatShipPrefabBuilder.LoadOrCreateProninFighter()),
+                ("_proninBomberPrefab", BomberPrefabBuilder.LoadOrCreateBomber()));
             SuccessToasts successToasts = supplyBarObject.AddComponent<SuccessToasts>();
             SuccessToastSources successSources = previewObject.AddComponent<SuccessToastSources>();
             EditorAssetUtility.SetReferences(successSources, ("_toasts", successToasts), ("_population", population), ("_combat", combat),

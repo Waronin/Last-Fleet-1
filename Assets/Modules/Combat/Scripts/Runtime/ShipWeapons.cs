@@ -13,19 +13,25 @@ namespace LastFleet.Combat
     /// rock, a station or a capital ship. A hit is rolled when the shot is fired and lands
     /// when its round arrives; how a shot looks is up to a view such as <see cref="ProjectileShotView"/>.
     /// Rounds still in flight are lost when the ship lands or is destroyed. A stunned ship does not fire.
+    /// Point-defense weapons (the cruiser's turrets) shoot down hostile torpedoes in range before they
+    /// fire at any ship, the focus target included.
     /// </summary>
     [RequireComponent(typeof(ShipAgent))]
     public sealed class ShipWeapons : MonoBehaviour
     {
         [SerializeField] WeaponSettings _weapon = new WeaponSettings();
+        [Tooltip("Point defense: hostile torpedoes in range are shot down first, before any ship.")]
+        [SerializeField] bool _pointDefense;
 
         readonly List<(ShipAgent Target, float SecondsLeft)> _hitsInFlight = new List<(ShipAgent Target, float SecondsLeft)>();
+        readonly List<(IInterceptable Target, float SecondsLeft)> _interceptsInFlight = new List<(IInterceptable Target, float SecondsLeft)>();
         ShipAgent _ship;
         CombatService _combat;
         WeaponCycle _cycle;
 
         public float RangeUnits => _weapon.RangeUnits;
         public float ProjectileSpeedUnitsPerSecond => _weapon.ProjectileSpeedUnitsPerSecond;
+        public bool IsPointDefense => _pointDefense;
 
         /// <summary>The ship the weapons prefer, e.g. the target of an attack order; may be null.</summary>
         public ShipAgent FocusTarget { get; private set; }
@@ -35,6 +41,9 @@ namespace LastFleet.Combat
 
         /// <summary>A shot was fired at the target; true if it will hit.</summary>
         public event Action<ShipAgent, bool> Fired;
+
+        /// <summary>A point-defense shot was fired at something in flight at this world position; true if it will hit.</summary>
+        public event Action<Vector3, bool> FiredAtInterceptable;
 
         WeaponCycle Cycle => _cycle ??= new WeaponCycle(_weapon);
 
@@ -46,6 +55,7 @@ namespace LastFleet.Combat
         void OnDisable()
         {
             _hitsInFlight.Clear();
+            _interceptsInFlight.Clear();
         }
 
         public void Initialize(CombatService combat)
@@ -63,8 +73,13 @@ namespace LastFleet.Combat
             float deltaTime = Time.deltaTime;
             Cycle.Tick(deltaTime);
             LandHits(deltaTime);
+            LandIntercepts(deltaTime);
             // A stunned ship holds its fire; rounds already flying still land.
             if (_combat == null || _ship.IsDocked || _ship.IsDerelict || _ship.IsStunned || !Cycle.IsReady)
+            {
+                return;
+            }
+            if (_pointDefense && TryFireAtInterceptable())
             {
                 return;
             }
@@ -107,6 +122,51 @@ namespace LastFleet.Combat
                 if (_combat != null && CombatService.IsHostileInZone(_ship, target))
                 {
                     _combat.DealHit(_ship, target, _weapon.DamagePerHit);
+                }
+            }
+        }
+
+        /// <summary>Fires at the nearest hostile torpedo in range, if any; true if a shot went at one.</summary>
+        bool TryFireAtInterceptable()
+        {
+            IInterceptable target = _combat.FindNearestInterceptable(_ship, RangeUnits);
+            if (target == null)
+            {
+                return false;
+            }
+
+            Vector3 offset = target.WorldPosition - _ship.WorldPosition;
+            float distance = new Vector2(offset.x, offset.z).magnitude;
+            ShotResult result = Cycle.TryFire(distance, UnityEngine.Random.value);
+            if (result == ShotResult.NotFired)
+            {
+                return false;
+            }
+            CurrentTarget = null;
+            FiredAtInterceptable?.Invoke(target.WorldPosition, result == ShotResult.Hit);
+            if (result == ShotResult.Hit)
+            {
+                _interceptsInFlight.Add((target, _weapon.FlightSeconds(distance)));
+            }
+            return true;
+        }
+
+        /// <summary>Deals the damage of point-defense rounds that arrived; a torpedo that is gone meanwhile is spared.</summary>
+        void LandIntercepts(float deltaTime)
+        {
+            for (int i = _interceptsInFlight.Count - 1; i >= 0; i--)
+            {
+                (IInterceptable target, float secondsLeft) = _interceptsInFlight[i];
+                secondsLeft -= deltaTime;
+                if (secondsLeft > 0f)
+                {
+                    _interceptsInFlight[i] = (target, secondsLeft);
+                    continue;
+                }
+                _interceptsInFlight.RemoveAt(i);
+                if (!target.IsGone)
+                {
+                    target.TakeInterceptHit(_weapon.DamagePerHit);
                 }
             }
         }

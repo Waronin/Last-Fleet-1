@@ -163,6 +163,8 @@ namespace LastFleet.GenerationPreview
         // False while the prologue is offered or played: no countdown, no late signals, no quests yet.
         bool _isGameLoopRunning;
         bool _hasMilitaryJoined;
+        // Fleet jumps between systems in this run, the prologue's included; later systems bring more of the enemy.
+        int _jumpsThisRun;
 
         public GenerationPreviewMode Mode { get; private set; }
         public int GalaxySeed => _galaxySeed;
@@ -713,6 +715,7 @@ namespace LastFleet.GenerationPreview
             }
             _isGameLoopRunning = !offersPrologue;
             _hasMilitaryJoined = false;
+            _jumpsThisRun = 0;
             _pursuit.Stop();
             _fleetJump.SetHold(offersPrologue ? PrologueTexts.JumpHeld : null);
 
@@ -745,7 +748,7 @@ namespace LastFleet.GenerationPreview
             _quests.StartChains(OpeningChains(), CurrentSystem.SystemIndex);
             _quests.SystemEntered(CurrentSystem);
             RefreshQuestMarkers();
-            _pursuit.Begin();
+            _pursuit.Begin(_jumpsThisRun);
             _lateSignals.Listen(CurrentSystem);
         }
 
@@ -829,6 +832,7 @@ namespace LastFleet.GenerationPreview
 
         void OnFleetJumped(int systemIndex, IReadOnlyList<ShipAgent> jumpers)
         {
+            _jumpsThisRun++;
             // The prologue ends with the first jump; the game loop and the quests start in the target system.
             if (_prologue != null && _prologue.CompleteOnFleetJump())
             {
@@ -897,7 +901,7 @@ namespace LastFleet.GenerationPreview
             // During the prologue there is no countdown and nothing comes in late.
             if (_isGameLoopRunning)
             {
-                _pursuit.Begin();
+                _pursuit.Begin(_jumpsThisRun);
                 _lateSignals.Listen(system);
             }
             _fleetJump.ArrivedIn(Galaxy, systemIndex);

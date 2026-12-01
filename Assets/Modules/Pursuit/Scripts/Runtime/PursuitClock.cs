@@ -18,6 +18,9 @@ namespace LastFleet.Pursuit
 
         public PursuitSettings Settings => _settings;
 
+        /// <summary>Fleet jumps between systems since the run started, as given to the last <see cref="Begin"/>.</summary>
+        public int JumpsThisRun { get; private set; }
+
         public event Action<GameText> Notice;
 
         /// <summary>The countdown ran out: the enemy found the fleet.</summary>
@@ -39,8 +42,14 @@ namespace LastFleet.Pursuit
             }
         }
 
-        public void Begin()
+        /// <summary>Starts the countdown on an arrival; the jump count lets later systems bring more of the enemy.</summary>
+        public void Begin(int jumpsThisRun)
         {
+            if (jumpsThisRun < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(jumpsThisRun), "The jump count must not be negative.");
+            }
+            JumpsThisRun = jumpsThisRun;
             Reset?.Invoke();
             Countdown = new PursuitCountdown(_settings);
             Notice?.Invoke(PursuitTexts.CountdownStarted.Format(("remaining", ClockFormat.MinutesSeconds(Countdown.SecondsUntilArrival))));
