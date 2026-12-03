@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudContextMenu.uss" />
+    <ui:VisualElement name="context-menu" class="context-menu">
+        <ui:VisualElement class="context-menu__head">
+            <ui:VisualElement class="context-menu__title-row">
+                <ui:Label name="context-title" class="context-menu__title" />
+                <ui:VisualElement class="hud-spacer" />
+                <ui:Label name="context-close-hint" class="hud-muted" text="Esc" />
+            </ui:VisualElement>
+            <ui:VisualElement name="context-lines" />
+        </ui:VisualElement>
+        <ui:VisualElement name="context-verbs" class="context-menu__verbs" />
+    </ui:VisualElement>
+</ui:UXML>

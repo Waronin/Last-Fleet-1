@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using LastFleet.Exploration;
 using LastFleet.Mining;
 using LastFleet.Shared.Text;
+using LastFleet.ShipControl;
 using LastFleet.Ships;
 using LastFleet.Zones;
 
@@ -55,14 +56,16 @@ namespace LastFleet.Inspection
         public void CollectActions(List<InspectionAction> actions)
         {
             actions.Clear();
+            ContextCommand rightClick = ContextCommandRules.ForDeposit(_selectedShips(), _deposit);
             bool scanActive = _scouting.TryGetActiveScan(_deposit, out ShipScanner _);
             GameText scanBlocked = _deposit.IsScanned ? InspectionTexts.AlreadyScanned : scanActive ? InspectionTexts.ScanAlreadyAssigned : null;
             actions.Add(new InspectionAction(InspectionTexts.ScanAction, null, scanBlocked == null, scanBlocked,
-                () => _scouting.RequestScan(_zone, _deposit) ? InspectionTexts.ScanRequested : ExplorationTexts.NoShipToScan));
+                () => _scouting.RequestScan(_zone, _deposit) ? InspectionTexts.ScanRequested : ExplorationTexts.NoShipToScan,
+                rightClick == ContextCommand.Scan));
 
             int freeSlots = _mining.Claims.FreeSlotCount(_deposit);
             GameText mineBlocked = _deposit.IsDepleted ? InspectionTexts.DepositDepleted : freeSlots == 0 ? InspectionTexts.AllSlotsTaken : null;
-            actions.Add(new InspectionAction(InspectionTexts.MineAction, InspectionTexts.RightClickHint, mineBlocked == null, mineBlocked, Mine));
+            actions.Add(new InspectionAction(InspectionTexts.MineAction, null, mineBlocked == null, mineBlocked, Mine, rightClick == ContextCommand.Mine));
         }
 
         /// <summary>Information lines for a deposit; hidden values stay hidden until it is scanned.</summary>

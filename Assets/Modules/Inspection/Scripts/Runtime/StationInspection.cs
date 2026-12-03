@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using LastFleet.Exploration;
 using LastFleet.Shared.Text;
+using LastFleet.ShipControl;
 using LastFleet.Ships;
 using LastFleet.Stations;
 using LastFleet.StrandedShips;
@@ -74,16 +75,18 @@ namespace LastFleet.Inspection
         public void CollectActions(List<InspectionAction> actions)
         {
             actions.Clear();
+            ContextCommand rightClick = ContextCommandRules.ForStation(_selectedShips(), _station);
             bool scanActive = _scouting.TryGetActiveScan(_station, out ShipScanner _);
             GameText scanBlocked = _station.IsScanned ? InspectionTexts.AlreadyScanned : scanActive ? InspectionTexts.ScanAlreadyAssigned : null;
-            actions.Add(new InspectionAction(InspectionTexts.ScanAction, InspectionTexts.RightClickHint, scanBlocked == null, scanBlocked,
-                () => _scouting.RequestScan(_zone, _station) ? InspectionTexts.ScanRequested : ExplorationTexts.NoShipToScan));
+            actions.Add(new InspectionAction(InspectionTexts.ScanAction, null, scanBlocked == null, scanBlocked,
+                () => _scouting.RequestScan(_zone, _station) ? InspectionTexts.ScanRequested : ExplorationTexts.NoShipToScan,
+                rightClick == ContextCommand.Scan));
 
             GameText hailBlocked = _station.IsHailed && !_station.HasContactToTalkTo ? InspectionTexts.AlreadyHailed : !HasShipInZone() ? InspectionTexts.NoShipInRadioRange : null;
             actions.Add(new InspectionAction(InspectionTexts.HailAction, null, hailBlocked == null, hailBlocked, Hail));
 
             GameText dockBlocked = _docking.FreePortCount(_station) == 0 ? StationTexts.AllPortsTaken : null;
-            actions.Add(new InspectionAction(StationTexts.DockAction, InspectionTexts.RightClickHint, dockBlocked == null, dockBlocked, Dock));
+            actions.Add(new InspectionAction(StationTexts.DockAction, null, dockBlocked == null, dockBlocked, Dock, rightClick == ContextCommand.Dock));
 
             _search.CollectDockedShips(_station, _docked);
             GameText searchBlocked = _docked.Count == 0 ? StationTexts.SearchNeedsDockedShip

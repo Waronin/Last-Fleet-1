@@ -25,14 +25,19 @@ namespace LastFleet.Inspection
     /// <summary>An interaction offered for a target. Execute returns feedback for the player, or null.</summary>
     public readonly struct InspectionAction
     {
-        public InspectionAction(GameText label, GameText shortcutHint, bool isEnabled, GameText disabledReason, Func<GameText> execute)
+        public InspectionAction(GameText label, GameText shortcutHint, bool isEnabled, GameText disabledReason, Func<GameText> execute,
+            bool isRightClickCommand = false)
         {
             Label = label;
             ShortcutHint = shortcutHint;
             IsEnabled = isEnabled;
             DisabledReason = disabledReason;
             Execute = execute;
+            IsRightClickCommand = isRightClickCommand;
         }
+
+        /// <summary>A right click on the target does the same with the current selection; the context menu marks it.</summary>
+        public bool IsRightClickCommand { get; }
 
         public GameText Label { get; }
 

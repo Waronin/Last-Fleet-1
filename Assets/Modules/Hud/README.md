@@ -1,7 +1,8 @@
 # HUD
 
-Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`) and the fleet
-roster (`HudFleetRoster`). Still IMGUI: jump dialog and success toasts.
+Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
+roster (`HudFleetRoster`) and the context menu (`HudContextMenu`). Still IMGUI: jump dialog, success toasts and
+the ship window of the selection (`InspectionPanel`).
 
 ## Top bar (UI Toolkit, migration step 1)
 
@@ -64,6 +65,27 @@ another capital ship's folder. The rules live in the Ships module (`HomeDockRule
   the IMGUI developer overlay to its right would draw over it. The result goes to the notice feed
   (`HudFleetRoster.Notice`). Rows are not rebuilt during a drag; the click that ends a drag does not select.
 - Not yet: Escape to cancel a drag (releasing outside a folder cancels).
+
+## Context menu (UI Toolkit, migration step 3)
+
+`HudContextMenu` with `UI/HudContextMenu.uxml` and `.uss` replaces the target panel in the top right. A left
+click on a deposit, a station or (on the system map) a point of interest opens it beside the object; it follows
+the object while the camera moves and hides while the object is behind the camera (`ContextMenuPlacement`
+keeps it right of the object, flips it left at the screen edge and keeps it below the top bar).
+
+- Head: the target's title and, until the hover tooltip exists, all of its information lines (designer decision
+  2026-12-03: nothing of the old panel is lost; the tooltip takes the lines over later and the head shrinks).
+- Verbs: the target's `InspectionAction` list, in its order. Disabled verbs stay visible, greyed, with their
+  reason. A verb's own shortcut shows on the right (e.g. double click for "view zone").
+- The verb a right click would trigger with the current selection is highlighted and marked "right click"
+  (`InspectionAction.IsRightClickCommand`, decided by `ContextCommandRules` in ShipControl, which mirrors the
+  order of `ShipCommandInput`: deposit: harvesters mine, else scouts scan it while unscanned; station: scouts
+  scan it while unscanned, else small ships dock).
+- Closes after a verb, on Escape (before Escape leaves the zone or system map), on a click into empty space,
+  on a mode switch and when the target is gone. Clicking another object opens its menu instead.
+- Known limit: IMGUI panels (developer overlay, dialogue window) still draw above UI Toolkit, so they can cover
+  the menu until they are migrated.
+- Not yet: the hover tooltip; at most 5 verbs (a stranded, inhabited station can show 6).
 
 ## Target information architecture (approved 2026-12-03)
 

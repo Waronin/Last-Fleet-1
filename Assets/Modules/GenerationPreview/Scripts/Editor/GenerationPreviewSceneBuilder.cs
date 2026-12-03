@@ -209,9 +209,7 @@ namespace LastFleet.GenerationPreview.Editor
             CrewRecruitment recruitment = shipsObject.AddComponent<CrewRecruitment>();
             EditorAssetUtility.SetReferences(recruitment, ("_registry", shipRegistry));
 
-            GameObject inspectionObject = new GameObject("Inspection Panel");
-            InspectionPanel inspection = inspectionObject.AddComponent<InspectionPanel>();
-            EditorAssetUtility.SetReferences(inspection, ("_shipInput", shipInput));
+            HudContextMenu contextMenu = CreateContextMenu(shipInput);
 
             GameObject shipPanelObject = new GameObject("Ship Panel");
             InspectionPanel shipPanel = shipPanelObject.AddComponent<InspectionPanel>();
@@ -292,7 +290,7 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_galaxyMapView", mapView), ("_starSystemView", systemView), ("_zoneWorld", zoneWorld),
                 ("_environment", environment), ("_cameraRig", cameraRig), ("_shipRegistry", shipRegistry),
                 ("_shipInput", shipInput), ("_groupInput", groupInput), ("_hangarInput", hangarInput), ("_mining", mining),
-                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_inspection", inspection), ("_shipPanel", shipPanel), ("_quests", quests),
+                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_shipPanel", shipPanel), ("_quests", quests),
                 ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_mines", mines), ("_mineTargeting", mineTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
                 ("_cruiserPrefab", CombatShipPrefabBuilder.LoadOrCreateCruiser()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateFighter()),
@@ -365,6 +363,23 @@ namespace LastFleet.GenerationPreview.Editor
             HudFleetRoster roster = rosterObject.AddComponent<HudFleetRoster>();
             EditorAssetUtility.SetReferences(roster, ("_document", document), ("_fleet", fleet), ("_shipInput", shipInput));
             return roster;
+        }
+
+        static HudContextMenu CreateContextMenu(ShipCommandInput shipInput)
+        {
+            GameObject menuObject = new GameObject("HUD Context Menu");
+            UIDocument document = menuObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            // Above the other HUD documents: the menu opens over the roster when an object sits behind it.
+            document.sortingOrder = 10f;
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudContextMenu.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD context menu layout " + HudFolder + "/HudContextMenu.uxml is missing.");
+            }
+            HudContextMenu menu = menuObject.AddComponent<HudContextMenu>();
+            EditorAssetUtility.SetReferences(menu, ("_document", document), ("_shipInput", shipInput));
+            return menu;
         }
 
         /// <summary>One panel for all UI Toolkit HUD documents, in screen pixels like the IMGUI panels beside it.</summary>

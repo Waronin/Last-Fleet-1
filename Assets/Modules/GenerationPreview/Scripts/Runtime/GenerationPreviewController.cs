@@ -107,7 +107,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] FleetJumpDialog _jumpDialog;
         [SerializeField] HudTopBar _topBar;
         [SerializeField] HudFleetRoster _fleetRoster;
-        [SerializeField] InspectionPanel _inspection;
+        [SerializeField] HudContextMenu _contextMenu;
         [SerializeField] InspectionPanel _shipPanel;
         [SerializeField] QuestDirector _quests;
         [Tooltip("Optional. While the end screen is open, the preview takes no input.")]
@@ -192,7 +192,7 @@ namespace LastFleet.GenerationPreview
         {
             if (_galaxyMapView == null || _starSystemView == null || _zoneWorld == null || _environment == null ||
                 _cameraRig == null || _shipRegistry == null || _shipInput == null || _groupInput == null ||
-                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpDialog == null || _topBar == null || _fleetRoster == null || _inspection == null || _shipPanel == null || _quests == null ||
+                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpDialog == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _shipPanel == null || _quests == null ||
                 _refineryPrefab == null || _tankerPrefab == null || _linerPrefab == null || _harvesterPrefab == null || _shuttlePrefab == null ||
                 _cruiserPrefab == null || _fighterPrefab == null)
             {
@@ -283,10 +283,10 @@ namespace LastFleet.GenerationPreview
             _topBar.JumpMapRequested += ShowGalaxyMap;
             _fleetRoster.FocusRequested += FocusShip;
             _fleetRoster.Notice += ShowNotice;
-            _inspection.Notice += ShowNotice;
+            _contextMenu.Notice += ShowNotice;
             _shipInput.DepositClicked += InspectDeposit;
             _shipInput.StationClicked += InspectStation;
-            _shipInput.EmptySpaceClicked += _inspection.Clear;
+            _shipInput.EmptySpaceClicked += _contextMenu.Close;
             _shipRegistry.ShipLost += OnShipLost;
             _shipRegistry.JumpRefusedForFuel += OnJumpRefusedForFuel;
             Selection.Changed += UpdateShipPanel;
@@ -389,10 +389,10 @@ namespace LastFleet.GenerationPreview
             _topBar.JumpMapRequested -= ShowGalaxyMap;
             _fleetRoster.FocusRequested -= FocusShip;
             _fleetRoster.Notice -= ShowNotice;
-            _inspection.Notice -= ShowNotice;
+            _contextMenu.Notice -= ShowNotice;
             _shipInput.DepositClicked -= InspectDeposit;
             _shipInput.StationClicked -= InspectStation;
-            _shipInput.EmptySpaceClicked -= _inspection.Clear;
+            _shipInput.EmptySpaceClicked -= _contextMenu.Close;
             _shipRegistry.ShipLost -= OnShipLost;
             _shipRegistry.JumpRefusedForFuel -= OnJumpRefusedForFuel;
             Selection.Changed -= UpdateShipPanel;
@@ -400,18 +400,20 @@ namespace LastFleet.GenerationPreview
 
         void InspectDeposit(ZoneView zone, ResourceDeposit deposit)
         {
-            _inspection.Show(new DepositInspection(zone, deposit, _mining, _scouting, () => Selection.Ships));
+            _contextMenu.Show(new DepositInspection(zone, deposit, _mining, _scouting, () => Selection.Ships),
+                () => zone.transform.TransformPoint(deposit.LocalPosition), _cameraRig.Camera);
         }
 
         void InspectStation(ZoneView zone, ZoneStation station)
         {
-            _inspection.Show(new StationInspection(zone, station, _scouting, _shipRegistry, _docking, _search, _evacuation, _strandedShips,
-                () => Selection.Ships));
+            _contextMenu.Show(new StationInspection(zone, station, _scouting, _shipRegistry, _docking, _search, _evacuation, _strandedShips,
+                () => Selection.Ships), () => zone.transform.TransformPoint(station.LocalPosition), _cameraRig.Camera);
         }
 
         void InspectPointOfInterest(int index)
         {
-            _inspection.Show(new PointOfInterestInspection(CurrentSystem, index, _scouting, ViewZone));
+            _contextMenu.Show(new PointOfInterestInspection(CurrentSystem, index, _scouting, ViewZone),
+                () => _starSystemView.GetPointOfInterestWorldPosition(index), _cameraRig.Camera);
         }
 
         public void SelectSquad(Squad squad, bool additive)
@@ -519,7 +521,11 @@ namespace LastFleet.GenerationPreview
         void HandleStarSystemInput(Keyboard keyboard, Mouse mouse)
         {
             Vector2 pointer = mouse.position.ReadValue();
-            if (keyboard.escapeKey.wasPressedThisFrame)
+            if (keyboard.escapeKey.wasPressedThisFrame && _contextMenu.IsOpen)
+            {
+                _contextMenu.Close();
+            }
+            else if (keyboard.escapeKey.wasPressedThisFrame)
             {
                 ShowGalaxyMap();
             }
@@ -542,7 +548,7 @@ namespace LastFleet.GenerationPreview
                 _shipInput.OrderSelected(targetIndex, Vector3.zero, keyboard.shiftKey.isPressed);
                 ShowNotice(GenerationPreviewTexts.OrderedToZone.Format(("count", Selection.Count), ("zone", CurrentSystem.Zones[targetIndex].PointOfInterest.Name)));
             }
-            else if (mouse.leftButton.wasPressedThisFrame &&
+            else if (mouse.leftButton.wasPressedThisFrame && !_shipInput.IsOverUi(pointer) &&
                      _starSystemView.TryPickPointOfInterest(_cameraRig.Camera, pointer, _pickRadiusPixels, out int index))
             {
                 if (RegisterClick(index))
@@ -559,7 +565,11 @@ namespace LastFleet.GenerationPreview
 
         void HandleZoneInput(Keyboard keyboard)
         {
-            if (keyboard.escapeKey.wasPressedThisFrame)
+            if (keyboard.escapeKey.wasPressedThisFrame && _contextMenu.IsOpen)
+            {
+                _contextMenu.Close();
+            }
+            else if (keyboard.escapeKey.wasPressedThisFrame)
             {
                 ShowStarSystemMap();
             }
@@ -766,7 +776,7 @@ namespace LastFleet.GenerationPreview
 
         void ShowGalaxyMap()
         {
-            _inspection.Clear();
+            _contextMenu.Close();
             Mode = GenerationPreviewMode.GalaxyMap;
             _shipInput.SetActiveZone(null);
             _starSystemView.SetVisible(false);
@@ -968,7 +978,7 @@ namespace LastFleet.GenerationPreview
 
         void ShowStarSystemMap()
         {
-            _inspection.Clear();
+            _contextMenu.Close();
             Mode = GenerationPreviewMode.StarSystem;
             CurrentZone = null;
             _shipInput.SetActiveZone(null);
@@ -1011,7 +1021,7 @@ namespace LastFleet.GenerationPreview
 
         void ShowZone(ZoneView view)
         {
-            _inspection.Clear();
+            _contextMenu.Close();
             Mode = GenerationPreviewMode.Zone;
             CurrentZone = view;
             _lastZone = view;

@@ -1,0 +1,105 @@
+/* Context menu at a clicked object (wireframe note 6): head with what is known, then the target verbs. */
+.context-menu {
+    position: absolute;
+    width: 260px;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--hud-text);
+}
+
+.context-menu--closed {
+    display: none;
+}
+
+.context-menu__head {
+    padding: 7px 10px 6px 10px;
+    border-bottom-width: 1px;
+    border-color: var(--hud-border);
+}
+
+.context-menu__title-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.context-menu__title {
+    color: var(--hud-text);
+    -unity-font-style: bold;
+    font-size: 13px;
+    padding: 0;
+    margin: 0 6px 0 0;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.context-menu__line {
+    color: var(--hud-muted);
+    font-size: 11px;
+    padding: 0;
+    margin: 2px 0 0 0;
+    white-space: normal;
+}
+
+.context-menu__verbs {
+    padding: 4px;
+}
+
+.context-verb {
+    margin: 0;
+    padding: 5px 6px;
+    border-width: 0;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0);
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.context-verb:hover {
+    background-color: rgb(48, 52, 59);
+}
+
+.context-verb:disabled {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* The verb a right click would trigger with the current selection. */
+.context-verb--right-click {
+    background-color: var(--hud-button);
+}
+
+.context-verb__row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.context-verb__label {
+    color: var(--hud-text);
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+.context-verb--right-click .context-verb__label {
+    -unity-font-style: bold;
+}
+
+.context-verb__marker {
+    color: var(--hud-muted);
+    font-size: 11px;
+    padding: 0;
+    margin: 0;
+}
+
+.context-verb__reason {
+    color: var(--hud-muted);
+    font-size: 11px;
+    -unity-font-style: italic;
+    padding: 0;
+    margin: 1px 0 0 0;
+    white-space: normal;
+}
+
+.context-verb:disabled .context-verb__label {
+    color: var(--hud-muted);
+}
