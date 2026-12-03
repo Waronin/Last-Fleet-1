@@ -136,6 +136,51 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4881576627124305994
+  - m_Id: 14861920186368
+    m_Localized: "{squad} \u2192 {carrier}"
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 14861953740800
+    m_Localized: 'Drop on a capital ship: new home dock'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935104
+    m_Localized: Keeps its task, lands there from now on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935105
+    m_Localized: '{count:plural:1 ship launches|{} ships launch} and {count:plural:1 flies|fly} over'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 14861957935106
+    m_Localized: Already the home dock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935107
+    m_Localized: Locked while the jump charges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935108
+    m_Localized: 'No room: {free} of {needed} slots free'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 14861957935109
+    m_Localized: '{squad} now calls {carrier} home.'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 14861957935110
+    m_Localized: '{carrier} does not take {squad}: {reason}'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 15449647034368
+    m_Localized: Has no hangar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -157,3 +202,8 @@ MonoBehaviour:
         - id: 5590239227904
         - id: 5590239227907
         - id: 5590239227908
+        - id: 14861920186368
+        - id: 14861957935105
+        - id: 14861957935108
+        - id: 14861957935109
+        - id: 14861957935110

@@ -46,7 +46,24 @@ the developer overlay, which now only shows developer details and sits to the ri
   red frame and, while it is closed, shows only the affected ships (under their squad header).
 - Click selects (Shift adds), double click raises `FocusRequested`, which the preview controller answers by
   showing the ship. The header counts small ships outside a hangar.
-- Not yet: dragging a squad to another home dock (step 2b).
+
+### Home dock by drag (migration step 2b)
+
+`RosterDrag` lets the player drag a squad row (or any ship row of a split squad: the whole squad moves) onto
+another capital ship's folder. The rules live in the Ships module (`HomeDockRules`, `HomeDockTransfer`).
+
+- A home dock is a promise of a hangar slot (designer decision 2026-12-03): a capital ship takes a squad only
+  while all small ships calling it home, the new ones included, fit its hangar. Before, the home dock was only
+  a landing preference and could be overbooked; the starting fleet fits this rule.
+- Ships outside keep their task and only get the new home (they land and deliver there from now on; an order
+  already under way finishes as given). Ships in another hangar launch and fly over (`ShipOrder.DockAt`).
+- Refused: no hangar (tanker), not enough room, and anything while the fleet charges its jump (the jump holds
+  the hangars' launches). Dropping on the current home does nothing.
+- While dragging, a label below the pointer names "squad → ship" and what the drop does or why it is refused;
+  the folder gets a blue (possible) or red (refused) frame. The label keeps to the roster's column, because
+  the IMGUI developer overlay to its right would draw over it. The result goes to the notice feed
+  (`HudFleetRoster.Notice`). Rows are not rebuilt during a drag; the click that ends a drag does not select.
+- Not yet: Escape to cancel a drag (releasing outside a folder cancels).
 
 ## Target information architecture (approved 2026-12-03)
 

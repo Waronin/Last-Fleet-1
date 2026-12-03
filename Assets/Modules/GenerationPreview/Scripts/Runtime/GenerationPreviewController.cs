@@ -282,6 +282,7 @@ namespace LastFleet.GenerationPreview
             _quests.MarkersChanged += RefreshQuestMarkers;
             _topBar.JumpMapRequested += ShowGalaxyMap;
             _fleetRoster.FocusRequested += FocusShip;
+            _fleetRoster.Notice += ShowNotice;
             _inspection.Notice += ShowNotice;
             _shipInput.DepositClicked += InspectDeposit;
             _shipInput.StationClicked += InspectStation;
@@ -387,6 +388,7 @@ namespace LastFleet.GenerationPreview
             _quests.MarkersChanged -= RefreshQuestMarkers;
             _topBar.JumpMapRequested -= ShowGalaxyMap;
             _fleetRoster.FocusRequested -= FocusShip;
+            _fleetRoster.Notice -= ShowNotice;
             _inspection.Notice -= ShowNotice;
             _shipInput.DepositClicked -= InspectDeposit;
             _shipInput.StationClicked -= InspectStation;

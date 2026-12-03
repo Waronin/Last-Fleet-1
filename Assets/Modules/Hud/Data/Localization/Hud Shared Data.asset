@@ -119,6 +119,46 @@ MonoBehaviour:
     m_Key: roster.low-tank
     m_Metadata:
       m_Items: []
+  - m_Id: 14861920186368
+    m_Key: roster.dock-target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861953740800
+    m_Key: roster.dock-hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935104
+    m_Key: roster.dock-keeps-task
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935105
+    m_Key: roster.dock-launches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935106
+    m_Key: roster.dock-already-home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935107
+    m_Key: roster.dock-jump-charging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935108
+    m_Key: roster.dock-no-room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935109
+    m_Key: roster.dock-changed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935110
+    m_Key: roster.dock-refused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15449647034368
+    m_Key: roster.dock-no-hangar
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

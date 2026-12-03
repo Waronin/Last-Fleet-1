@@ -63,6 +63,31 @@ namespace LastFleet.Hud
         /// <summary>{percent}</summary>
         public static readonly GameTextKey RosterLowTank = new GameTextKey(Table, "roster.low-tank");
 
+        /// <summary>{squad}, {carrier} - first line while a squad is dragged over a capital ship.</summary>
+        public static readonly GameTextKey RosterDockTarget = new GameTextKey(Table, "roster.dock-target");
+
+        public static readonly GameTextKey RosterDockHint = new GameTextKey(Table, "roster.dock-hint");
+
+        public static readonly GameTextKey RosterDockKeepsTask = new GameTextKey(Table, "roster.dock-keeps-task");
+
+        /// <summary>{count} - ships that launch from their current hangar and fly over.</summary>
+        public static readonly GameTextKey RosterDockLaunches = new GameTextKey(Table, "roster.dock-launches");
+
+        public static readonly GameTextKey RosterDockAlreadyHome = new GameTextKey(Table, "roster.dock-already-home");
+
+        public static readonly GameTextKey RosterDockNoHangar = new GameTextKey(Table, "roster.dock-no-hangar");
+
+        public static readonly GameTextKey RosterDockJumpCharging = new GameTextKey(Table, "roster.dock-jump-charging");
+
+        /// <summary>{free}, {needed}</summary>
+        public static readonly GameTextKey RosterDockNoRoom = new GameTextKey(Table, "roster.dock-no-room");
+
+        /// <summary>{squad}, {carrier}</summary>
+        public static readonly GameTextKey RosterDockChanged = new GameTextKey(Table, "roster.dock-changed");
+
+        /// <summary>{squad}, {carrier}, {reason}</summary>
+        public static readonly GameTextKey RosterDockRefused = new GameTextKey(Table, "roster.dock-refused");
+
         public static readonly GameTextKey JumpButton =new GameTextKey(Table, "top-bar.jump-button");
 
         /// <summary>{remaining}</summary>

@@ -131,3 +131,42 @@
 .roster-row--ship .roster-name {
     -unity-font-style: normal;
 }
+
+/* Dragging a squad onto another capital ship (home dock change). */
+.roster-row--dragged {
+    opacity: 0.5;
+}
+
+.roster-folder--drop {
+    border-color: rgb(92, 140, 196);
+    background-color: rgb(29, 42, 61);
+}
+
+.roster-folder--drop-refused {
+    border-color: rgb(138, 63, 56);
+}
+
+.roster-drag {
+    position: absolute;
+    padding: 4px 8px;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: var(--hud-border);
+}
+
+.roster-drag__title {
+    color: var(--hud-text);
+    -unity-font-style: bold;
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+.roster-drag__detail {
+    color: var(--hud-muted);
+    font-size: 11px;
+    padding: 0;
+    margin: 0;
+    white-space: normal;
+}

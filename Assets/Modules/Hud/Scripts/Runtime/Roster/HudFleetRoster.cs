@@ -15,7 +15,8 @@ namespace LastFleet.Hud
     /// squads the contents. Rows show only deviations; a squad is one row while it acts as one and splits
     /// into single ships otherwise. Folders are closed unless the player opens them or a ship inside has a
     /// critical alert, then only the affected ships show. The order follows the fleet and never sorts
-    /// itself. Click selects, Shift adds, double click shows the ship.
+    /// itself. Click selects, Shift adds, double click shows the ship. Dragging a squad onto another
+    /// capital ship makes it the squad's home dock (<see cref="RosterDrag"/>).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class HudFleetRoster : MonoBehaviour
@@ -36,6 +37,7 @@ namespace LastFleet.Hud
         readonly List<ShipAgent> _visibleShips = new List<ShipAgent>();
         readonly StringBuilder _layoutKey = new StringBuilder();
         RosterShipStatus _status;
+        RosterDrag _drag;
         string _shownLayoutKey;
         VisualElement _panel;
         VisualElement _list;
@@ -44,6 +46,9 @@ namespace LastFleet.Hud
 
         /// <summary>The player double-clicked a row: whoever owns the camera shows the ship.</summary>
         public event Action<ShipAgent> FocusRequested;
+
+        /// <summary>A home dock change by drag succeeded or was refused, for the notice feed.</summary>
+        public event Action<GameText> Notice;
 
         void Awake()
         {
@@ -66,6 +71,12 @@ namespace LastFleet.Hud
         {
             _status.Detach();
             _fleet.ShipRemoved -= ForgetShip;
+            if (_drag != null)
+            {
+                _drag.Cancel();
+                _drag.Notice -= OnDragNotice;
+                _drag = null;
+            }
             _panel = null;
             _shownLayoutKey = null;
             _shipInput.ClearBlockedScreenArea(this);
@@ -103,6 +114,8 @@ namespace LastFleet.Hud
             _list = panel.Q("roster-list");
             _outside = panel.Q<Label>("roster-outside");
             panel.Q<Label>("roster-title").text = GameTextResolver.Resolve(HudTexts.RosterTitle.Format());
+            _drag = new RosterDrag(_fleet, _document.rootVisualElement, panel);
+            _drag.Notice += OnDragNotice;
             _nextRefreshTime = 0f;
             return true;
         }
@@ -120,7 +133,8 @@ namespace LastFleet.Hud
             _outside.text = outside > 0 ? GameTextResolver.Resolve(HudTexts.RosterOutside.Format(("count", outside))) : string.Empty;
 
             string layoutKey = LayoutKeyOf();
-            if (layoutKey != _shownLayoutKey)
+            // Rows stay put while a squad is dragged; the drop rebuilds them.
+            if (layoutKey != _shownLayoutKey && !_drag.IsDragging)
             {
                 _shownLayoutKey = layoutKey;
                 Rebuild();
@@ -209,6 +223,8 @@ namespace LastFleet.Hud
             {
                 VisualElement folder = new VisualElement();
                 folder.AddToClassList("roster-folder");
+                // The drop target of a drag: null for the folder without a home dock.
+                folder.userData = group.Carrier;
                 RosterGroups.Group capturedGroup = group;
                 group.Row = new RosterRow(true, evt => OnRowClicked(capturedGroup.Ships, evt), () => ToggleFolder(capturedGroup.Carrier));
                 folder.Add(group.Row.Root);
@@ -227,6 +243,7 @@ namespace LastFleet.Hud
                     }
                     RosterGroups.Member capturedMember = member;
                     member.Row = new RosterRow(false, evt => OnRowClicked(capturedMember.Ships, evt), null);
+                    _drag.MakeDraggable(member.Row.Root, member.Ships, member.Name);
                     kids.Add(member.Row.Root);
                     if (IsSplit(member))
                     {
@@ -247,6 +264,7 @@ namespace LastFleet.Hud
                 ShipAgent[] selection = SingleSelectionOf(ship);
                 RosterRow row = new RosterRow(false, evt => OnRowClicked(selection, evt), null);
                 row.Root.AddToClassList(ShipRowClass);
+                _drag.MakeDraggable(row.Root, member.Ships, member.Name);
                 kids.Add(row.Root);
                 _shipRows[ship] = row;
             }
@@ -361,9 +379,15 @@ namespace LastFleet.Hud
             _nextRefreshTime = 0f;
         }
 
+        void OnDragNotice(GameText message)
+        {
+            _nextRefreshTime = 0f;
+            Notice?.Invoke(message);
+        }
+
         void OnRowClicked(IReadOnlyList<ShipAgent> ships, ClickEvent evt)
         {
-            if (ships.Count == 0)
+            if (_drag.ConsumeClick() || ships.Count == 0)
             {
                 return;
             }

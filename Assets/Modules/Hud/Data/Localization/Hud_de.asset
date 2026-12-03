@@ -136,6 +136,51 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4881576627124305993
+  - m_Id: 14861920186368
+    m_Localized: "{squad} \u2192 {carrier}"
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 14861953740800
+    m_Localized: "Auf ein Gro\xDFschiff ziehen: neues Heimatdock"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935104
+    m_Localized: "Beh\xE4lt die Aufgabe, landet k\xFCnftig dort"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935105
+    m_Localized: '{count:plural:1 Schiff startet|{} Schiffe starten} und {count:plural:1 fliegt|fliegen} hin'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 14861957935106
+    m_Localized: Ist schon das Heimatdock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935107
+    m_Localized: "Gesperrt w\xE4hrend der Sprungladung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861957935108
+    m_Localized: "Kein Platz: {free} von {needed} Pl\xE4tzen frei"
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 14861957935109
+    m_Localized: '{squad} hat jetzt {carrier} als Heimatdock.'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 14861957935110
+    m_Localized: '{carrier} nimmt {squad} nicht auf: {reason}'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 15449647034368
+    m_Localized: Hat keinen Hangar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -157,3 +202,8 @@ MonoBehaviour:
         - id: 5590239227904
         - id: 5590239227907
         - id: 5590239227908
+        - id: 14861920186368
+        - id: 14861957935105
+        - id: 14861957935108
+        - id: 14861957935109
+        - id: 14861957935110
