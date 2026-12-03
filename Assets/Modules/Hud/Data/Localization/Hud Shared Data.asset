@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Hud Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Hud
+  m_TableCollectionNameGuidString: 2618d88d4bd2b4c49b2cc6ce806171cb
+  m_Entries:
+  - m_Id: 901328896
+    m_Key: top-bar.pursuit-label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930689024
+    m_Key: top-bar.pursuit-arrived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 939077632
+    m_Key: top-bar.jump-cooling-down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 939077633
+    m_Key: top-bar.jump-ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271936
+    m_Key: top-bar.jump-charging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271937
+    m_Key: top-bar.jump-held
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271938
+    m_Key: top-bar.ships-outside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271939
+    m_Key: top-bar.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271940
+    m_Key: top-bar.people
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271941
+    m_Key: top-bar.water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271942
+    m_Key: top-bar.fuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271943
+    m_Key: top-bar.metal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271944
+    m_Key: top-bar.water-minutes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271945
+    m_Key: top-bar.water-stable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271947
+    m_Key: top-bar.people-detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271948
+    m_Key: top-bar.stock-detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271949
+    m_Key: top-bar.fuel-detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271950
+    m_Key: top-bar.jump-button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943271951
+    m_Key: top-bar.jump-button-cooling-down
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4881576627124305992
+  references:
+    version: 2
+    RefIds:
+    - rid: 4881576627124305992
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796326797786

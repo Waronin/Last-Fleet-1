@@ -37,6 +37,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 namespace LastFleet.GenerationPreview.Editor
 {
@@ -220,8 +221,6 @@ namespace LastFleet.GenerationPreview.Editor
             shipPanelData.ApplyModifiedPropertiesWithoutUndo();
 
             GameObject supplyBarObject = new GameObject("Supply Bar");
-            SupplyBar supplyBar = supplyBarObject.AddComponent<SupplyBar>();
-            EditorAssetUtility.SetReferences(supplyBar, ("_mining", mining), ("_shipInput", shipInput), ("_water", water));
 
             GameObject pursuitObject = new GameObject("Pursuit Clock");
             PursuitClock pursuit = pursuitObject.AddComponent<PursuitClock>();
@@ -234,23 +233,26 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateProninFighter()),
                 ("_bomberPrefab", BomberPrefabBuilder.LoadOrCreateBomber()),
                 ("_jammerPrefab", JammerPrefabBuilder.LoadOrCreateJammer()));
-            ThreatIndicator threatIndicator = supplyBarObject.AddComponent<ThreatIndicator>();
-            EditorAssetUtility.SetReferences(threatIndicator, ("_pursuit", pursuit), ("_shipInput", shipInput));
 
             FleetJumpService fleetJump = pursuitObject.AddComponent<FleetJumpService>();
             EditorAssetUtility.SetReferences(fleetJump, ("_fleet", shipRegistry));
             JammerService jammers = pursuitObject.AddComponent<JammerService>();
             EditorAssetUtility.SetReferences(jammers, ("_fleet", shipRegistry), ("_pronin", proninRegistry), ("_zoneWorld", zoneWorld),
                 ("_fleetJump", fleetJump));
-            JumpStatusIndicator jumpStatus = supplyBarObject.AddComponent<JumpStatusIndicator>();
-            EditorAssetUtility.SetReferences(jumpStatus, ("_fleetJump", fleetJump), ("_shipInput", shipInput));
             FleetJumpDialog jumpDialog = supplyBarObject.AddComponent<FleetJumpDialog>();
             EditorAssetUtility.SetReferences(jumpDialog, ("_fleetJump", fleetJump), ("_shipInput", shipInput));
 
             FleetModuleService fleetModules = shipsObject.AddComponent<FleetModuleService>();
             EditorAssetUtility.SetReferences(fleetModules, ("_fleet", shipRegistry), ("_rewards", rewards));
             FleetModuleWindow fleetModuleWindow = supplyBarObject.AddComponent<FleetModuleWindow>();
-            EditorAssetUtility.SetReferences(fleetModuleWindow, ("_modules", fleetModules), ("_shipInput", shipInput));
+            SerializedObject moduleWindowData = new SerializedObject(fleetModuleWindow);
+            EditorAssetUtility.FindProperty(moduleWindowData, "_modules").objectReferenceValue = fleetModules;
+            EditorAssetUtility.FindProperty(moduleWindowData, "_shipInput").objectReferenceValue = shipInput;
+            // The UI Toolkit top bar shows the module button.
+            EditorAssetUtility.FindProperty(moduleWindowData, "_showHudButton").boolValue = false;
+            moduleWindowData.ApplyModifiedPropertiesWithoutUndo();
+
+            HudTopBar topBar = CreateTopBar(pursuit, fleetJump, mining, water, population, shipInput, fleetModuleWindow);
 
             GameObject questObject = new GameObject("Quests");
             DialogueService dialogue = questObject.AddComponent<DialogueService>();
@@ -289,7 +291,7 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_galaxyMapView", mapView), ("_starSystemView", systemView), ("_zoneWorld", zoneWorld),
                 ("_environment", environment), ("_cameraRig", cameraRig), ("_shipRegistry", shipRegistry),
                 ("_shipInput", shipInput), ("_groupInput", groupInput), ("_hangarInput", hangarInput), ("_mining", mining),
-                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_jumpStatus", jumpStatus), ("_inspection", inspection), ("_shipPanel", shipPanel), ("_quests", quests),
+                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_topBar", topBar), ("_inspection", inspection), ("_shipPanel", shipPanel), ("_quests", quests),
                 ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_mines", mines), ("_mineTargeting", mineTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
                 ("_cruiserPrefab", CombatShipPrefabBuilder.LoadOrCreateCruiser()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateFighter()),
@@ -327,6 +329,43 @@ namespace LastFleet.GenerationPreview.Editor
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorAssetUtility.AddSceneToBuildSettings(ScenePath, true);
             Debug.Log($"Generation preview scene created at {ScenePath}.");
+        }
+
+        const string HudFolder = "Assets/Modules/Hud/UI";
+
+        static HudTopBar CreateTopBar(PursuitClock pursuit, FleetJumpService fleetJump, MiningCoordinator mining, FleetWaterSupply water,
+            FleetPopulation population, ShipCommandInput shipInput, FleetModuleWindow moduleWindow)
+        {
+            GameObject topBarObject = new GameObject("HUD Top Bar");
+            UIDocument document = topBarObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudTopBar.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD top bar layout " + HudFolder + "/HudTopBar.uxml is missing.");
+            }
+            HudTopBar topBar = topBarObject.AddComponent<HudTopBar>();
+            EditorAssetUtility.SetReferences(topBar, ("_document", document), ("_pursuit", pursuit), ("_fleetJump", fleetJump),
+                ("_mining", mining), ("_water", water), ("_population", population), ("_shipInput", shipInput),
+                ("_moduleWindow", moduleWindow));
+            return topBar;
+        }
+
+        /// <summary>One panel for all UI Toolkit HUD documents, in screen pixels like the IMGUI panels beside it.</summary>
+        static PanelSettings LoadOrCreateHudPanelSettings()
+        {
+            string path = HudFolder + "/HudPanelSettings.asset";
+            PanelSettings settings = AssetDatabase.LoadAssetAtPath<PanelSettings>(path);
+            if (settings != null)
+            {
+                return settings;
+            }
+            settings = ScriptableObject.CreateInstance<PanelSettings>();
+            settings.themeStyleSheet = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(HudFolder + "/HudTheme.tss");
+            settings.scaleMode = PanelScaleMode.ConstantPixelSize;
+            settings.scale = 1f;
+            AssetDatabase.CreateAsset(settings, path);
+            return settings;
         }
 
         static ZoneWorld CreateZoneWorld(Material litMaterial, Material unlitMaterial)

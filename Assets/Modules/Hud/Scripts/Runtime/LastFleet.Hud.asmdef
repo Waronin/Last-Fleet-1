@@ -10,7 +10,9 @@
         "LastFleet.Provisions",
         "LastFleet.Pursuit",
         "LastFleet.FleetJump",
-        "LastFleet.Quests"
+        "LastFleet.Quests",
+        "LastFleet.People",
+        "LastFleet.FleetModules"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

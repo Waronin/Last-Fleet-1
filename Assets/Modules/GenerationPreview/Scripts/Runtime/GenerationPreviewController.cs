@@ -105,7 +105,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] ProninAttack _proninAttack;
         [SerializeField] FleetJumpService _fleetJump;
         [SerializeField] FleetJumpDialog _jumpDialog;
-        [SerializeField] JumpStatusIndicator _jumpStatus;
+        [SerializeField] HudTopBar _topBar;
         [SerializeField] InspectionPanel _inspection;
         [SerializeField] InspectionPanel _shipPanel;
         [SerializeField] QuestDirector _quests;
@@ -191,7 +191,7 @@ namespace LastFleet.GenerationPreview
         {
             if (_galaxyMapView == null || _starSystemView == null || _zoneWorld == null || _environment == null ||
                 _cameraRig == null || _shipRegistry == null || _shipInput == null || _groupInput == null ||
-                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpDialog == null || _jumpStatus == null || _inspection == null || _shipPanel == null || _quests == null ||
+                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpDialog == null || _topBar == null || _inspection == null || _shipPanel == null || _quests == null ||
                 _refineryPrefab == null || _tankerPrefab == null || _linerPrefab == null || _harvesterPrefab == null || _shuttlePrefab == null ||
                 _cruiserPrefab == null || _fighterPrefab == null)
             {
@@ -279,7 +279,7 @@ namespace LastFleet.GenerationPreview
             _fleetJump.Jumped += OnFleetJumped;
             _quests.Notice += ShowNotice;
             _quests.MarkersChanged += RefreshQuestMarkers;
-            _jumpStatus.JumpMapRequested += ShowGalaxyMap;
+            _topBar.JumpMapRequested += ShowGalaxyMap;
             _inspection.Notice += ShowNotice;
             _shipInput.DepositClicked += InspectDeposit;
             _shipInput.StationClicked += InspectStation;
@@ -383,7 +383,7 @@ namespace LastFleet.GenerationPreview
             _fleetJump.Jumped -= OnFleetJumped;
             _quests.Notice -= ShowNotice;
             _quests.MarkersChanged -= RefreshQuestMarkers;
-            _jumpStatus.JumpMapRequested -= ShowGalaxyMap;
+            _topBar.JumpMapRequested -= ShowGalaxyMap;
             _inspection.Notice -= ShowNotice;
             _shipInput.DepositClicked -= InspectDeposit;
             _shipInput.StationClicked -= InspectStation;

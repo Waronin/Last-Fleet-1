@@ -45,6 +45,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2618d88d4bd2b4c49b2cc6ce806171cb
+    m_Address: Assets/Modules/Hud/Data/Localization/Hud Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35aa94abff059ea45ad3d15b615e6e94
     m_Address: Assets/Modules/ShipControl/Data/Localization/ShipControl Shared Data.asset
     m_ReadOnly: 1

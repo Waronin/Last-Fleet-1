@@ -1,0 +1,126 @@
+.top-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 56px;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 16px;
+    background-color: var(--hud-panel);
+    border-bottom-width: 1px;
+    border-color: var(--hud-border);
+}
+
+.top-bar--warning {
+    border-color: var(--hud-warning);
+}
+
+.top-bar--crisis {
+    background-color: rgb(42, 30, 30);
+    border-color: rgb(138, 63, 56);
+}
+
+.top-bar--crisis #pursuit-label,
+.top-bar--crisis .top-bar__clock {
+    color: var(--hud-critical);
+}
+
+.top-bar__time {
+    width: 480px;
+    margin-right: 28px;
+}
+
+.top-bar__time-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.top-bar__clock {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: var(--hud-text);
+    padding: 0;
+    margin: 0;
+}
+
+.top-bar--warning .top-bar__clock {
+    color: var(--hud-warning);
+}
+
+.timeline {
+    height: 6px;
+    border-radius: 3px;
+    background-color: rgb(58, 62, 70);
+}
+
+.timeline__elapsed {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 3px;
+    background-color: rgb(90, 96, 106);
+}
+
+/* The hatched cooldown of the wireframe; a flat tone until the graphic design. */
+.timeline__cooldown {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-color: var(--hud-fleet);
+    opacity: 0.45;
+}
+
+.timeline__now {
+    position: absolute;
+    top: -4px;
+    width: 2px;
+    height: 14px;
+    margin-left: -1px;
+    background-color: rgb(255, 255, 255);
+}
+
+.top-bar__supplies {
+    flex-direction: row;
+    align-items: center;
+}
+
+.supply {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 22px;
+}
+
+.supply__value {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: var(--hud-text);
+    padding: 0;
+    margin: 0;
+}
+
+.supply__detail {
+    display: none;
+    position: absolute;
+    top: 26px;
+    left: 0;
+    padding: 4px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+    color: var(--hud-text);
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: var(--hud-border);
+}
+
+.supply:hover .supply__detail {
+    display: flex;
+}
+
+/* A label drops leading spaces, so the separator before the jump status needs its own gap. */
+.top-bar__jump-status {
+    margin-left: 4px;
+}

@@ -1,0 +1,64 @@
+/* Shared blockout styles of the UI Toolkit HUD: neutral greys plus meaning colors only (graphic design is a later step). */
+:root {
+    --hud-panel: rgb(35, 38, 44);
+    --hud-border: rgb(71, 76, 85);
+    --hud-text: rgb(230, 232, 235);
+    --hud-muted: rgb(154, 161, 173);
+    --hud-critical: rgb(255, 122, 107);
+    --hud-warning: rgb(240, 179, 74);
+    --hud-ok: rgb(111, 207, 151);
+    --hud-fleet: rgb(130, 180, 255);
+    --hud-button: rgb(48, 52, 59);
+    --hud-button-border: rgb(90, 96, 106);
+}
+
+.hud-caption {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: var(--hud-muted);
+    letter-spacing: 1px;
+    padding: 0;
+    margin: 0 6px 0 0;
+}
+
+.hud-muted {
+    color: var(--hud-muted);
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+.hud-spacer {
+    flex-grow: 1;
+}
+
+.hud-button {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--hud-text);
+    background-color: var(--hud-button);
+    border-color: var(--hud-button-border);
+    border-width: 1px;
+    border-radius: 4px;
+    padding: 5px 8px;
+    margin: 0 0 0 6px;
+}
+
+.hud-button:hover {
+    background-color: rgb(60, 65, 74);
+}
+
+.hud-button:disabled {
+    color: var(--hud-muted);
+    opacity: 0.7;
+}
+
+.hud-button--attention {
+    color: rgb(17, 17, 17);
+    background-color: var(--hud-text);
+    border-color: var(--hud-text);
+}
+
+.hud-button--attention:hover {
+    background-color: rgb(255, 255, 255);
+}

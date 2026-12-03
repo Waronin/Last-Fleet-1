@@ -23,6 +23,9 @@ namespace LastFleet.GenerationPreview
         const float PanelWidth = 420f;
         const float Margin = 10f;
 
+        // Below the UI Toolkit top bar (56 px), until the fleet roster replaces this panel.
+        const float TopPixels = 64f;
+
         [SerializeField] GenerationPreviewController _controller;
 
         const float DoubleClickSeconds = 0.35f;
@@ -42,7 +45,7 @@ namespace LastFleet.GenerationPreview
 
         void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(Margin, Margin, PanelWidth, Screen.height - Margin * 2f));
+            GUILayout.BeginArea(new Rect(Margin, TopPixels, PanelWidth, Screen.height - TopPixels - Margin));
             GUILayout.BeginVertical(GUI.skin.box);
             switch (_controller.Mode)
             {
@@ -73,7 +76,7 @@ namespace LastFleet.GenerationPreview
         void BlockPanelForShipInput(Rect panelInArea)
         {
             // GUI coordinates start top left, Input System screen coordinates bottom left.
-            Rect screen = new Rect(Margin + panelInArea.x, Screen.height - Margin - panelInArea.yMax, panelInArea.width, panelInArea.height);
+            Rect screen = new Rect(Margin + panelInArea.x, Screen.height - TopPixels - panelInArea.yMax, panelInArea.width, panelInArea.height);
             _controller.ShipInput.SetBlockedScreenArea(this, screen);
         }
 

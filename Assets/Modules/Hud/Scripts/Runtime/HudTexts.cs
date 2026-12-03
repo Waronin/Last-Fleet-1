@@ -1,0 +1,54 @@
+using LastFleet.Shared.Text;
+
+namespace LastFleet.Hud
+{
+    /// <summary>HUD texts in the string table "Hud". Times are preformatted as "m:ss".</summary>
+    public static class HudTexts
+    {
+        const string Table = "Hud";
+
+        public static readonly GameTextKey PursuitLabel = new GameTextKey(Table, "top-bar.pursuit-label");
+
+        public static readonly GameTextKey PursuitArrived = new GameTextKey(Table, "top-bar.pursuit-arrived");
+
+        /// <summary>{remaining}</summary>
+        public static readonly GameTextKey JumpCoolingDown = new GameTextKey(Table, "top-bar.jump-cooling-down");
+
+        public static readonly GameTextKey JumpReady = new GameTextKey(Table, "top-bar.jump-ready");
+
+        /// <summary>{remaining}</summary>
+        public static readonly GameTextKey JumpCharging = new GameTextKey(Table, "top-bar.jump-charging");
+
+        public static readonly GameTextKey JumpHeld = new GameTextKey(Table, "top-bar.jump-held");
+
+        /// <summary>{count}: small ships that would stay behind</summary>
+        public static readonly GameTextKey ShipsOutside = new GameTextKey(Table, "top-bar.ships-outside");
+
+        /// <summary>{count} with the language's thousands separator</summary>
+        public static readonly GameTextKey Count = new GameTextKey(Table, "top-bar.count");
+
+        public static readonly GameTextKey PeopleLabel = new GameTextKey(Table, "top-bar.people");
+        public static readonly GameTextKey WaterLabel = new GameTextKey(Table, "top-bar.water");
+        public static readonly GameTextKey FuelLabel = new GameTextKey(Table, "top-bar.fuel");
+        public static readonly GameTextKey MetalLabel = new GameTextKey(Table, "top-bar.metal");
+
+        /// <summary>{minutes}</summary>
+        public static readonly GameTextKey WaterMinutes = new GameTextKey(Table, "top-bar.water-minutes");
+
+        public static readonly GameTextKey WaterStable = new GameTextKey(Table, "top-bar.water-stable");
+
+        /// <summary>{passengers}, {crew}, {capacity}</summary>
+        public static readonly GameTextKey PeopleDetail = new GameTextKey(Table, "top-bar.people-detail");
+
+        /// <summary>{amount}, {capacity}</summary>
+        public static readonly GameTextKey StockDetail = new GameTextKey(Table, "top-bar.stock-detail");
+
+        /// <summary>{ship}, {jumps}: the capital ship that limits the jumps and its full-range jumps left</summary>
+        public static readonly GameTextKey FuelDetail = new GameTextKey(Table, "top-bar.fuel-detail");
+
+        public static readonly GameTextKey JumpButton = new GameTextKey(Table, "top-bar.jump-button");
+
+        /// <summary>{remaining}</summary>
+        public static readonly GameTextKey JumpButtonCoolingDown = new GameTextKey(Table, "top-bar.jump-button-cooling-down");
+    }
+}

@@ -1,6 +1,73 @@
 # HUD
 
-Prototype HUD in IMGUI: supply bar, threat display, jump status, jump dialog and success toasts.
+Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`). Still IMGUI:
+jump dialog and success toasts.
+
+## Top bar (UI Toolkit, migration step 1)
+
+`HudTopBar` with `UI/HudTopBar.uxml`, `UI/HudTopBar.uss` and the shared `UI/HudCommon.uss`. All UI Toolkit HUD
+documents share `UI/HudPanelSettings.asset` (constant pixel size, like the IMGUI panels beside them).
+`PanelScreenArea` reports a document's area to `ShipCommandInput.SetBlockedScreenArea`, so clicks on it do not
+reach the ships.
+
+- Time axis: elapsed share of the Pronin countdown, the remaining jump cooldown after "now" and a now marker
+  (`PursuitTimeline`). After the arrival the axis disappears and the bar turns red with the time since arrival.
+- Supplies as amounts (designer decision 2026-12-03: the real amounts, not countdowns); hovering shows the
+  capacity and what the amount means:
+  - People: total; hover: passengers, crew, room.
+  - Water: fleet stock; hover: capacity and the minutes it lasts at the current population.
+  - Fuel: fleet stock (not the capital ships' own tanks); hover: capacity and the full-range jumps the weakest
+    capital ship can still pay from its own tank (`FleetJumpService.TryGetWeakestCapital`), because a ship
+    that cannot pay stays behind.
+  - Metal: fleet stock; hover: capacity.
+- Module button: label and toggle come from `FleetModuleWindow`, whose own IMGUI button is switched off.
+- Jump button: disabled with the remaining cooldown, opens the star map when ready, cancels a running charge.
+  While charging, the status line also says whether a jammer holds the charge and how many small ships are
+  outside, until the jump panel takes this over.
+- Open: a J shortcut for the jump (J is still the developer key "empty selected tanks").
+
+## Target information architecture (approved 2026-12-03)
+
+The player UI is being rebuilt from the approved wireframe v2
+(https://claude.ai/artifact/1WVSFN9brKFhugGD95aPm9, boards: quiet phase, crisis, jump charge).
+The graphic design is a later, separate step; the wireframe fixes only what is shown where.
+
+Framework: the new player UI is built in UI Toolkit (UXML/USS), migrated panel by panel. Each IMGUI panel keeps
+running until its replacement is in place; services, events and `InspectionAction` stay the source of data.
+Order: top bar and zone strip, roster, context menu, feed, threat strip, jump panel.
+
+Rules against clutter:
+
+1. State ≠ event: ongoing states stay at the affected object (roster row, world); only events go to the feed.
+2. Show only deviations: a ship without problems is one row with a hull bar.
+3. Panels appear only when needed (selection, threats, radio, jump, context menu).
+4. Every fact lives in exactly one place, plus the world. Target: about 20 % screen coverage in the quiet phase.
+
+Layout:
+
+- Top bar: Pronin countdown, jump cooldown and the jump button on one time axis; supplies only as their
+  consequence ("16 min" water, "2 jumps" fuel), exact amounts on hover. Late signals are not announced.
+- Zone strip with one tab per zone (own ships, enemies), replacing the system list and minimap; the current
+  objective is one line beside it.
+- Fleet roster (left): capital ships are folders = home dock, collapsed by default; squads are their contents.
+  The list never reorders itself. Problems give a folder a red frame and expand only the affected squads.
+- Feed (right): events only (losses, new signals, successes), at most 3 visible; critical ones stay until handled.
+- Selection (bottom, only with a selection): squads aggregated (hull min., tank min., cargo); commands to the
+  own ships live here, disabled ones name their reason.
+- Targets: hovering shows a tooltip at the object. Left click opens a context menu at the object with the
+  target verbs (mine, scan, explore, hail, search, dock, evacuate; at most 5, from the existing
+  `InspectionAction` lists). Right click stays the smart command; its verb is marked in the menu. Disabled verbs
+  stay visible, greyed, with their reason. The separate target panel goes away.
+- Crisis: a threat strip is the only place for ongoing attacks (each enemy type with what it threatens);
+  compact radio panel (speaker, message, deadline, two answers); off-screen enemies as edge arrows.
+- Jump charge: the jump panel is the only place for the jump (target, charge, jamming, "left behind" list with
+  recall); the roster shows ✓ per capital ship and warns only when a tank runs low after the jump.
+
+Home dock reassignment:
+
+- Dragging a squad onto another capital ship makes it the squad's new home dock.
+- A squad outside keeps its task; only the assignment changes. A squad in the hangar launches and flies over.
+- A full dock refuses with a reason. Reassignment is blocked while the jump charges.
 
 ## Success toasts
 

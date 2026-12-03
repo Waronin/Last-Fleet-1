@@ -20,6 +20,8 @@ namespace LastFleet.FleetModules
 
         [SerializeField] FleetModuleService _modules;
         [SerializeField] ShipCommandInput _shipInput;
+        [Tooltip("Off when another HUD (the UI Toolkit top bar) shows the button and calls Toggle.")]
+        [SerializeField] bool _showHudButton = true;
 
         // The button and the window block clicks separately, so they need owners of their own.
         readonly object _buttonOwner = new object();
@@ -32,6 +34,34 @@ namespace LastFleet.FleetModules
         [System.NonSerialized] GUIStyle _nameStyle;
 
         public bool IsOpen => _isOpen;
+
+        /// <summary>The HUD button's label: slots in use and how many found modules wait.</summary>
+        public GameText HudButtonLabel
+        {
+            get
+            {
+                FleetModuleSlots slots = _modules.Slots;
+                int waiting = _modules.WaitingModules;
+                return waiting > 0
+                    ? FleetModuleTexts.HudButtonWaiting.Format(("used", slots.Installed.Count), ("slots", slots.SlotCount), ("count", waiting))
+                    : FleetModuleTexts.HudButton.Format(("used", slots.Installed.Count), ("slots", slots.SlotCount));
+            }
+        }
+
+        /// <summary>Whether found modules wait for a choice, so the HUD button can stand out.</summary>
+        public bool HasWaitingModules => _modules.WaitingModules > 0;
+
+        public void Toggle()
+        {
+            if (_isOpen)
+            {
+                Close();
+            }
+            else
+            {
+                Open();
+            }
+        }
 
         void Awake()
         {
@@ -74,7 +104,10 @@ namespace LastFleet.FleetModules
 
             _wrapStyle ??= new GUIStyle(GUI.skin.label) { wordWrap = true };
             _nameStyle ??= new GUIStyle(_wrapStyle) { fontStyle = FontStyle.Bold };
-            DrawHudButton();
+            if (_showHudButton)
+            {
+                DrawHudButton();
+            }
             if (_isOpen)
             {
                 DrawWindow();
@@ -85,14 +118,7 @@ namespace LastFleet.FleetModules
         {
             if (key == KeyCode.U)
             {
-                if (_isOpen)
-                {
-                    Close();
-                }
-                else
-                {
-                    Open();
-                }
+                Toggle();
                 return true;
             }
             if (key == KeyCode.Escape && _isOpen)
@@ -105,24 +131,12 @@ namespace LastFleet.FleetModules
 
         void DrawHudButton()
         {
-            FleetModuleSlots slots = _modules.Slots;
-            int waiting = _modules.WaitingModules;
-            GameText label = waiting > 0
-                ? FleetModuleTexts.HudButtonWaiting.Format(("used", slots.Installed.Count), ("slots", slots.SlotCount), ("count", waiting))
-                : FleetModuleTexts.HudButton.Format(("used", slots.Installed.Count), ("slots", slots.SlotCount));
-            GUIContent content = new GUIContent(GameTextResolver.Resolve(label));
+            GUIContent content = new GUIContent(GameTextResolver.Resolve(HudButtonLabel));
             Vector2 size = GUI.skin.button.CalcSize(content);
             Rect rect = new Rect((Screen.width - size.x) * 0.5f, ButtonTopPixels, size.x, size.y);
             if (GUI.Button(rect, content))
             {
-                if (_isOpen)
-                {
-                    Close();
-                }
-                else
-                {
-                    Open();
-                }
+                Toggle();
             }
             if (Event.current.type == EventType.Repaint)
             {

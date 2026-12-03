@@ -54,6 +54,31 @@ namespace LastFleet.FleetJump
             }
         }
 
+        /// <summary>
+        /// The capital ship with the fewest full-range jumps left in its own tank. It limits how far the fleet
+        /// can flee: a ship that cannot pay stays behind. False while the fleet has no capital ship with a tank.
+        /// </summary>
+        public bool TryGetWeakestCapital(out ShipAgent weakestShip, out int fullRangeJumpsLeft)
+        {
+            weakestShip = null;
+            fullRangeJumpsLeft = 0;
+            foreach (ShipAgent ship in _fleet.Ships)
+            {
+                if (!ship.IsCapital || ship.Fuel.Tank.Capacity <= 0f)
+                {
+                    continue;
+                }
+                float fullRangeCost = ship.Fuel.Tank.Capacity * _settings.FullRangeTankFraction;
+                int jumpsLeft = FleetJumpCost.JumpsLeft(ship.Fuel.Tank.Amount, fullRangeCost);
+                if (weakestShip == null || jumpsLeft < fullRangeJumpsLeft)
+                {
+                    weakestShip = ship;
+                    fullRangeJumpsLeft = jumpsLeft;
+                }
+            }
+            return weakestShip != null;
+        }
+
         /// <summary>The drive, or null before the fleet arrived anywhere.</summary>
         public FleetJumpDrive Drive => _galaxy != null ? _drive : null;
         public int CurrentSystemIndex { get; private set; } = -1;

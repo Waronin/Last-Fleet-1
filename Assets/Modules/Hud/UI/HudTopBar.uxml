@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudTopBar.uss" />
+    <ui:VisualElement name="top-bar" class="top-bar">
+        <ui:VisualElement class="top-bar__time">
+            <ui:VisualElement class="top-bar__time-row">
+                <ui:Label name="pursuit-label" class="hud-caption" />
+                <ui:Label name="pursuit-time" class="top-bar__clock" />
+                <ui:Label name="jump-status" class="hud-muted top-bar__jump-status" />
+            </ui:VisualElement>
+            <ui:VisualElement name="timeline" class="timeline" picking-mode="Ignore">
+                <ui:VisualElement name="timeline-elapsed" class="timeline__elapsed" picking-mode="Ignore" />
+                <ui:VisualElement name="timeline-cooldown" class="timeline__cooldown" picking-mode="Ignore" />
+                <ui:VisualElement name="timeline-now" class="timeline__now" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="top-bar__supplies">
+            <ui:VisualElement name="supply-people" class="supply">
+                <ui:Label class="hud-caption supply__caption" />
+                <ui:Label class="supply__value" />
+                <ui:Label class="supply__detail" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="supply-water" class="supply">
+                <ui:Label class="hud-caption supply__caption" />
+                <ui:Label class="supply__value" />
+                <ui:Label class="supply__detail" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="supply-fuel" class="supply">
+                <ui:Label class="hud-caption supply__caption" />
+                <ui:Label class="supply__value" />
+                <ui:Label class="supply__detail" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="supply-metal" class="supply">
+                <ui:Label class="hud-caption supply__caption" />
+                <ui:Label class="supply__value" />
+                <ui:Label class="supply__detail" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="hud-spacer" picking-mode="Ignore" />
+        <ui:Button name="module-button" class="hud-button" />
+        <ui:Button name="jump-button" class="hud-button" />
+    </ui:VisualElement>
+</ui:UXML>
