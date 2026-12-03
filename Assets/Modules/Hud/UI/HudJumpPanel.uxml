@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudJumpPanel.uss" />
+    <ui:VisualElement name="jump-panel" class="jump-panel jump-panel--hidden">
+        <ui:VisualElement class="jump-panel__head">
+            <ui:Label name="jump-caption" class="hud-caption" />
+            <ui:Label name="jump-target" class="jump-panel__target" />
+            <ui:Label name="jump-quest" class="jump-panel__quest" />
+            <ui:VisualElement class="hud-spacer" />
+            <ui:Label name="jump-meta" class="hud-muted" />
+        </ui:VisualElement>
+        <ui:VisualElement name="jump-progress" class="jump-panel__progress">
+            <ui:VisualElement name="jump-progress-fill" class="jump-panel__progress-fill" />
+        </ui:VisualElement>
+        <ui:Label name="jump-jammed" class="jump-panel__jammed" />
+        <ui:Label name="jump-blocked" class="jump-panel__blocked" />
+        <ui:VisualElement name="jump-capitals" class="jump-panel__section" />
+        <ui:Label name="jump-left-header" class="hud-caption jump-panel__section" />
+        <ui:VisualElement name="jump-left-list" />
+        <ui:VisualElement class="jump-panel__actions">
+            <ui:Button name="jump-confirm" class="hud-button hud-button--attention jump-panel__first-button" />
+            <ui:Button name="jump-recall" class="hud-button jump-panel__first-button" />
+            <ui:Button name="jump-cancel" class="hud-button" />
+            <ui:VisualElement class="hud-spacer" />
+            <ui:Label name="jump-all-pay" class="jump-panel__ok" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

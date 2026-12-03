@@ -1,8 +1,8 @@
 # HUD
 
 Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
-roster (`HudFleetRoster`), the context menu (`HudContextMenu`) and the feed (`HudFeed`). Still IMGUI: jump
-dialog and the ship window of the selection (`InspectionPanel`).
+roster (`HudFleetRoster`), the context menu (`HudContextMenu`), the feed (`HudFeed`) and the jump panel
+(`HudJumpPanel`). Still IMGUI: the ship window of the selection (`InspectionPanel`).
 
 ## Top bar (UI Toolkit, migration step 1)
 
@@ -23,8 +23,8 @@ reach the ships.
   - Metal: fleet stock; hover: capacity.
 - Module button: label and toggle come from `FleetModuleWindow`, whose own IMGUI button is switched off.
 - Jump button: disabled with the remaining cooldown, opens the star map when ready, cancels a running charge.
-  While charging, the status line also says whether a jammer holds the charge and how many small ships are
-  outside, until the jump panel takes this over.
+  While charging, the status line shows only the remaining time; jamming and the ships left behind are in the
+  jump panel.
 - Open: a J shortcut for the jump (J is still the developer key "empty selected tanks").
 
 ## Fleet roster (UI Toolkit, migration step 2a)
@@ -95,7 +95,8 @@ The graphic design is a later, separate step; the wireframe fixes only what is s
 
 Framework: the new player UI is built in UI Toolkit (UXML/USS), migrated panel by panel. Each IMGUI panel keeps
 running until its replacement is in place; services, events and `InspectionAction` stay the source of data.
-Order: top bar and zone strip, roster, context menu, feed, threat strip, jump panel.
+Order: top bar and zone strip, roster, context menu, feed, jump panel. The threat strip is dropped (designer
+decision 2026-12-03, see Crisis below).
 
 Rules against clutter:
 
@@ -119,8 +120,10 @@ Layout:
   target verbs (mine, scan, explore, hail, search, dock, evacuate; at most 5, from the existing
   `InspectionAction` lists). Right click stays the smart command; its verb is marked in the menu. Disabled verbs
   stay visible, greyed, with their reason. The separate target panel goes away.
-- Crisis: a threat strip is the only place for ongoing attacks (each enemy type with what it threatens);
-  compact radio panel (speaker, message, deadline, two answers); off-screen enemies as edge arrows.
+- Crisis: no threat strip (designer decision 2026-12-03: the player finds out how to deal with each enemy
+  type; the HUD does not list what each one threatens). Attacks show at the affected ships (roster, world).
+  Possible later: target lines in the world between attackers and the fleet ships they aim at. Compact radio
+  panel (speaker, message, deadline, two answers); off-screen enemies as edge arrows.
 - Jump charge: the jump panel is the only place for the jump (target, charge, jamming, "left behind" list with
   recall); the roster shows ✓ per capital ship and warns only when a tank runs low after the jump.
 
@@ -153,3 +156,22 @@ Sources of success entries raise a `Success` event next to their `Notice` event;
 - Zone secured: the last enemy in a zone with fleet ships falls (`CombatService`).
 - Finds secured: finds unloaded into the fleet (`RewardDelivery`).
 - Deposit mined out: reported by the harvester whose extraction emptied it (`MiningCoordinator`).
+
+## Jump panel (UI Toolkit, migration step 5)
+
+`HudJumpPanel` with `UI/HudJumpPanel.uxml` and `.uss`, top centre below the top bar. It replaces the IMGUI jump
+dialog (`FleetJumpDialog`, removed) and is the one place for the jump (designer decision 2026-12-03).
+
+- Plan: on the galaxy map, the system selected by a click shows its plan: name, distance, the waiting quest
+  step, each capital ship's cost and the jumps left after it, who cannot pay (red), and which small ships stay
+  behind. If the jump cannot start (out of range, cooldown, prologue hold), the reason stands in the panel and
+  "Springen" is disabled. The current system shows no panel.
+- No confirmation dialog: "Springen", Enter or a double click start the charge at once; the panel already
+  showed the plan. A refusal still reaches the feed through the service's notice.
+- Charge: in every view the same panel shows the target, the progress, a jammer that holds the charge, and
+  who stays behind if the jump fires now, grouped by squad as in the roster, with their zone or the hangar of
+  a capital ship that cannot pay. "Alle zurückrufen" (also Ctrl+H) recalls exactly those ships; "Abbrechen"
+  cancels the charge.
+- The panel blocks world clicks behind it; galaxy clicks over HUD panels no longer select a system.
+- The IMGUI developer overlay moves below the panel while it shows, because IMGUI draws above UI Toolkit.
+- Not yet (wireframe): the roster's jump mode with ✓ per capital ship, and the J shortcut.

@@ -41,15 +41,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4881576627124305994
-  - m_Id: 943271937
-    m_Localized: held
-    m_Metadata:
-      m_Items: []
-  - m_Id: 943271938
-    m_Localized: '{count} outside'
-    m_Metadata:
-      m_Items:
-      - rid: 4881576627124305994
   - m_Id: 943271939
     m_Localized: '{count:N0}'
     m_Metadata:
@@ -181,6 +172,46 @@ MonoBehaviour:
     m_Localized: Has no hangar
     m_Metadata:
       m_Items: []
+  - m_Id: 32302100459520
+    m_Localized: JUMP TO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302134013952
+    m_Localized: JUMP CHARGING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302134013953
+    m_Localized: '{distance} ly'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 32302138208256
+    m_Localized: '{elapsed} / {total} s'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 32302138208257
+    m_Localized: STAYS BEHIND IF THE JUMP FIRES NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208258
+    m_Localized: '{count:plural:1 ship|{} ships}'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 32302138208259
+    m_Localized: in the hangar of {carrier}
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 32302138208260
+    m_Localized: "\u2713 Every capital ship can pay"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208261
+    m_Localized: Recall all  Ctrl+H
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -191,7 +222,6 @@ MonoBehaviour:
         m_SharedEntries:
         - id: 939077632
         - id: 943271936
-        - id: 943271938
         - id: 943271939
         - id: 943271944
         - id: 943271947
@@ -207,3 +237,7 @@ MonoBehaviour:
         - id: 14861957935108
         - id: 14861957935109
         - id: 14861957935110
+        - id: 32302134013953
+        - id: 32302138208256
+        - id: 32302138208258
+        - id: 32302138208259

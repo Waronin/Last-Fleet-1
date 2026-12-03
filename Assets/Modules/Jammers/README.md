@@ -52,7 +52,7 @@ and would stay behind, and whether a jammer holds the charge; launching during t
 | `JammerRules` (Model) | Ring check, the capital ships' middle, the hold point clear of hulls, when to set a new course. |
 | `JumpJammer` | On the jammer: ring radius and the pulsing ring; `IsJamming` (in space, Pronin side, not stunned). |
 | `JammerService` (scene) | Steers every jammer and is the fleet jump's `IFleetJumpInterference`: it names the jammer whose ring holds a capital ship. |
-| `IFleetJumpInterference` (FleetJump) | What can hold the jump. `FleetJumpService` pauses the charge (`FleetJumpDrive.Advance(…, isChargePaused)`), raises "jammed" and "free again" notices, and gives `InterferenceSource` and `SmallShipsLeftBehindIfJumpingNow` to the jump status. |
+| `IFleetJumpInterference` (FleetJump) | What can hold the jump. `FleetJumpService` pauses the charge (`FleetJumpDrive.Advance(…, isChargePaused)`), raises "jammed" and "free again" notices, and gives `InterferenceSource` to the jump panel. |
 | `Hangar.LaunchByPlayer` (Ships) + `PlayerLaunches` (ShipControl) | A launch on purpose that goes through the hold; `HangarCommandInput.LaunchShips`, the right-click commands of `ShipCommandInput` and `MineFieldTargetingInput` use it. |
 | `JammerWaveRules` (Pursuit) | Whether a wave brings a jammer; `ProninAttack` launches it first. |
 | `JammerPrefabBuilder` (Ships/Editor) | Blockout prefab in `Jammers/Prefabs`: white disc with four antenna spikes, acid-green emitter dome and ring. Part of *Last Fleet / Rebuild Ship Prefabs*. |

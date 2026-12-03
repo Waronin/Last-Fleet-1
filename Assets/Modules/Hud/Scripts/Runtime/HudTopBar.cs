@@ -216,18 +216,8 @@ namespace LastFleet.Hud
                 case FleetJumpState.CoolingDown:
                     return StatusPart(HudTexts.JumpCoolingDown.Format(("remaining", ClockFormat.MinutesSeconds(drive.CooldownRemainingSeconds))));
                 case FleetJumpState.Charging:
-                    string status = StatusPart(HudTexts.JumpCharging.Format(("remaining", ClockFormat.MinutesSeconds(drive.ChargeRemainingSeconds))));
-                    // Transitional: the jump panel (migration step 6) takes over jamming and ships left behind.
-                    if (_fleetJump.InterferenceSource != null)
-                    {
-                        status += StatusPart(HudTexts.JumpHeld.Format());
-                    }
-                    int outside = _fleetJump.SmallShipsLeftBehindIfJumpingNow;
-                    if (outside > 0)
-                    {
-                        status += StatusPart(HudTexts.ShipsOutside.Format(("count", outside)));
-                    }
-                    return status;
+                    // Jamming and the ships left behind are shown by the jump panel.
+                    return StatusPart(HudTexts.JumpCharging.Format(("remaining", ClockFormat.MinutesSeconds(drive.ChargeRemainingSeconds))));
                 default:
                     return StatusPart(HudTexts.JumpReady.Format());
             }

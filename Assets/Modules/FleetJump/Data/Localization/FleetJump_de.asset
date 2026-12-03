@@ -41,11 +41,6 @@ MonoBehaviour:
     m_Localized: Springen (Enter)
     m_Metadata:
       m_Items: []
-  - m_Id: 855191555
-    m_Localized: Sprung nach {system} ({distance} Lj)?
-    m_Metadata:
-      m_Items:
-      - rid: 5599358707687751756
   - m_Id: 855191556
     m_Localized: "{ship}: -{cost} Treibstoff, {left} \xFCbrig (noch {jumps:plural:1 weiter Sprung|{} weite Spr\xFCnge})"
     m_Metadata:
@@ -53,11 +48,6 @@ MonoBehaviour:
       - rid: 5599358707687751756
   - m_Id: 855191557
     m_Localized: "{ship} bleibt zur\xFCck: braucht {cost} Treibstoff, hat {left}."
-    m_Metadata:
-      m_Items:
-      - rid: 5599358707687751756
-  - m_Id: 855191558
-    m_Localized: '{count:plural:1 kleines Schiff ist|{} kleine Schiffe sind} nicht im Hangar und gehen verloren:'
     m_Metadata:
       m_Items:
       - rid: 5599358707687751756
@@ -134,10 +124,8 @@ MonoBehaviour:
         m_SharedEntries:
         - id: 821637120
         - id: 855191552
-        - id: 855191555
         - id: 855191556
         - id: 855191557
-        - id: 855191558
         - id: 855191561
         - id: 855191562
         - id: 855191563

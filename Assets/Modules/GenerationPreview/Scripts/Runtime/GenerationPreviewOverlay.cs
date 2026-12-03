@@ -42,7 +42,13 @@ namespace LastFleet.GenerationPreview
 
         void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(LeftPixels, TopPixels, PanelWidth, Screen.height - TopPixels - Margin));
+            float top = TopPixels;
+            // IMGUI draws above UI Toolkit, so the overlay moves below the jump panel while that shows.
+            if (_controller.JumpPanel.TryGetScreenArea(out Rect jumpPanel))
+            {
+                top = Screen.height - jumpPanel.yMin + Margin;
+            }
+            GUILayout.BeginArea(new Rect(LeftPixels, top, PanelWidth, Mathf.Max(0f, Screen.height - top - Margin)));
             GUILayout.BeginVertical(GUI.skin.box);
             switch (_controller.Mode)
             {
@@ -59,16 +65,16 @@ namespace LastFleet.GenerationPreview
             GUILayout.EndVertical();
             if (Event.current.type == EventType.Repaint)
             {
-                BlockPanelForShipInput(GUILayoutUtility.GetLastRect());
+                BlockPanelForShipInput(GUILayoutUtility.GetLastRect(), top);
             }
             GUILayout.EndArea();
         }
 
         /// <summary>Keeps clicks on the panel from also selecting or ordering ships behind it.</summary>
-        void BlockPanelForShipInput(Rect panelInArea)
+        void BlockPanelForShipInput(Rect panelInArea, float top)
         {
             // GUI coordinates start top left, Input System screen coordinates bottom left.
-            Rect screen = new Rect(LeftPixels + panelInArea.x, Screen.height - TopPixels - panelInArea.yMax, panelInArea.width, panelInArea.height);
+            Rect screen = new Rect(LeftPixels + panelInArea.x, Screen.height - top - panelInArea.yMax, panelInArea.width, panelInArea.height);
             _controller.ShipInput.SetBlockedScreenArea(this, screen);
         }
 

@@ -19,10 +19,6 @@ namespace LastFleet.Hud
         /// <summary>{remaining}</summary>
         public static readonly GameTextKey JumpCharging = new GameTextKey(Table, "top-bar.jump-charging");
 
-        public static readonly GameTextKey JumpHeld = new GameTextKey(Table, "top-bar.jump-held");
-
-        /// <summary>{count}: small ships that would stay behind</summary>
-        public static readonly GameTextKey ShipsOutside = new GameTextKey(Table, "top-bar.ships-outside");
 
         /// <summary>{count} with the language's thousands separator</summary>
         public static readonly GameTextKey Count = new GameTextKey(Table, "top-bar.count");
@@ -88,7 +84,29 @@ namespace LastFleet.Hud
         /// <summary>{squad}, {carrier}, {reason}</summary>
         public static readonly GameTextKey RosterDockRefused = new GameTextKey(Table, "roster.dock-refused");
 
-        public static readonly GameTextKey JumpButton =new GameTextKey(Table, "top-bar.jump-button");
+        public static readonly GameTextKey JumpPanelPlanCaption = new GameTextKey(Table, "jump-panel.plan-caption");
+
+        public static readonly GameTextKey JumpPanelChargingCaption = new GameTextKey(Table, "jump-panel.charging-caption");
+
+        /// <summary>{distance} in light years</summary>
+        public static readonly GameTextKey JumpPanelDistance = new GameTextKey(Table, "jump-panel.distance");
+
+        /// <summary>{elapsed}, {total} in whole seconds</summary>
+        public static readonly GameTextKey JumpPanelProgress = new GameTextKey(Table, "jump-panel.progress");
+
+        public static readonly GameTextKey JumpPanelLeftBehindHeader = new GameTextKey(Table, "jump-panel.left-behind-header");
+
+        /// <summary>{count} ships of one squad that stay behind</summary>
+        public static readonly GameTextKey JumpPanelShipCount = new GameTextKey(Table, "jump-panel.ship-count");
+
+        /// <summary>{carrier}: a capital ship that cannot pay and keeps them in its hangar</summary>
+        public static readonly GameTextKey JumpPanelInHangarOf = new GameTextKey(Table, "jump-panel.in-hangar-of");
+
+        public static readonly GameTextKey JumpPanelAllCanPay = new GameTextKey(Table, "jump-panel.all-can-pay");
+
+        public static readonly GameTextKey JumpPanelRecallAll = new GameTextKey(Table, "jump-panel.recall-all");
+
+        public static readonly GameTextKey JumpButton = new GameTextKey(Table, "top-bar.jump-button");
 
         /// <summary>{remaining}</summary>
         public static readonly GameTextKey JumpButtonCoolingDown = new GameTextKey(Table, "top-bar.jump-button-cooling-down");

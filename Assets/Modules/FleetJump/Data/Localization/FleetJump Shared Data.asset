@@ -35,20 +35,12 @@ MonoBehaviour:
     m_Key: button.confirm
     m_Metadata:
       m_Items: []
-  - m_Id: 855191555
-    m_Key: dialog.title
-    m_Metadata:
-      m_Items: []
   - m_Id: 855191556
     m_Key: dialog.jumping
     m_Metadata:
       m_Items: []
   - m_Id: 855191557
     m_Key: dialog.out-of-fuel
-    m_Metadata:
-      m_Items: []
-  - m_Id: 855191558
-    m_Key: dialog.small-ships
     m_Metadata:
       m_Items: []
   - m_Id: 855191559

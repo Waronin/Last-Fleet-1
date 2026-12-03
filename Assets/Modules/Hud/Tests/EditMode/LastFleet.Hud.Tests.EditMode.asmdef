@@ -3,6 +3,7 @@
     "rootNamespace": "LastFleet.Hud.Tests",
     "references": [
         "LastFleet.Hud",
+        "LastFleet.Ships",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

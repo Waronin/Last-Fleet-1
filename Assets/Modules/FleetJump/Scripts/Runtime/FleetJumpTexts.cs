@@ -29,17 +29,11 @@ namespace LastFleet.FleetJump
         public static readonly GameTextKey CancelButton = new GameTextKey(Table, "button.cancel");
         public static readonly GameTextKey ConfirmButton = new GameTextKey(Table, "button.confirm");
 
-        /// <summary>{system}, {distance}</summary>
-        public static readonly GameTextKey DialogTitle = new GameTextKey(Table, "dialog.title");
-
         /// <summary>{ship}, {cost}, {left}, {jumps}</summary>
         public static readonly GameTextKey DialogJumpingLine = new GameTextKey(Table, "dialog.jumping");
 
         /// <summary>{ship}, {cost}, {left}</summary>
         public static readonly GameTextKey DialogOutOfFuelLine = new GameTextKey(Table, "dialog.out-of-fuel");
-
-        /// <summary>{count}</summary>
-        public static readonly GameTextKey DialogSmallShipsHeader = new GameTextKey(Table, "dialog.small-ships");
 
         public static readonly GameTextKey DialogNobodyLeftBehind = new GameTextKey(Table, "dialog.nobody-left-behind");
 

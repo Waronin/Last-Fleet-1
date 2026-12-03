@@ -37,6 +37,9 @@ namespace LastFleet.FleetJump
         public float CooldownRemainingSeconds { get; private set; }
         public float ChargeRemainingSeconds { get; private set; }
 
+        /// <summary>How long a full charge takes, without pauses.</summary>
+        public float ChargeSeconds => _chargeSeconds;
+
         /// <summary>The system the drive charges towards, or -1.</summary>
         public int TargetSystemIndex { get; private set; }
 

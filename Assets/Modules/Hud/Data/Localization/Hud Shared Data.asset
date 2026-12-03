@@ -35,14 +35,6 @@ MonoBehaviour:
     m_Key: top-bar.jump-charging
     m_Metadata:
       m_Items: []
-  - m_Id: 943271937
-    m_Key: top-bar.jump-held
-    m_Metadata:
-      m_Items: []
-  - m_Id: 943271938
-    m_Key: top-bar.ships-outside
-    m_Metadata:
-      m_Items: []
   - m_Id: 943271939
     m_Key: top-bar.count
     m_Metadata:
@@ -157,6 +149,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 15449647034368
     m_Key: roster.dock-no-hangar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302100459520
+    m_Key: jump-panel.plan-caption
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302134013952
+    m_Key: jump-panel.charging-caption
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302134013953
+    m_Key: jump-panel.distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208256
+    m_Key: jump-panel.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208257
+    m_Key: jump-panel.left-behind-header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208258
+    m_Key: jump-panel.ship-count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208259
+    m_Key: jump-panel.in-hangar-of
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208260
+    m_Key: jump-panel.all-can-pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208261
+    m_Key: jump-panel.recall-all
     m_Metadata:
       m_Items: []
   m_Metadata:

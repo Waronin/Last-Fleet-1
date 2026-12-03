@@ -41,15 +41,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4881576627124305993
-  - m_Id: 943271937
-    m_Localized: angehalten
-    m_Metadata:
-      m_Items: []
-  - m_Id: 943271938
-    m_Localized: "{count} drau\xDFen"
-    m_Metadata:
-      m_Items:
-      - rid: 4881576627124305993
   - m_Id: 943271939
     m_Localized: '{count:N0}'
     m_Metadata:
@@ -181,6 +172,46 @@ MonoBehaviour:
     m_Localized: Hat keinen Hangar
     m_Metadata:
       m_Items: []
+  - m_Id: 32302100459520
+    m_Localized: SPRUNG NACH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302134013952
+    m_Localized: "SPRUNG L\xC4DT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302134013953
+    m_Localized: '{distance} Lj'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 32302138208256
+    m_Localized: '{elapsed} / {total} s'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 32302138208257
+    m_Localized: "BLEIBT ZUR\xDCCK, WENN DER SPRUNG JETZT AUSL\xD6ST"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208258
+    m_Localized: '{count:plural:1 Schiff|{} Schiffe}'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 32302138208259
+    m_Localized: im Hangar von {carrier}
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 32302138208260
+    m_Localized: "\u2713 Alle Gro\xDFschiffe k\xF6nnen zahlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32302138208261
+    m_Localized: "Alle zur\xFCckrufen  Strg+H"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -191,7 +222,6 @@ MonoBehaviour:
         m_SharedEntries:
         - id: 939077632
         - id: 943271936
-        - id: 943271938
         - id: 943271939
         - id: 943271944
         - id: 943271947
@@ -207,3 +237,7 @@ MonoBehaviour:
         - id: 14861957935108
         - id: 14861957935109
         - id: 14861957935110
+        - id: 32302134013953
+        - id: 32302138208256
+        - id: 32302138208258
+        - id: 32302138208259

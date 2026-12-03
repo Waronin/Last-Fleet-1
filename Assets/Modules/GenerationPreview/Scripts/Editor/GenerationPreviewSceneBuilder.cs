@@ -238,8 +238,7 @@ namespace LastFleet.GenerationPreview.Editor
             JammerService jammers = pursuitObject.AddComponent<JammerService>();
             EditorAssetUtility.SetReferences(jammers, ("_fleet", shipRegistry), ("_pronin", proninRegistry), ("_zoneWorld", zoneWorld),
                 ("_fleetJump", fleetJump));
-            FleetJumpDialog jumpDialog = supplyBarObject.AddComponent<FleetJumpDialog>();
-            EditorAssetUtility.SetReferences(jumpDialog, ("_fleetJump", fleetJump), ("_shipInput", shipInput));
+            HudJumpPanel jumpPanel = CreateJumpPanel(fleetJump, shipRegistry, hangarInput, shipInput);
 
             FleetModuleService fleetModules = shipsObject.AddComponent<FleetModuleService>();
             EditorAssetUtility.SetReferences(fleetModules, ("_fleet", shipRegistry), ("_rewards", rewards));
@@ -272,7 +271,7 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_rewards", rewards));
             QuestLogPanel questLog = questObject.AddComponent<QuestLogPanel>();
             EditorAssetUtility.SetReferences(questLog, ("_quests", quests), ("_shipInput", shipInput), ("_requests", requests));
-            EditorAssetUtility.SetReferences(jumpDialog, ("_quests", quests));
+            EditorAssetUtility.SetReferences(jumpPanel, ("_quests", quests));
 
             RunEndWindow runEndWindow = questObject.AddComponent<RunEndWindow>();
             EditorAssetUtility.SetReferences(runEndWindow, ("_shipInput", shipInput));
@@ -291,7 +290,7 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_galaxyMapView", mapView), ("_starSystemView", systemView), ("_zoneWorld", zoneWorld),
                 ("_environment", environment), ("_cameraRig", cameraRig), ("_shipRegistry", shipRegistry),
                 ("_shipInput", shipInput), ("_groupInput", groupInput), ("_hangarInput", hangarInput), ("_mining", mining),
-                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_feed", feed), ("_shipPanel", shipPanel), ("_quests", quests),
+                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpPanel", jumpPanel), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_feed", feed), ("_shipPanel", shipPanel), ("_quests", quests),
                 ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_mines", mines), ("_mineTargeting", mineTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
                 ("_cruiserPrefab", CombatShipPrefabBuilder.LoadOrCreateCruiser()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateFighter()),
@@ -378,6 +377,22 @@ namespace LastFleet.GenerationPreview.Editor
             HudFeed feed = feedObject.AddComponent<HudFeed>();
             EditorAssetUtility.SetReferences(feed, ("_document", document));
             return feed;
+        }
+
+        static HudJumpPanel CreateJumpPanel(FleetJumpService fleetJump, ShipRegistry fleet, HangarCommandInput hangarInput, ShipCommandInput shipInput)
+        {
+            GameObject panelObject = new GameObject("HUD Jump Panel");
+            UIDocument document = panelObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudJumpPanel.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD jump panel layout " + HudFolder + "/HudJumpPanel.uxml is missing.");
+            }
+            HudJumpPanel panel = panelObject.AddComponent<HudJumpPanel>();
+            EditorAssetUtility.SetReferences(panel, ("_document", document), ("_fleetJump", fleetJump), ("_fleet", fleet), ("_hangarInput", hangarInput),
+                ("_shipInput", shipInput));
+            return panel;
         }
 
         static HudContextMenu CreateContextMenu(ShipCommandInput shipInput)

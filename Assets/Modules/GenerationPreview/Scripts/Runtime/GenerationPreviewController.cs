@@ -103,7 +103,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] LateSignalReceiver _lateSignals;
         [SerializeField] ProninAttack _proninAttack;
         [SerializeField] FleetJumpService _fleetJump;
-        [SerializeField] FleetJumpDialog _jumpDialog;
+        [SerializeField] HudJumpPanel _jumpPanel;
         [SerializeField] HudTopBar _topBar;
         [SerializeField] HudFleetRoster _fleetRoster;
         [SerializeField] HudContextMenu _contextMenu;
@@ -178,6 +178,7 @@ namespace LastFleet.GenerationPreview
         public IReadOnlyList<Squad> Squads => _shipRegistry.Squads.Squads;
         public ControlGroups ControlGroups => _groupInput.Groups;
         public ShipCommandInput ShipInput => _shipInput;
+        public HudJumpPanel JumpPanel => _jumpPanel;
         public FleetPopulation Population => _population;
         public FleetInventory Inventory => _rewards.Inventory;
         public int VisitedSystemCount => _runZones != null ? _runZones.VisitedSystemCount : 0;
@@ -189,7 +190,7 @@ namespace LastFleet.GenerationPreview
         {
             if (_galaxyMapView == null || _starSystemView == null || _zoneWorld == null || _environment == null ||
                 _cameraRig == null || _shipRegistry == null || _shipInput == null || _groupInput == null ||
-                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpDialog == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _shipPanel == null || _quests == null ||
+                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpPanel == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _shipPanel == null || _quests == null ||
                 _refineryPrefab == null || _tankerPrefab == null || _linerPrefab == null || _harvesterPrefab == null || _shuttlePrefab == null ||
                 _cruiserPrefab == null || _fighterPrefab == null)
             {
@@ -453,8 +454,8 @@ namespace LastFleet.GenerationPreview
         {
             Keyboard keyboard = Keyboard.current;
             Mouse mouse = Mouse.current;
-            // The jump warning takes the keyboard while it is open; the end screen ends all input but its button.
-            if (keyboard == null || mouse == null || _jumpDialog.IsOpen || (_runEndWindow != null && _runEndWindow.IsOpen))
+            // The end screen ends all input but its button.
+            if (keyboard == null || mouse == null || (_runEndWindow != null && _runEndWindow.IsOpen))
             {
                 return;
             }
@@ -499,11 +500,12 @@ namespace LastFleet.GenerationPreview
             {
                 RequestJump(SelectedSystemIndex);
             }
-            else if (mouse.leftButton.wasPressedThisFrame &&
+            else if (mouse.leftButton.wasPressedThisFrame && !_shipInput.IsOverUi(mouse.position.ReadValue()) &&
                      _galaxyMapView.TryPickSystem(_cameraRig.Camera, mouse.position.ReadValue(), _pickRadiusPixels, out int systemIndex))
             {
                 // A click only marks the target; range, lines and camera stay on the fleet's system.
                 _galaxyMapView.Select(systemIndex);
+                _jumpPanel.ShowPlan(systemIndex);
                 if (RegisterClick(systemIndex))
                 {
                     RequestJump(systemIndex);
@@ -710,7 +712,7 @@ namespace LastFleet.GenerationPreview
             }
             _zoneWorld.Clear();
             _starSystemView.Clear();
-            _jumpDialog.Close();
+            _jumpPanel.HidePlan();
             GalaxyLayout galaxy = GalaxyGenerator.Generate((ulong)_galaxySeed, _galaxySettings);
             _galaxyMapView.Show(galaxy);
 
@@ -771,6 +773,7 @@ namespace LastFleet.GenerationPreview
         {
             _contextMenu.Close();
             Mode = GenerationPreviewMode.GalaxyMap;
+            _jumpPanel.ShowPlan(SelectedSystemIndex);
             _shipInput.SetActiveZone(null);
             _starSystemView.SetVisible(false);
             _galaxyMapView.SetVisible(true);
@@ -793,8 +796,8 @@ namespace LastFleet.GenerationPreview
         }
 
         /// <summary>
-        /// Shows the jump warning for a system in range; the current system leads back to its map, and
-        /// a jump that cannot start says why.
+        /// Starts the charge towards a system, as the jump panel shows it; the current system leads back to its
+        /// map. A jump that cannot start says why through the service.
         /// </summary>
         void RequestJump(int systemIndex)
         {
@@ -803,13 +806,7 @@ namespace LastFleet.GenerationPreview
                 ShowStarSystemMap();
                 return;
             }
-            GameText blocked = _fleetJump.BlockedReason(systemIndex);
-            if (blocked != null)
-            {
-                ShowNotice(blocked);
-                return;
-            }
-            _jumpDialog.Open(systemIndex);
+            _fleetJump.TryStartCharge(systemIndex);
         }
 
         /// <summary>The galaxy map rings every system with a quest step waiting, the system map the zones to go to.</summary>
@@ -972,6 +969,7 @@ namespace LastFleet.GenerationPreview
         void ShowStarSystemMap()
         {
             _contextMenu.Close();
+            _jumpPanel.HidePlan();
             Mode = GenerationPreviewMode.StarSystem;
             CurrentZone = null;
             _shipInput.SetActiveZone(null);
@@ -1015,6 +1013,7 @@ namespace LastFleet.GenerationPreview
         void ShowZone(ZoneView view)
         {
             _contextMenu.Close();
+            _jumpPanel.HidePlan();
             Mode = GenerationPreviewMode.Zone;
             CurrentZone = view;
             _lastZone = view;

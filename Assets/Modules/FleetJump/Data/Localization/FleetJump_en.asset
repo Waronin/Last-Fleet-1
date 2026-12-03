@@ -41,11 +41,6 @@ MonoBehaviour:
     m_Localized: Jump (Enter)
     m_Metadata:
       m_Items: []
-  - m_Id: 855191555
-    m_Localized: Jump to {system} ({distance} ly)?
-    m_Metadata:
-      m_Items:
-      - rid: 5599358707687751757
   - m_Id: 855191556
     m_Localized: '{ship}: -{cost} fuel, {left} left ({jumps:plural:1 more full jump|{} more full jumps})'
     m_Metadata:
@@ -53,11 +48,6 @@ MonoBehaviour:
       - rid: 5599358707687751757
   - m_Id: 855191557
     m_Localized: '{ship} stays behind: needs {cost} fuel, has {left}.'
-    m_Metadata:
-      m_Items:
-      - rid: 5599358707687751757
-  - m_Id: 855191558
-    m_Localized: '{count:plural:1 small ship is|{} small ships are} not in a hangar and will be lost:'
     m_Metadata:
       m_Items:
       - rid: 5599358707687751757
@@ -134,10 +124,8 @@ MonoBehaviour:
         m_SharedEntries:
         - id: 821637120
         - id: 855191552
-        - id: 855191555
         - id: 855191556
         - id: 855191557
-        - id: 855191558
         - id: 855191561
         - id: 855191562
         - id: 855191563

@@ -72,7 +72,7 @@ Hooks added to other modules for quests, all generic:
 - `Galaxy`: `GalaxyMapView.SetHighlightedSystems`.
 - `StarSystem`: `StarSystemView.SetHighlightedPointsOfInterest`.
 - `Inspection`: a hail goes to the station's contact while it has something to say, and can be repeated.
-- `Hud`: `FleetJumpDialog` names the quest step in the target system (optional reference).
+- `Hud`: `HudJumpPanel` names the quest step in the target system (optional reference).
 - `GenerationPreview`: the controller starts Meltdown in `StartNewRun` and calls `SystemEntered` after
   `ZoneWorld.Show`. The scene builder adds a *Quests* object (dialogue service and window, director, log).
 

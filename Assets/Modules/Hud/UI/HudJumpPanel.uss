@@ -1,0 +1,140 @@
+/* The one place for the jump (wireframe note 12): top centre below the top bar. */
+.jump-panel {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    width: 600px;
+    translate: -50% 0;
+    padding: 8px 10px;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--hud-text);
+}
+
+.jump-panel--hidden {
+    display: none;
+}
+
+.jump-panel__head {
+    flex-direction: row;
+    align-items: center;
+}
+
+.jump-panel__target {
+    color: var(--hud-text);
+    -unity-font-style: bold;
+    font-size: 14px;
+    padding: 0;
+    margin: 0 8px 0 0;
+}
+
+.jump-panel__quest {
+    color: var(--hud-fleet);
+    font-size: 11px;
+    padding: 1px 6px;
+    margin: 0;
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: var(--hud-fleet);
+}
+
+.jump-panel__progress {
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 3px;
+    background-color: rgb(58, 62, 70);
+    overflow: hidden;
+}
+
+.jump-panel__progress-fill {
+    height: 100%;
+    background-color: var(--hud-text);
+}
+
+.jump-panel__jammed {
+    color: rgb(182, 227, 107);
+    font-size: 12px;
+    white-space: normal;
+    margin: 8px 0 0 0;
+    padding: 5px 8px;
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: rgb(108, 138, 58);
+    background-color: rgb(31, 38, 24);
+}
+
+.jump-panel__blocked {
+    color: var(--hud-warning);
+    font-size: 12px;
+    white-space: normal;
+    padding: 0;
+    margin: 8px 0 0 0;
+}
+
+.jump-panel__section {
+    margin-top: 8px;
+}
+
+.jump-panel__line {
+    color: var(--hud-text);
+    font-size: 12px;
+    white-space: normal;
+    padding: 0;
+    margin: 2px 0 0 0;
+}
+
+.jump-panel__line--critical {
+    color: var(--hud-critical);
+}
+
+.jump-left-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left-width: 3px;
+    border-color: var(--hud-critical);
+    background-color: rgb(42, 30, 30);
+}
+
+.jump-left-row__name {
+    color: var(--hud-text);
+    -unity-font-style: bold;
+    font-size: 12px;
+    padding: 0;
+    margin: 0 8px 0 0;
+}
+
+.jump-left-row__note {
+    color: var(--hud-muted);
+    font-size: 12px;
+    padding: 0;
+    margin: 0 8px 0 0;
+}
+
+.jump-left-row__place {
+    color: var(--hud-text);
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+.jump-panel__actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* The first visible button sits flush with the panel's edge. */
+.jump-panel__first-button {
+    margin-left: 0;
+}
+
+.jump-panel__ok {
+    color: var(--hud-ok);
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+}

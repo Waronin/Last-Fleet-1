@@ -27,32 +27,9 @@ namespace LastFleet.FleetJump
         GalaxyLayout _galaxy;
         FleetJumpDrive _drive;
         GameText _holdReason;
-        int _smallShipsOutsideFrame = -1;
-        int _smallShipsOutside;
 
         /// <summary>Who interferes with the jump right now, e.g. a Pronin jammer; null without interference.</summary>
         public GameText InterferenceSource { get; private set; }
-
-        /// <summary>
-        /// While the drive charges: how many small ships would stay behind if it jumped now, because they are
-        /// not in a hangar of a jumping ship. 0 otherwise.
-        /// </summary>
-        public int SmallShipsLeftBehindIfJumpingNow
-        {
-            get
-            {
-                if (Drive == null || _drive.State != FleetJumpState.Charging)
-                {
-                    return 0;
-                }
-                if (_smallShipsOutsideFrame != Time.frameCount)
-                {
-                    _smallShipsOutsideFrame = Time.frameCount;
-                    _smallShipsOutside = Plan(_drive.TargetSystemIndex).SmallShipsLeftBehind.Count;
-                }
-                return _smallShipsOutside;
-            }
-        }
 
         /// <summary>
         /// The capital ship with the fewest full-range jumps left in its own tank. It limits how far the fleet
