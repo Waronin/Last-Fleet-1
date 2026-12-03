@@ -1,8 +1,8 @@
 # HUD
 
 Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
-roster (`HudFleetRoster`) and the context menu (`HudContextMenu`). Still IMGUI: jump dialog, success toasts and
-the ship window of the selection (`InspectionPanel`).
+roster (`HudFleetRoster`), the context menu (`HudContextMenu`) and the feed (`HudFeed`). Still IMGUI: jump
+dialog and the ship window of the selection (`InspectionPanel`).
 
 ## Top bar (UI Toolkit, migration step 1)
 
@@ -130,21 +130,26 @@ Home dock reassignment:
 - A squad outside keeps its task; only the assignment changes. A squad in the hangar launches and flies over.
 - A full dock refuses with a reason. Reassignment is blocked while the jump charges.
 
-## Success toasts
+## Feed (UI Toolkit, migration step 4)
 
-Small moment-to-moment wins pop up at the top centre, below the jump status and the fleet module button
-(`SuccessToasts`, timing in `SuccessToastQueue`).
+`HudFeed` with `UI/HudFeed.uxml` and `.uss`, top right below the top bar (timing in `FeedTimeline`). It replaces
+the notice list of the developer overlay and the success toasts at the top centre.
 
-Agreed behaviour:
+- Every notice of the services reaches it through `GenerationPreviewController.ShowNotice`; small wins arrive as
+  success entries with a green edge (designer decision 2026-12-03: one place for events, the toasts are gone).
+  An event with both a notice and a success shows both entries.
+- All entries weigh the same for now (designer decision 2026-12-03): at most 3, newest on top, each 6 s with a
+  short fade in and out, on real time. A new entry pushes out the oldest, so the feed never lags behind.
+- The feed only shows; clicks pass through to the ships.
+- Not yet (wireframe): critical entries pinned until confirmed, warnings, and "go there" buttons. The notices
+  carry no severity or place yet; that needs a classification at each source.
 
-- Up to 3 toasts at once, 4 s each with a short fade in and out, on real time (time compression does not rush them).
-  Further toasts wait; in a burst at most 8 wait and the oldest waiting ones give way.
-- Toasts only show; clicks pass through to the ships. The matching notice still goes to the notice feed.
-- Sources raise a `Success` event next to their `Notice` event; `SuccessToastSources` (GenerationPreview) connects them:
-  - People rescued: every time a ferry sets people down on a carrier (`FleetPopulation`), and survivors aboard a
-    recovered stranded ship.
-  - New ship in the fleet: a recovered stranded ship (`StrandedShipRecovery`) or a recrewed abandoned ship (`CrewTransferService`).
-  - Water looks good: only after a low-water warning, once the water lasts at least 15 minutes again (`FleetWaterSupply`).
-  - Zone secured: the last enemy in a zone with fleet ships falls (`CombatService`).
-  - Finds secured: finds unloaded into the fleet (`RewardDelivery`).
-  - Deposit mined out: reported by the harvester whose extraction emptied it (`MiningCoordinator`).
+Sources of success entries raise a `Success` event next to their `Notice` event; `SuccessFeedSources`
+(GenerationPreview) connects them:
+- People rescued: every time a ferry sets people down on a carrier (`FleetPopulation`), and survivors aboard a
+  recovered stranded ship.
+- New ship in the fleet: a recovered stranded ship (`StrandedShipRecovery`) or a recrewed abandoned ship (`CrewTransferService`).
+- Water looks good: only after a low-water warning, once the water lasts at least 15 minutes again (`FleetWaterSupply`).
+- Zone secured: the last enemy in a zone with fleet ships falls (`CombatService`).
+- Finds secured: finds unloaded into the fleet (`RewardDelivery`).
+- Deposit mined out: reported by the harvester whose extraction emptied it (`MiningCoordinator`).

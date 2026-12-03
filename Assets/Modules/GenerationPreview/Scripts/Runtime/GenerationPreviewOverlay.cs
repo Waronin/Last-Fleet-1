@@ -56,11 +56,6 @@ namespace LastFleet.GenerationPreview
                     DrawZone();
                     break;
             }
-            GUILayout.Space(6f);
-            foreach (GameText notice in _controller.RecentNotices)
-            {
-                GUILayout.Label(GameTextResolver.Resolve(notice));
-            }
             GUILayout.EndVertical();
             if (Event.current.type == EventType.Repaint)
             {

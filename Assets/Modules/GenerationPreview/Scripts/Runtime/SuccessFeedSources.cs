@@ -11,12 +11,12 @@ using UnityEngine;
 namespace LastFleet.GenerationPreview
 {
     /// <summary>
-    /// Connects the services that report small wins to the success popups. The matching notices still go to the
-    /// notice feed through the controller; this only adds the popup. Optional services are skipped when missing.
+    /// Connects the services that report small wins to the HUD feed as success entries. Their matching notices also
+    /// reach the feed, as normal entries through the controller. Optional services are skipped when missing.
     /// </summary>
-    public sealed class SuccessToastSources : MonoBehaviour
+    public sealed class SuccessFeedSources : MonoBehaviour
     {
-        [SerializeField] SuccessToasts _toasts;
+        [SerializeField] HudFeed _feed;
         [SerializeField] FleetPopulation _population;
         [SerializeField] CombatService _combat;
         [SerializeField] RewardDelivery _rewards;
@@ -30,50 +30,50 @@ namespace LastFleet.GenerationPreview
 
         void Awake()
         {
-            if (_toasts == null || _population == null || _combat == null || _rewards == null || _mining == null)
+            if (_feed == null || _population == null || _combat == null || _rewards == null || _mining == null)
             {
-                Debug.LogError("SuccessToastSources needs the success toasts, the fleet population, combat, reward delivery and mining.", this);
+                Debug.LogError("SuccessFeedSources needs the HUD feed, the fleet population, combat, reward delivery and mining.", this);
                 enabled = false;
             }
         }
 
         void OnEnable()
         {
-            _population.Success += _toasts.Show;
-            _combat.Success += _toasts.Show;
-            _rewards.Success += _toasts.Show;
-            _mining.Success += _toasts.Show;
+            _population.Success += _feed.ShowSuccess;
+            _combat.Success += _feed.ShowSuccess;
+            _rewards.Success += _feed.ShowSuccess;
+            _mining.Success += _feed.ShowSuccess;
             if (_water != null)
             {
-                _water.Success += _toasts.Show;
+                _water.Success += _feed.ShowSuccess;
             }
             if (_strandedShips != null)
             {
-                _strandedShips.Success += _toasts.Show;
+                _strandedShips.Success += _feed.ShowSuccess;
             }
             if (_crewTransfer != null)
             {
-                _crewTransfer.Success += _toasts.Show;
+                _crewTransfer.Success += _feed.ShowSuccess;
             }
         }
 
         void OnDisable()
         {
-            _population.Success -= _toasts.Show;
-            _combat.Success -= _toasts.Show;
-            _rewards.Success -= _toasts.Show;
-            _mining.Success -= _toasts.Show;
+            _population.Success -= _feed.ShowSuccess;
+            _combat.Success -= _feed.ShowSuccess;
+            _rewards.Success -= _feed.ShowSuccess;
+            _mining.Success -= _feed.ShowSuccess;
             if (_water != null)
             {
-                _water.Success -= _toasts.Show;
+                _water.Success -= _feed.ShowSuccess;
             }
             if (_strandedShips != null)
             {
-                _strandedShips.Success -= _toasts.Show;
+                _strandedShips.Success -= _feed.ShowSuccess;
             }
             if (_crewTransfer != null)
             {
-                _crewTransfer.Success -= _toasts.Show;
+                _crewTransfer.Success -= _feed.ShowSuccess;
             }
         }
     }

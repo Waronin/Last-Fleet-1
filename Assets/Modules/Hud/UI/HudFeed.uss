@@ -1,0 +1,23 @@
+/* Event feed, top right below the top bar (wireframe note 4): events only, at most three, newest first. */
+.feed {
+    position: absolute;
+    right: 16px;
+    top: 64px;
+    width: 300px;
+}
+
+.feed-entry {
+    color: var(--hud-text);
+    font-size: 12px;
+    white-space: normal;
+    padding: 5px 8px;
+    margin: 0 0 4px 0;
+    border-radius: 4px;
+    border-left-width: 3px;
+    border-color: var(--hud-fleet);
+    background-color: var(--hud-panel);
+}
+
+.feed-entry--success {
+    border-color: var(--hud-ok);
+}

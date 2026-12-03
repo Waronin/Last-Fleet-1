@@ -210,6 +210,7 @@ namespace LastFleet.GenerationPreview.Editor
             EditorAssetUtility.SetReferences(recruitment, ("_registry", shipRegistry));
 
             HudContextMenu contextMenu = CreateContextMenu(shipInput);
+            HudFeed feed = CreateFeed();
 
             GameObject shipPanelObject = new GameObject("Ship Panel");
             InspectionPanel shipPanel = shipPanelObject.AddComponent<InspectionPanel>();
@@ -290,7 +291,7 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_galaxyMapView", mapView), ("_starSystemView", systemView), ("_zoneWorld", zoneWorld),
                 ("_environment", environment), ("_cameraRig", cameraRig), ("_shipRegistry", shipRegistry),
                 ("_shipInput", shipInput), ("_groupInput", groupInput), ("_hangarInput", hangarInput), ("_mining", mining),
-                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_shipPanel", shipPanel), ("_quests", quests),
+                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_feed", feed), ("_shipPanel", shipPanel), ("_quests", quests),
                 ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_mines", mines), ("_mineTargeting", mineTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
                 ("_cruiserPrefab", CombatShipPrefabBuilder.LoadOrCreateCruiser()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateFighter()),
@@ -319,9 +320,8 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_proninFighterPrefab", CombatShipPrefabBuilder.LoadOrCreateProninFighter()),
                 ("_proninBomberPrefab", BomberPrefabBuilder.LoadOrCreateBomber()),
                 ("_proninJammerPrefab", JammerPrefabBuilder.LoadOrCreateJammer()));
-            SuccessToasts successToasts = supplyBarObject.AddComponent<SuccessToasts>();
-            SuccessToastSources successSources = previewObject.AddComponent<SuccessToastSources>();
-            EditorAssetUtility.SetReferences(successSources, ("_toasts", successToasts), ("_population", population), ("_combat", combat),
+            SuccessFeedSources successSources = previewObject.AddComponent<SuccessFeedSources>();
+            EditorAssetUtility.SetReferences(successSources, ("_feed", feed), ("_population", population), ("_combat", combat),
                 ("_rewards", rewards), ("_mining", mining), ("_water", water), ("_strandedShips", strandedShips), ("_crewTransfer", crewTransfer));
 
             EditorAssetUtility.EnsureFolder(SceneFolder);
@@ -363,6 +363,21 @@ namespace LastFleet.GenerationPreview.Editor
             HudFleetRoster roster = rosterObject.AddComponent<HudFleetRoster>();
             EditorAssetUtility.SetReferences(roster, ("_document", document), ("_fleet", fleet), ("_shipInput", shipInput));
             return roster;
+        }
+
+        static HudFeed CreateFeed()
+        {
+            GameObject feedObject = new GameObject("HUD Feed");
+            UIDocument document = feedObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudFeed.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD feed layout " + HudFolder + "/HudFeed.uxml is missing.");
+            }
+            HudFeed feed = feedObject.AddComponent<HudFeed>();
+            EditorAssetUtility.SetReferences(feed, ("_document", document));
+            return feed;
         }
 
         static HudContextMenu CreateContextMenu(ShipCommandInput shipInput)

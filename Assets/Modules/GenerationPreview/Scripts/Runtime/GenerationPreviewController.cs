@@ -69,7 +69,6 @@ namespace LastFleet.GenerationPreview
         const int ShuttlesPerSquad = 2;
         const int FightersPerSquad = 4;
         const int MinelayersPerSquad = 2;
-        const int MaximumRecentNotices = 4;
         const float DeveloperLightDamage = 25f;
         const float DeveloperHeavyDamage = 100f;
         const float DeveloperPursuitSkipSeconds = 60f;
@@ -108,6 +107,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] HudTopBar _topBar;
         [SerializeField] HudFleetRoster _fleetRoster;
         [SerializeField] HudContextMenu _contextMenu;
+        [SerializeField] HudFeed _feed;
         [SerializeField] InspectionPanel _shipPanel;
         [SerializeField] QuestDirector _quests;
         [Tooltip("Optional. While the end screen is open, the preview takes no input.")]
@@ -155,7 +155,6 @@ namespace LastFleet.GenerationPreview
         readonly List<ShipAgent> _singleShip = new List<ShipAgent>(1);
         readonly List<int> _questSystems = new List<int>();
         readonly List<int> _questZones = new List<int>();
-        readonly List<GameText> _recentNotices = new List<GameText>(MaximumRecentNotices);
         ShipSelectionInspection _shipInspection;
         RunZoneRegistry _runZones;
         float _lastClickTime = float.NegativeInfinity;
@@ -182,8 +181,6 @@ namespace LastFleet.GenerationPreview
         public FleetPopulation Population => _population;
         public FleetInventory Inventory => _rewards.Inventory;
         public int VisitedSystemCount => _runZones != null ? _runZones.VisitedSystemCount : 0;
-        /// <summary>The latest notices, oldest first; several can arrive at once, e.g. a loss and its casualties.</summary>
-        public IReadOnlyList<GameText> RecentNotices => _recentNotices;
 
         /// <summary>A run began: at the start, after R, or from the end screen.</summary>
         public event System.Action RunStarted;
@@ -192,7 +189,7 @@ namespace LastFleet.GenerationPreview
         {
             if (_galaxyMapView == null || _starSystemView == null || _zoneWorld == null || _environment == null ||
                 _cameraRig == null || _shipRegistry == null || _shipInput == null || _groupInput == null ||
-                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpDialog == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _shipPanel == null || _quests == null ||
+                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpDialog == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _shipPanel == null || _quests == null ||
                 _refineryPrefab == null || _tankerPrefab == null || _linerPrefab == null || _harvesterPrefab == null || _shuttlePrefab == null ||
                 _cruiserPrefab == null || _fighterPrefab == null)
             {
@@ -441,14 +438,10 @@ namespace LastFleet.GenerationPreview
             _cameraRig.SnapTo(ship.WorldPosition, ZoneViewDistanceUnits);
         }
 
-        /// <summary>Adds a line to the notice feed, e.g. from developer tools of the preview scene.</summary>
+        /// <summary>Adds an entry to the HUD feed, e.g. from developer tools of the preview scene.</summary>
         public void ShowNotice(GameText message)
         {
-            if (_recentNotices.Count == MaximumRecentNotices)
-            {
-                _recentNotices.RemoveAt(0);
-            }
-            _recentNotices.Add(message);
+            _feed.Show(message);
         }
 
         void Start()

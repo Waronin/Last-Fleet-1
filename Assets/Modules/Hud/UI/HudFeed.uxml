@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudFeed.uss" />
+    <ui:VisualElement name="feed" class="feed" picking-mode="Ignore" />
+</ui:UXML>
