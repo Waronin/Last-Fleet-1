@@ -99,12 +99,14 @@ namespace LastFleet.Hud
         /// <summary>{count} ships of one squad that stay behind</summary>
         public static readonly GameTextKey JumpPanelShipCount = new GameTextKey(Table, "jump-panel.ship-count");
 
-        /// <summary>{carrier}: a capital ship that cannot pay and keeps them in its hangar</summary>
-        public static readonly GameTextKey JumpPanelInHangarOf = new GameTextKey(Table, "jump-panel.in-hangar-of");
+        /// <summary>{carrier}: where a docked ship is</summary>
+        public static readonly GameTextKey InHangarOf = new GameTextKey(Table, "ship.in-hangar-of");
 
         public static readonly GameTextKey JumpPanelAllCanPay = new GameTextKey(Table, "jump-panel.all-can-pay");
 
         public static readonly GameTextKey JumpPanelRecallAll = new GameTextKey(Table, "jump-panel.recall-all");
+
+        public static readonly GameTextKey SelectionDetails = new GameTextKey(Table, "selection.details");
 
         public static readonly GameTextKey JumpButton = new GameTextKey(Table, "top-bar.jump-button");
 

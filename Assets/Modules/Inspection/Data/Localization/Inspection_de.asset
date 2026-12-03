@@ -19,10 +19,6 @@ MonoBehaviour:
     m_Items:
     - rid: 6743102046643421293
   m_TableData:
-  - m_Id: 322514944
-    m_Localized: "Schlie\xDFen"
-    m_Metadata:
-      m_Items: []
   - m_Id: 330903552
     m_Localized: 'Zone: {zone}'
     m_Metadata:

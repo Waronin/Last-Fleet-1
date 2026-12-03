@@ -108,7 +108,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] HudFleetRoster _fleetRoster;
         [SerializeField] HudContextMenu _contextMenu;
         [SerializeField] HudFeed _feed;
-        [SerializeField] InspectionPanel _shipPanel;
+        [SerializeField] HudSelectionPanel _selectionPanel;
         [SerializeField] QuestDirector _quests;
         [Tooltip("Optional. While the end screen is open, the preview takes no input.")]
         [SerializeField] RunEndWindow _runEndWindow;
@@ -160,6 +160,8 @@ namespace LastFleet.GenerationPreview
         float _lastClickTime = float.NegativeInfinity;
         int _lastClickedIndex = -1;
         ZoneView _lastZone;
+        // The zone an exploration was ordered for from the system map; revealing it shows it while the player stayed there.
+        int _autoEnterZoneIndex = -1;
         // False while the prologue is offered or played: no countdown, no late signals, no quests yet.
         bool _isGameLoopRunning;
         bool _hasMilitaryJoined;
@@ -190,7 +192,7 @@ namespace LastFleet.GenerationPreview
         {
             if (_galaxyMapView == null || _starSystemView == null || _zoneWorld == null || _environment == null ||
                 _cameraRig == null || _shipRegistry == null || _shipInput == null || _groupInput == null ||
-                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpPanel == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _shipPanel == null || _quests == null ||
+                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpPanel == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _selectionPanel == null || _quests == null ||
                 _refineryPrefab == null || _tankerPrefab == null || _linerPrefab == null || _harvesterPrefab == null || _shuttlePrefab == null ||
                 _cruiserPrefab == null || _fighterPrefab == null)
             {
@@ -208,6 +210,7 @@ namespace LastFleet.GenerationPreview
             _shipInput.Notice += ShowNotice;
             _mining.Notice += ShowNotice;
             _scouting.Notice += ShowNotice;
+            _scouting.ExplorationStarted += OnExplorationStarted;
             _population.Notice += ShowNotice;
             if (_water != null)
             {
@@ -281,6 +284,7 @@ namespace LastFleet.GenerationPreview
             _topBar.JumpMapRequested += ShowGalaxyMap;
             _fleetRoster.FocusRequested += FocusShip;
             _fleetRoster.Notice += ShowNotice;
+            _selectionPanel.Notice += ShowNotice;
             _contextMenu.Notice += ShowNotice;
             _shipInput.DepositClicked += InspectDeposit;
             _shipInput.StationClicked += InspectStation;
@@ -295,14 +299,14 @@ namespace LastFleet.GenerationPreview
         {
             if (Selection.Count == 0)
             {
-                _shipPanel.Clear();
+                _selectionPanel.Clear();
                 return;
             }
             _shipInspection ??= new ShipSelectionInspection(Selection, _shipRegistry, _hangarInput, _repairs,
                 _emp != null && _empTargeting != null ? new EmpInspection(_emp, _empTargeting) : null,
                 _fuelReturn != null ? new FuelReturnInspection(_fuelReturn) : null,
                 _mines != null && _mineTargeting != null ? new MineInspection(_mines, _mineTargeting) : null);
-            _shipPanel.Show(_shipInspection);
+            _selectionPanel.Show(_shipInspection);
         }
 
         void OnDisable()
@@ -314,6 +318,7 @@ namespace LastFleet.GenerationPreview
             _shipInput.Notice -= ShowNotice;
             _mining.Notice -= ShowNotice;
             _scouting.Notice -= ShowNotice;
+            _scouting.ExplorationStarted -= OnExplorationStarted;
             _population.Notice -= ShowNotice;
             if (_water != null)
             {
@@ -387,6 +392,7 @@ namespace LastFleet.GenerationPreview
             _topBar.JumpMapRequested -= ShowGalaxyMap;
             _fleetRoster.FocusRequested -= FocusShip;
             _fleetRoster.Notice -= ShowNotice;
+            _selectionPanel.Notice -= ShowNotice;
             _contextMenu.Notice -= ShowNotice;
             _shipInput.DepositClicked -= InspectDeposit;
             _shipInput.StationClicked -= InspectStation;
@@ -772,6 +778,7 @@ namespace LastFleet.GenerationPreview
         void ShowGalaxyMap()
         {
             _contextMenu.Close();
+            _autoEnterZoneIndex = -1;
             Mode = GenerationPreviewMode.GalaxyMap;
             _jumpPanel.ShowPlan(SelectedSystemIndex);
             _shipInput.SetActiveZone(null);
@@ -860,6 +867,7 @@ namespace LastFleet.GenerationPreview
                 system = _runZones.RegisterSystem(systemIndex, StarSystemGenerator.Generate(node.SystemSeed, node.Name));
             }
 
+            _autoEnterZoneIndex = -1;
             CurrentSystem = system;
             _starSystemView.SetVisible(true);
             _starSystemView.Show(system.Layout);
@@ -1013,6 +1021,7 @@ namespace LastFleet.GenerationPreview
         void ShowZone(ZoneView view)
         {
             _contextMenu.Close();
+            _autoEnterZoneIndex = -1;
             _jumpPanel.HidePlan();
             Mode = GenerationPreviewMode.Zone;
             CurrentZone = view;
@@ -1044,8 +1053,35 @@ namespace LastFleet.GenerationPreview
             {
                 return;
             }
-            _starSystemView.SetMarkerStyle(view.Record.PointOfInterestIndex, PointOfInterestMarkerStyle.Explored);
-            ShowNotice(GenerationPreviewTexts.ZoneRevealed.Format(("zone", view.Record.PointOfInterest.Name)));
+            int zoneIndex = view.Record.PointOfInterestIndex;
+            string zoneName = view.Record.PointOfInterest.Name;
+            _starSystemView.SetMarkerStyle(zoneIndex, PointOfInterestMarkerStyle.Explored);
+            GameText message = GenerationPreviewTexts.ZoneRevealed.Format(("zone", zoneName));
+            // The player ordered the exploration and still waits on the system map: show the zone at once.
+            if (Mode == GenerationPreviewMode.StarSystem && zoneIndex == _autoEnterZoneIndex)
+            {
+                ShowNotice(message);
+                ViewZone(zoneIndex);
+                return;
+            }
+            int systemIndex = CurrentSystem.SystemIndex;
+            _feed.Show(message, GenerationPreviewTexts.ViewZoneAction, () => ShowRevealedZone(systemIndex, zoneIndex, zoneName));
+        }
+
+        /// <summary>A feed entry's "View" for a revealed zone; the fleet may have jumped on since.</summary>
+        void ShowRevealedZone(int systemIndex, int zoneIndex, string zoneName)
+        {
+            if (CurrentSystem == null || CurrentSystem.SystemIndex != systemIndex)
+            {
+                ShowNotice(GenerationPreviewTexts.ZoneInOtherSystem.Format(("zone", zoneName)));
+                return;
+            }
+            ViewZone(zoneIndex);
+        }
+
+        void OnExplorationStarted(int zoneIndex)
+        {
+            _autoEnterZoneIndex = Mode == GenerationPreviewMode.StarSystem ? zoneIndex : -1;
         }
 
         void CycleRevealedZone(int direction)

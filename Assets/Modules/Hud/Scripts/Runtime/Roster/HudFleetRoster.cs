@@ -342,7 +342,8 @@ namespace LastFleet.Hud
             }
         }
 
-        static string NoteOf(RosterAlert alert, GameText task)
+        /// <summary>The alert as text, or the task while there is none.</summary>
+        internal static string NoteOf(RosterAlert alert, GameText task)
         {
             int percent = Mathf.RoundToInt(alert.Fraction * 100f);
             return alert.Kind switch

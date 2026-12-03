@@ -175,16 +175,20 @@ MonoBehaviour:
     m_Key: jump-panel.ship-count
     m_Metadata:
       m_Items: []
-  - m_Id: 32302138208259
-    m_Key: jump-panel.in-hangar-of
-    m_Metadata:
-      m_Items: []
   - m_Id: 32302138208260
     m_Key: jump-panel.all-can-pay
     m_Metadata:
       m_Items: []
   - m_Id: 32302138208261
     m_Key: jump-panel.recall-all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486372786176
+    m_Key: selection.details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486402146304
+    m_Key: ship.in-hangar-of
     m_Metadata:
       m_Items: []
   m_Metadata:

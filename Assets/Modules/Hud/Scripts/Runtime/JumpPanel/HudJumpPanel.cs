@@ -230,7 +230,7 @@ namespace LastFleet.Hud
             AppendCapitalLines(charging, null);
             foreach (LeftBehindGroups.Group group in _leftBehind.All)
             {
-                _listKey.Append('|').Append(GameTextResolver.Resolve(group.Name)).Append(group.Count).Append(PlaceOf(group.First));
+                _listKey.Append('|').Append(GameTextResolver.Resolve(group.Name)).Append(group.Count).Append(ShipPlaceText.Of(group.First));
             }
             string key = _listKey.ToString();
             if (key == _shownListKey)
@@ -294,7 +294,7 @@ namespace LastFleet.Hud
             VisualElement spacer = new VisualElement();
             spacer.AddToClassList("hud-spacer");
             row.Add(spacer);
-            row.Add(CreateRowLabel(PlaceOf(group.First), "jump-left-row__place"));
+            row.Add(CreateRowLabel(ShipPlaceText.Of(group.First), "jump-left-row__place"));
             return row;
         }
 
@@ -303,16 +303,6 @@ namespace LastFleet.Hud
             Label label = new Label(text);
             label.AddToClassList(className);
             return label;
-        }
-
-        /// <summary>Where the ship is: the hangar of a capital ship that cannot pay, or its zone.</summary>
-        static string PlaceOf(ShipAgent ship)
-        {
-            if (ship.IsDocked)
-            {
-                return GameTextResolver.Resolve(HudTexts.JumpPanelInHangarOf.Format(("carrier", ship.DockedIn.Carrier.DisplayName)));
-            }
-            return ship.Zone != null ? ship.Zone.Record.PointOfInterest.Name : string.Empty;
         }
 
         void OnConfirm()

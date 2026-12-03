@@ -28,6 +28,9 @@ namespace LastFleet.Exploration
         /// <summary>Short feedback for the player about dispatched and finished tasks.</summary>
         public event Action<GameText> Notice;
 
+        /// <summary>A ship is on its way to reveal the zone with this point-of-interest index.</summary>
+        public event Action<int> ExplorationStarted;
+
         void Awake()
         {
             if (_registry == null)
@@ -113,6 +116,7 @@ namespace LastFleet.Exploration
 
             _picked[0].Order(ShipOrder.MoveTo(zoneIndex, Vector3.zero), false);
             Notice?.Invoke(ExplorationTexts.ExplorationDispatched.Format(("ship", _picked[0].DisplayName), ("zone", pointOfInterest.Name)));
+            ExplorationStarted?.Invoke(zoneIndex);
             return true;
         }
 

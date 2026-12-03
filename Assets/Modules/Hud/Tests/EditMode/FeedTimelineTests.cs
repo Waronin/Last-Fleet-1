@@ -71,6 +71,27 @@ namespace LastFleet.Hud.Tests
             Assert.Throws<ArgumentOutOfRangeException>(() => new FeedTimeline(0, 6f, 0.5f));
             Assert.Throws<ArgumentOutOfRangeException>(() => new FeedTimeline(3, 0.5f, 0.5f));
             Assert.Throws<ArgumentException>(() => Create().Add(string.Empty, FeedEntryKind.Info));
+            Assert.Throws<ArgumentException>(() => Create().Add("message", FeedEntryKind.Info, null, () => { }));
+        }
+
+        [Test]
+        public void AnEntryWithAnAction_KeepsItsButton_AndCanBeTakenOff()
+        {
+            FeedTimeline feed = Create();
+            bool chosen = false;
+            FeedEntry plain = feed.Add("plain", FeedEntryKind.Info);
+            FeedEntry withAction = feed.Add("revealed", FeedEntryKind.Info, "View", () => chosen = true);
+            int version = feed.Version;
+
+            Assert.IsFalse(plain.HasAction);
+            Assert.IsTrue(withAction.HasAction);
+            Assert.AreEqual("View", withAction.ActionLabel);
+            withAction.OnChosen();
+            feed.Remove(withAction);
+
+            Assert.IsTrue(chosen);
+            CollectionAssert.AreEqual(new[] { plain }, feed.Entries);
+            Assert.Greater(feed.Version, version);
         }
     }
 }

@@ -1,8 +1,9 @@
 # HUD
 
 Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
-roster (`HudFleetRoster`), the context menu (`HudContextMenu`), the feed (`HudFeed`) and the jump panel
-(`HudJumpPanel`). Still IMGUI: the ship window of the selection (`InspectionPanel`).
+roster (`HudFleetRoster`), the context menu (`HudContextMenu`), the feed (`HudFeed`), the jump panel
+(`HudJumpPanel`) and the ship window of the selection (`HudSelectionPanel`). Other IMGUI panels (dialogue, quest
+log, module window, developer overlay) belong to their own modules.
 
 ## Top bar (UI Toolkit, migration step 1)
 
@@ -21,6 +22,10 @@ reach the ships.
     capital ship can still pay from its own tank (`FleetJumpService.TryGetWeakestCapital`), because a ship
     that cannot pay stays behind.
   - Metal: fleet stock; hover: capacity.
+- Gains: when people or a supply come in, a small green "+N" rises above the value and fades out (1.3 s,
+  designer request 2026-12-03). Water, fuel and metal count what reaches the fleet's stores
+  (`FleetSupplies.Stored`), so steady use does not shave the number; people count the change of the total.
+  Gains within a second show as one number (`SupplyGainTracker`); drops show nothing.
 - Module button: label and toggle come from `FleetModuleWindow`, whose own IMGUI button is switched off.
 - Jump button: disabled with the remaining cooldown, opens the star map when ready, cancels a running charge.
   While charging, the status line shows only the remaining time; jamming and the ships left behind are in the
@@ -114,8 +119,9 @@ Layout:
 - Fleet roster (left): capital ships are folders = home dock, collapsed by default; squads are their contents.
   The list never reorders itself. Problems give a folder a red frame and expand only the affected squads.
 - Feed (right): events only (losses, new signals, successes), at most 3 visible; critical ones stay until handled.
-- Selection (bottom, only with a selection): squads aggregated (hull min., tank min., cargo); commands to the
-  own ships live here, disabled ones name their reason.
+- Selection (only with a selection): same ships aggregated, split where they differ; commands to the own
+  ships live here, disabled ones name their reason. Built bottom right instead of bottom centre (designer
+  decision 2026-12-03, see the selection panel).
 - Targets: hovering shows a tooltip at the object. Left click opens a context menu at the object with the
   target verbs (mine, scan, explore, hail, search, dock, evacuate; at most 5, from the existing
   `InspectionAction` lists). Right click stays the smart command; its verb is marked in the menu. Disabled verbs
@@ -143,9 +149,16 @@ the notice list of the developer overlay and the success toasts at the top centr
   An event with both a notice and a success shows both entries.
 - All entries weigh the same for now (designer decision 2026-12-03): at most 3, newest on top, each 6 s with a
   short fade in and out, on real time. A new entry pushes out the oldest, so the feed never lags behind.
-- The feed only shows; clicks pass through to the ships.
-- Not yet (wireframe): critical entries pinned until confirmed, warnings, and "go there" buttons. The notices
-  carry no severity or place yet; that needs a classification at each source.
+- Plain entries only show; clicks pass through to the ships. An entry may carry one button (`HudFeed.Show(message,
+  label, action)`); such an entry takes the pointer, blocks clicks behind it, holds the feed while the pointer
+  rests on it and leaves the feed once the button is used.
+- Revealed zones (designer decision 2026-12-03): if the player ordered the exploration from the system map and
+  is still there when the zone is revealed, the view switches to the new zone at once. Otherwise (another view,
+  e.g. Esc back to the fleet, or a zone revealed by something else) the view stays and the "zone revealed" entry
+  gets "Ansehen", which shows the zone; after a jump to another system it says the zone lies elsewhere.
+  `ScoutingService.ExplorationStarted` tells the run which zone was ordered.
+- Not yet (wireframe): critical entries pinned until confirmed, warnings, and "go there" buttons for other
+  events. The notices carry no severity or place yet; that needs a classification at each source.
 
 Sources of success entries raise a `Success` event next to their `Notice` event; `SuccessFeedSources`
 (GenerationPreview) connects them:
@@ -175,3 +188,21 @@ dialog (`FleetJumpDialog`, removed) and is the one place for the jump (designer 
 - The panel blocks world clicks behind it; galaxy clicks over HUD panels no longer select a system.
 - The IMGUI developer overlay moves below the panel while it shows, because IMGUI draws above UI Toolkit.
 - Not yet (wireframe): the roster's jump mode with ✓ per capital ship, and the J shortcut.
+
+## Selection panel (UI Toolkit, migration step 6)
+
+`HudSelectionPanel` with `UI/HudSelectionPanel.uxml` and `.uss`, bottom right as before (designer decision
+2026-12-03: the bottom centre stays free for the dialogue window and the quest log). It replaces the IMGUI ship
+window (`InspectionPanel`, removed); the content still comes from `ShipSelectionInspection` (Inspection).
+
+- Rows like the roster (designer decision 2026-12-03): selected ships of the same class, in the same place, on the
+  same task and with the same alert share one row ("Jäger ×4 · Bereit · zone") with the lowest hull as bar
+  (`SelectionGroups`). A ship that differs gets a row of its own. Docked ships name the hangar they sit in.
+  A click on a row selects just its ships.
+- One selected ship: its row plus "Details ▾", which unfolds every detail line of the old window (class, hull,
+  shield, tank, crew, passengers, cargo, hangar, stores, …). The choice stays for the next single selection.
+- Commands as buttons with their shortcut. A command that cannot run stays grey; hovering it names the reason in
+  one line below the buttons (designer decision 2026-12-03), since UI Toolkit shows no tooltips at runtime.
+- Feedback of a command (e.g. "squad formed") now reaches the feed; the IMGUI window dropped it.
+- The panel blocks world clicks behind it.
+- Not yet (wireframe): aggregated key values per row (tank min., cargo) and the control group shortcut in the head.

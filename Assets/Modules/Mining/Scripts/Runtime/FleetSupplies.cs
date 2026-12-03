@@ -14,6 +14,12 @@ namespace LastFleet.Mining
     {
         readonly ShipRegistry _registry;
 
+        /// <summary>
+        /// Something went into the fleet's stores (not into a ship's own tank): the supply and how much, e.g. for
+        /// the top bar's rising "+N".
+        /// </summary>
+        public event Action<Supply, float> Stored;
+
         public FleetSupplies(ShipRegistry registry)
         {
             _registry = registry != null ? registry : throw new ArgumentNullException(nameof(registry));
@@ -30,10 +36,15 @@ namespace LastFleet.Mining
                 throw new ArgumentOutOfRangeException(nameof(amount), "Cannot store a negative amount.");
             }
 
-            float left = amount - StoreEverywhere(supply, amount, firstShip, StoreInStorage);
+            float intoStores = StoreEverywhere(supply, amount, firstShip, StoreInStorage);
+            float left = amount - intoStores;
             if (supply == Supply.Fuel && firstShip != null)
             {
                 left -= StoreInTank(firstShip, supply, left);
+            }
+            if (intoStores > 0f)
+            {
+                Stored?.Invoke(supply, intoStores);
             }
             return amount - left;
         }

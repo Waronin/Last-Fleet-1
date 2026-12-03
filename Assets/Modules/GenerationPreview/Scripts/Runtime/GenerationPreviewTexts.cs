@@ -21,6 +21,12 @@ namespace LastFleet.GenerationPreview
         /// <summary>{zone}</summary>
         public static readonly GameTextKey ZoneRevealed = new GameTextKey(Table, "notice.zone-revealed");
 
+        /// <summary>Button of the "zone revealed" feed entry; shows the zone.</summary>
+        public static readonly GameTextKey ViewZoneAction = new GameTextKey(Table, "notice.view-zone");
+
+        /// <summary>{zone}</summary>
+        public static readonly GameTextKey ZoneInOtherSystem = new GameTextKey(Table, "notice.zone-in-other-system");
+
         /// <summary>{zone}</summary>
         public static readonly GameTextKey ZoneAlreadyRevealed = new GameTextKey(Table, "notice.zone-already-revealed");
 

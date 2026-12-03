@@ -199,11 +199,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4881576627124305993
-  - m_Id: 32302138208259
-    m_Localized: im Hangar von {carrier}
-    m_Metadata:
-      m_Items:
-      - rid: 4881576627124305993
   - m_Id: 32302138208260
     m_Localized: "\u2713 Alle Gro\xDFschiffe k\xF6nnen zahlen"
     m_Metadata:
@@ -212,6 +207,15 @@ MonoBehaviour:
     m_Localized: "Alle zur\xFCckrufen  Strg+H"
     m_Metadata:
       m_Items: []
+  - m_Id: 39486372786176
+    m_Localized: Details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486402146304
+    m_Localized: im Hangar von {carrier}
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
   references:
     version: 2
     RefIds:
@@ -240,4 +244,4 @@ MonoBehaviour:
         - id: 32302134013953
         - id: 32302138208256
         - id: 32302138208258
-        - id: 32302138208259
+        - id: 39486402146304

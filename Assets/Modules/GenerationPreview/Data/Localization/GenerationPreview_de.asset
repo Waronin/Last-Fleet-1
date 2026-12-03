@@ -47,6 +47,15 @@ MonoBehaviour:
     m_Localized: 'Unerforschte Zone: scannen (C) oder ein Schiff schicken (Rechtsklick).'
     m_Metadata:
       m_Items: []
+  - m_Id: 13240259445338112
+    m_Localized: Ansehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13240259474698240
+    m_Localized: '{zone} liegt in einem anderen System.'
+    m_Metadata:
+      m_Items:
+      - rid: 6743102046643421296
   references:
     version: 2
     RefIds:
@@ -59,3 +68,4 @@ MonoBehaviour:
         - id: 314126336
         - id: 314126338
         - id: 314126339
+        - id: 13240259474698240

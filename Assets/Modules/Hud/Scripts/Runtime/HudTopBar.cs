@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using LastFleet.FleetJump;
 using LastFleet.FleetModules;
 using LastFleet.Localization;
@@ -52,6 +53,7 @@ namespace LastFleet.Hud
         Button _moduleButton;
         Button _jumpButton;
         float _nextRefreshTime;
+        float _lastSupplyRefreshTime = -1f;
 
         /// <summary>The player pressed the ready jump button: whoever owns the views opens the star map.</summary>
         public event Action JumpMapRequested;
@@ -88,6 +90,10 @@ namespace LastFleet.Hud
                 _nextRefreshTime = Time.unscaledTime + RefreshIntervalSeconds;
                 Refresh();
             }
+            _people.AnimateGains(Time.unscaledDeltaTime);
+            _waterField.AnimateGains(Time.unscaledDeltaTime);
+            _fuel.AnimateGains(Time.unscaledDeltaTime);
+            _metal.AnimateGains(Time.unscaledDeltaTime);
         }
 
         void LateUpdate()
@@ -129,8 +135,21 @@ namespace LastFleet.Hud
             _waterField.SetCaption(GameTextResolver.Resolve(HudTexts.WaterLabel.Format()));
             _fuel.SetCaption(GameTextResolver.Resolve(HudTexts.FuelLabel.Format()));
             _metal.SetCaption(GameTextResolver.Resolve(HudTexts.MetalLabel.Format()));
+            _mining.Supplies.Stored += OnSupplyStored;
             _nextRefreshTime = 0f;
             return true;
+        }
+
+        void OnSupplyStored(Supply supply, float amount)
+        {
+            SupplyField field = supply switch
+            {
+                Supply.Water => _waterField,
+                Supply.Fuel => _fuel,
+                Supply.Metal => _metal,
+                _ => null
+            };
+            field?.AddGain(amount);
         }
 
         void Unbind()
@@ -139,6 +158,7 @@ namespace LastFleet.Hud
             {
                 return;
             }
+            _mining.Supplies.Stored -= OnSupplyStored;
             _moduleButton.clicked -= OnModuleButton;
             _jumpButton.clicked -= OnJumpButton;
             _bar = null;
@@ -230,7 +250,11 @@ namespace LastFleet.Hud
 
         void RefreshSupplies()
         {
+            float now = Time.unscaledTime;
+            float elapsed = _lastSupplyRefreshTime < 0f ? 0f : now - _lastSupplyRefreshTime;
+            _lastSupplyRefreshTime = now;
             FleetSupplies supplies = _mining.Supplies;
+            _people.ObserveAmount(_population.TotalPeople, elapsed);
             _people.SetValue(CountOf(_population.TotalPeople), GameTextResolver.Resolve(HudTexts.PeopleDetail.Format(
                 ("passengers", _population.TotalPassengers), ("crew", _population.TotalCrew), ("capacity", _population.TotalCapacity))));
 
@@ -239,6 +263,7 @@ namespace LastFleet.Hud
             GameText waterOutlook = float.IsInfinity(waterMinutes)
                 ? HudTexts.WaterStable.Format()
                 : HudTexts.WaterMinutes.Format(("minutes", Mathf.FloorToInt(waterMinutes)));
+            _waterField.CollectGains(elapsed);
             _waterField.SetValue(StockValueOf(supplies, Supply.Water), StockDetailOf(supplies, Supply.Water) + StatusPart(waterOutlook));
 
             string fuelDetail = StockDetailOf(supplies, Supply.Fuel);
@@ -246,8 +271,10 @@ namespace LastFleet.Hud
             {
                 fuelDetail += StatusPart(HudTexts.FuelDetail.Format(("ship", weakest.DisplayName), ("jumps", jumpsLeft)));
             }
+            _fuel.CollectGains(elapsed);
             _fuel.SetValue(StockValueOf(supplies, Supply.Fuel), fuelDetail);
 
+            _metal.CollectGains(elapsed);
             _metal.SetValue(StockValueOf(supplies, Supply.Metal), StockDetailOf(supplies, Supply.Metal));
         }
 
@@ -300,15 +327,28 @@ namespace LastFleet.Hud
             }
         }
 
-        /// <summary>One supply in the bar: caption, consequence value and the exact amounts shown on hover.</summary>
+        /// <summary>
+        /// One supply in the bar: caption, consequence value and the exact amounts shown on hover. When the supply
+        /// grows, a small "+N" rises above the value and fades out (USS transition).
+        /// </summary>
         sealed class SupplyField
         {
+            const float GainWindowSeconds = 1f;
+            const float GainLifetimeSeconds = 1.3f;
+            const float GainRisePixels = 10f;
+            const string GainClass = "supply__gain";
+
+            readonly VisualElement _root;
             readonly Label _caption;
             readonly Label _value;
             readonly Label _detail;
+            readonly SupplyGainTracker _gains = new SupplyGainTracker(GainWindowSeconds);
+            readonly List<Label> _gainLabels = new List<Label>();
+            readonly List<float> _gainAges = new List<float>();
 
             public SupplyField(VisualElement root)
             {
+                _root = root;
                 _caption = root.Q<Label>(className: "supply__caption");
                 _value = root.Q<Label>(className: "supply__value");
                 _detail = root.Q<Label>(className: "supply__detail");
@@ -323,6 +363,61 @@ namespace LastFleet.Hud
             {
                 SetText(_value, value);
                 SetText(_detail, detail);
+            }
+
+            /// <summary>For a count without a store event (people): gains come from the change of the amount.</summary>
+            public void ObserveAmount(float amount, float elapsedSeconds)
+            {
+                ShowGain(_gains.Observe(amount, elapsedSeconds));
+            }
+
+            /// <summary>An amount stored into the fleet; exact even while the stock is used at the same time.</summary>
+            public void AddGain(float amount)
+            {
+                _gains.AddGain(amount);
+            }
+
+            public void CollectGains(float elapsedSeconds)
+            {
+                ShowGain(_gains.Collect(elapsedSeconds));
+            }
+
+            /// <summary>Moves the rising gains on; every frame, since a USS transition would not start reliably here.</summary>
+            public void AnimateGains(float deltaSeconds)
+            {
+                for (int i = _gainLabels.Count - 1; i >= 0; i--)
+                {
+                    float age = _gainAges[i] + deltaSeconds;
+                    Label gain = _gainLabels[i];
+                    if (age >= GainLifetimeSeconds)
+                    {
+                        gain.RemoveFromHierarchy();
+                        _gainLabels.RemoveAt(i);
+                        _gainAges.RemoveAt(i);
+                        continue;
+                    }
+                    _gainAges[i] = age;
+                    float progress = age / GainLifetimeSeconds;
+                    float easedOut = 1f - (1f - progress) * (1f - progress);
+                    gain.style.translate = new Translate(0f, -GainRisePixels * easedOut);
+                    // Fully visible for the first half, then fading out.
+                    gain.style.opacity = Mathf.Clamp01(2f - 2f * progress);
+                }
+            }
+
+            void ShowGain(int amount)
+            {
+                if (amount <= 0)
+                {
+                    return;
+                }
+                Label gain = new Label("+" + CountOf(amount)) { pickingMode = PickingMode.Ignore };
+                gain.AddToClassList(GainClass);
+                // A sibling of the value, not its child: a label with children lays its own text out differently.
+                gain.style.left = _value.layout.x;
+                _root.Add(gain);
+                _gainLabels.Add(gain);
+                _gainAges.Add(0f);
             }
         }
     }

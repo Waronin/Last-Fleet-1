@@ -8,8 +8,6 @@ namespace LastFleet.Inspection
     {
         const string Table = "Inspection";
 
-        public static readonly GameTextKey Close = new GameTextKey(Table, "panel.close");
-
         /// <summary>{zone}</summary>
         public static readonly GameTextKey ZoneLine = new GameTextKey(Table, "line.zone");
 

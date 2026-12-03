@@ -13,14 +13,24 @@ namespace LastFleet.Hud
     /// <summary>One message in the event feed and how long it has been shown.</summary>
     public sealed class FeedEntry
     {
-        internal FeedEntry(string message, FeedEntryKind kind)
+        internal FeedEntry(string message, FeedEntryKind kind, string actionLabel, Action onChosen)
         {
             Message = message;
             Kind = kind;
+            ActionLabel = actionLabel;
+            OnChosen = onChosen;
         }
 
         public string Message { get; }
         public FeedEntryKind Kind { get; }
+
+        /// <summary>Label of the entry's button, e.g. "View"; null for an entry that only reports.</summary>
+        public string ActionLabel { get; }
+
+        /// <summary>What the button does, e.g. show the zone the entry is about; null without a button.</summary>
+        public Action OnChosen { get; }
+
+        public bool HasAction => OnChosen != null;
         public float AgeSeconds { get; internal set; }
     }
 
@@ -57,13 +67,18 @@ namespace LastFleet.Hud
         /// <summary>Changes whenever entries come or go, so the view knows when to rebuild.</summary>
         public int Version { get; private set; }
 
-        public FeedEntry Add(string message, FeedEntryKind kind)
+        /// <summary>Adds an entry; with <paramref name="onChosen"/> it gets a button labelled <paramref name="actionLabel"/>.</summary>
+        public FeedEntry Add(string message, FeedEntryKind kind, string actionLabel = null, Action onChosen = null)
         {
             if (string.IsNullOrEmpty(message))
             {
                 throw new ArgumentException("A feed entry needs a message.", nameof(message));
             }
-            FeedEntry entry = new FeedEntry(message, kind);
+            if (onChosen != null && string.IsNullOrEmpty(actionLabel))
+            {
+                throw new ArgumentException("A feed entry with an action needs a button label.", nameof(actionLabel));
+            }
+            FeedEntry entry = new FeedEntry(message, kind, onChosen != null ? actionLabel : null, onChosen);
             _entries.Insert(0, entry);
             if (_entries.Count > _maximumVisible)
             {
@@ -71,6 +86,15 @@ namespace LastFleet.Hud
             }
             Version++;
             return entry;
+        }
+
+        /// <summary>Takes an entry off the feed at once, e.g. after its button was used.</summary>
+        public void Remove(FeedEntry entry)
+        {
+            if (_entries.Remove(entry))
+            {
+                Version++;
+            }
         }
 
         public void Advance(float deltaSeconds)

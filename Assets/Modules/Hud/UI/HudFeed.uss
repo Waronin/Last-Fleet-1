@@ -21,3 +21,24 @@
 .feed-entry--success {
     border-color: var(--hud-ok);
 }
+
+/* An entry with a button: message and button side by side; it takes the pointer, plain entries do not. */
+.feed-entry--action {
+    flex-direction: row;
+    align-items: center;
+}
+
+.feed-entry__message {
+    flex-shrink: 1;
+    flex-grow: 1;
+    white-space: normal;
+    color: var(--hud-text);
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+.feed-entry__button {
+    flex-shrink: 0;
+    padding: 2px 8px;
+}

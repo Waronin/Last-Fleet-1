@@ -15,10 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: Inspection
   m_TableCollectionNameGuidString: cd9262c69234fad4c8396e7fe7dfc24f
   m_Entries:
-  - m_Id: 322514944
-    m_Key: panel.close
-    m_Metadata:
-      m_Items: []
   - m_Id: 330903552
     m_Key: line.zone
     m_Metadata:

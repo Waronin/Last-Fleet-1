@@ -127,12 +127,14 @@ namespace LastFleet.Hud
             return false;
         }
 
-        static object PlaceOf(ShipAgent ship)
+        /// <summary>Where the ship is, comparable between ships: its zone, or the hangar it sits in.</summary>
+        public static object PlaceOf(ShipAgent ship)
         {
             return ship.IsDocked ? ship.DockedIn : (object)ship.Zone;
         }
 
-        int TaskCodeOf(ShipAgent ship)
+        /// <summary>What the ship does, as a comparable code (activity or mining state).</summary>
+        public int TaskCodeOf(ShipAgent ship)
         {
             HarvesterMining mining = PartsOf(ship).Mining;
             return mining != null && mining.State != MiningState.Inactive ? MiningTaskOffset + (int)mining.State : (int)ship.Activity;

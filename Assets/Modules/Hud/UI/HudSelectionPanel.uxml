@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudFleetRoster.uss" />
+    <Style src="HudSelectionPanel.uss" />
+    <ui:VisualElement name="selection-panel" class="selection-panel selection-panel--hidden">
+        <ui:VisualElement class="selection-panel__head">
+            <ui:Label name="selection-title" class="selection-panel__title" />
+            <ui:VisualElement class="hud-spacer" />
+            <ui:Button name="selection-details-toggle" class="selection-panel__toggle" />
+        </ui:VisualElement>
+        <ui:ScrollView name="selection-scroll" class="selection-panel__scroll">
+            <ui:VisualElement name="selection-rows" />
+            <ui:VisualElement name="selection-details" class="selection-panel__details" />
+        </ui:ScrollView>
+        <ui:VisualElement name="selection-actions" class="selection-panel__actions" />
+        <ui:Label name="selection-reason" class="selection-panel__reason" />
+    </ui:VisualElement>
+</ui:UXML>

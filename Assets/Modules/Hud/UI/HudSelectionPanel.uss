@@ -1,0 +1,115 @@
+/* The ship window of the selection: bottom right, only while ships are selected (wireframe note 5). */
+.selection-panel {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 340px;
+    max-height: 60%;
+    padding: 8px 8px 8px 8px;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--hud-border);
+}
+
+.selection-panel--hidden {
+    display: none;
+}
+
+.selection-panel__head {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 2px 4px 2px;
+}
+
+.selection-panel__title {
+    color: var(--hud-text);
+    -unity-font-style: bold;
+    font-size: 14px;
+    padding: 0;
+    margin: 0;
+}
+
+.selection-panel__toggle {
+    font-size: 11px;
+    color: var(--hud-muted);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    padding: 2px 4px;
+    margin: 0;
+}
+
+.selection-panel__toggle:hover {
+    color: var(--hud-text);
+}
+
+.selection-panel__scroll {
+    flex-shrink: 1;
+}
+
+/* Rows reuse the roster's row; they have no fold caret here. */
+.selection-panel .roster-caret {
+    display: none;
+}
+
+.selection-panel__details {
+    padding: 4px 6px 0 6px;
+}
+
+.selection-panel__line {
+    color: var(--hud-muted);
+    font-size: 11px;
+    white-space: normal;
+    padding: 0;
+    margin: 1px 0 0 0;
+}
+
+.selection-panel__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.selection-action {
+    flex-direction: row;
+    align-items: center;
+    margin: 4px 4px 0 0;
+}
+
+.selection-action__label {
+    padding: 0;
+    margin: 0;
+}
+
+.selection-action__key {
+    color: var(--hud-muted);
+    font-size: 10px;
+    padding: 0 3px;
+    margin: 0 0 0 6px;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: var(--hud-button-border);
+}
+
+/* Not executable: grey, but still hoverable so the reason line can name why. */
+.selection-action--blocked {
+    color: var(--hud-muted);
+    opacity: 0.7;
+}
+
+.selection-action--blocked:hover {
+    background-color: var(--hud-button);
+}
+
+/* Room for two lines is always kept, so hovering a button never moves the panel (it grows upwards). */
+.selection-panel__reason {
+    color: var(--hud-warning);
+    font-size: 11px;
+    -unity-font-style: italic;
+    white-space: normal;
+    height: 30px;
+    flex-shrink: 0;
+    overflow: hidden;
+    padding: 0;
+    margin: 6px 0 0 0;
+}
