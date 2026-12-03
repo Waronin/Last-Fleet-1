@@ -253,6 +253,7 @@ namespace LastFleet.GenerationPreview.Editor
             moduleWindowData.ApplyModifiedPropertiesWithoutUndo();
 
             HudTopBar topBar = CreateTopBar(pursuit, fleetJump, mining, water, population, shipInput, fleetModuleWindow);
+            HudFleetRoster fleetRoster = CreateFleetRoster(shipRegistry, shipInput);
 
             GameObject questObject = new GameObject("Quests");
             DialogueService dialogue = questObject.AddComponent<DialogueService>();
@@ -291,7 +292,7 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_galaxyMapView", mapView), ("_starSystemView", systemView), ("_zoneWorld", zoneWorld),
                 ("_environment", environment), ("_cameraRig", cameraRig), ("_shipRegistry", shipRegistry),
                 ("_shipInput", shipInput), ("_groupInput", groupInput), ("_hangarInput", hangarInput), ("_mining", mining),
-                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_topBar", topBar), ("_inspection", inspection), ("_shipPanel", shipPanel), ("_quests", quests),
+                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpDialog", jumpDialog), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_inspection", inspection), ("_shipPanel", shipPanel), ("_quests", quests),
                 ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_mines", mines), ("_mineTargeting", mineTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
                 ("_cruiserPrefab", CombatShipPrefabBuilder.LoadOrCreateCruiser()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateFighter()),
@@ -349,6 +350,21 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_mining", mining), ("_water", water), ("_population", population), ("_shipInput", shipInput),
                 ("_moduleWindow", moduleWindow));
             return topBar;
+        }
+
+        static HudFleetRoster CreateFleetRoster(ShipRegistry fleet, ShipCommandInput shipInput)
+        {
+            GameObject rosterObject = new GameObject("HUD Fleet Roster");
+            UIDocument document = rosterObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudFleetRoster.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD fleet roster layout " + HudFolder + "/HudFleetRoster.uxml is missing.");
+            }
+            HudFleetRoster roster = rosterObject.AddComponent<HudFleetRoster>();
+            EditorAssetUtility.SetReferences(roster, ("_document", document), ("_fleet", fleet), ("_shipInput", shipInput));
+            return roster;
         }
 
         /// <summary>One panel for all UI Toolkit HUD documents, in screen pixels like the IMGUI panels beside it.</summary>

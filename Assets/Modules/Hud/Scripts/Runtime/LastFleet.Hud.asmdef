@@ -12,7 +12,9 @@
         "LastFleet.FleetJump",
         "LastFleet.Quests",
         "LastFleet.People",
-        "LastFleet.FleetModules"
+        "LastFleet.FleetModules",
+        "LastFleet.Zones",
+        "LastFleet.StarSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

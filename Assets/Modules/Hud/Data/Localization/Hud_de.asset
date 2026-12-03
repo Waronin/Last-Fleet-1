@@ -104,6 +104,38 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4881576627124305993
+  - m_Id: 5590197284864
+    m_Localized: FLOTTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590230839296
+    m_Localized: "{count} drau\xDFen"
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 5590239227904
+    m_Localized: "\xD7{count}"
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 5590239227905
+    m_Localized: Ohne Heimatdock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590239227906
+    m_Localized: unter Beschuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590239227907
+    m_Localized: Rumpf {percent} %
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
+  - m_Id: 5590239227908
+    m_Localized: Tank {percent} %
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305993
   references:
     version: 2
     RefIds:
@@ -121,3 +153,7 @@ MonoBehaviour:
         - id: 943271948
         - id: 943271949
         - id: 943271951
+        - id: 5590230839296
+        - id: 5590239227904
+        - id: 5590239227907
+        - id: 5590239227908

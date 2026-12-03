@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudFleetRoster.uss" />
+    <ui:VisualElement name="roster" class="roster">
+        <ui:VisualElement class="roster__header">
+            <ui:Label name="roster-title" class="hud-caption" />
+            <ui:VisualElement class="hud-spacer" />
+            <ui:Label name="roster-outside" class="hud-muted" />
+        </ui:VisualElement>
+        <ui:ScrollView name="roster-scroll" class="roster__scroll" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement name="roster-list" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

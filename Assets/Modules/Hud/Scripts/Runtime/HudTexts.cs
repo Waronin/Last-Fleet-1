@@ -46,7 +46,24 @@ namespace LastFleet.Hud
         /// <summary>{ship}, {jumps}: the capital ship that limits the jumps and its full-range jumps left</summary>
         public static readonly GameTextKey FuelDetail = new GameTextKey(Table, "top-bar.fuel-detail");
 
-        public static readonly GameTextKey JumpButton = new GameTextKey(Table, "top-bar.jump-button");
+        public static readonly GameTextKey RosterTitle = new GameTextKey(Table, "roster.title");
+
+        /// <summary>{count}: small ships in space, not in a hangar</summary>
+        public static readonly GameTextKey RosterOutside = new GameTextKey(Table, "roster.outside");
+
+        /// <summary>{count}: ships in the squad</summary>
+        public static readonly GameTextKey RosterSquadSize = new GameTextKey(Table, "roster.squad-size");
+
+        public static readonly GameTextKey RosterNoHome = new GameTextKey(Table, "roster.no-home");
+        public static readonly GameTextKey RosterUnderAttack = new GameTextKey(Table, "roster.under-attack");
+
+        /// <summary>{percent}</summary>
+        public static readonly GameTextKey RosterLowHull = new GameTextKey(Table, "roster.low-hull");
+
+        /// <summary>{percent}</summary>
+        public static readonly GameTextKey RosterLowTank = new GameTextKey(Table, "roster.low-tank");
+
+        public static readonly GameTextKey JumpButton =new GameTextKey(Table, "top-bar.jump-button");
 
         /// <summary>{remaining}</summary>
         public static readonly GameTextKey JumpButtonCoolingDown = new GameTextKey(Table, "top-bar.jump-button-cooling-down");

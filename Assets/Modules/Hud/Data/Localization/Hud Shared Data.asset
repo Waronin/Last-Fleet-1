@@ -91,6 +91,34 @@ MonoBehaviour:
     m_Key: top-bar.jump-button-cooling-down
     m_Metadata:
       m_Items: []
+  - m_Id: 5590197284864
+    m_Key: roster.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590230839296
+    m_Key: roster.outside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590239227904
+    m_Key: roster.squad-size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590239227905
+    m_Key: roster.no-home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590239227906
+    m_Key: roster.under-attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590239227907
+    m_Key: roster.low-hull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5590239227908
+    m_Key: roster.low-tank
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

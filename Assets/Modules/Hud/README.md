@@ -1,7 +1,7 @@
 # HUD
 
-Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`). Still IMGUI:
-jump dialog and success toasts.
+Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`) and the fleet
+roster (`HudFleetRoster`). Still IMGUI: jump dialog and success toasts.
 
 ## Top bar (UI Toolkit, migration step 1)
 
@@ -25,6 +25,28 @@ reach the ships.
   While charging, the status line also says whether a jammer holds the charge and how many small ships are
   outside, until the jump panel takes this over.
 - Open: a J shortcut for the jump (J is still the developer key "empty selected tanks").
+
+## Fleet roster (UI Toolkit, migration step 2a)
+
+`HudFleetRoster` with `UI/HudFleetRoster.uxml` and `.uss`, left below the top bar. It replaces the ship list of
+the developer overlay, which now only shows developer details and sits to the right of the roster.
+
+- Folders: one per capital ship, in fleet order (`RosterGroups`), never re-sorted. Members are the squads and
+  single small ships whose home hangar belongs to that ship; small ships without a home dock get a folder of
+  their own at the end.
+- Rows show only deviations (`RosterAlert`): under attack (hit within the last 5 s, `RecentDamageLog`), hull
+  below 50 %, tank below 30 %. Capital ships show a hull bar; squads show their size and, without an alert,
+  what they do (a harvester's mining state while it mines, else its activity).
+- Squads split only when they disagree (designer decision 2026-12-03, `SquadAgreement`): a squad is one row
+  while all its ships are in the same place (zone or hangar), on the same task and without an alert. Otherwise
+  the squad row becomes a header and each ship gets its own row with its alert or task, plus its zone when the
+  ships are spread over zones. The header still selects the whole squad, a ship row only that ship. This
+  answers which harvester is hit and where. `RosterShipStatus` holds these per-ship checks.
+- Folders are closed by default; the caret opens them. A critical alert (attack, low hull) gives the folder a
+  red frame and, while it is closed, shows only the affected ships (under their squad header).
+- Click selects (Shift adds), double click raises `FocusRequested`, which the preview controller answers by
+  showing the ship. The header counts small ships outside a hangar.
+- Not yet: dragging a squad to another home dock (step 2b).
 
 ## Target information architecture (approved 2026-12-03)
 

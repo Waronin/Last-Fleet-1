@@ -1,0 +1,133 @@
+/* Left below the top bar, as in the wireframe's quiet phase. */
+.roster {
+    position: absolute;
+    left: 16px;
+    top: 64px;
+    width: 300px;
+    max-height: 70%;
+    padding: 8px 8px 6px 8px;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--hud-border);
+}
+
+.roster__header {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 2px 4px 2px;
+}
+
+.roster__scroll {
+    flex-shrink: 1;
+}
+
+.roster-folder {
+    margin-bottom: 1px;
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.roster-folder--critical {
+    border-color: rgb(138, 63, 56);
+    background-color: rgb(42, 30, 30);
+}
+
+.roster-kids {
+    padding-left: 16px;
+}
+
+.roster-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 6px;
+    border-radius: 4px;
+}
+
+.roster-row:hover {
+    background-color: rgb(48, 52, 59);
+}
+
+.roster-row--squad {
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.roster-row--selected {
+    background-color: rgb(29, 42, 61);
+}
+
+.roster-caret {
+    width: 12px;
+    color: var(--hud-muted);
+    padding: 0;
+    margin: 0 4px 0 0;
+}
+
+.roster-name {
+    color: var(--hud-text);
+    -unity-font-style: bold;
+    font-size: 12px;
+    padding: 0;
+    margin: 0 4px 0 0;
+}
+
+.roster-count {
+    color: var(--hud-muted);
+    font-size: 12px;
+    padding: 0;
+    margin: 0 4px 0 0;
+}
+
+.roster-note {
+    color: var(--hud-muted);
+    font-size: 11px;
+    padding: 0;
+    margin: 0;
+}
+
+.roster-note--critical {
+    color: var(--hud-critical);
+}
+
+.roster-note--warning {
+    color: var(--hud-warning);
+}
+
+.roster-hull {
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background-color: rgb(58, 62, 70);
+    overflow: hidden;
+}
+
+.roster-hull__fill {
+    height: 100%;
+    background-color: rgb(207, 211, 217);
+}
+
+/* Names keep their width; a long note (task and zone) wraps onto a second line instead. */
+.roster-name,
+.roster-count,
+.roster-hull {
+    flex-shrink: 0;
+}
+
+.roster-note {
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+}
+
+/* Ships of a squad that no longer acts as one, under the squad's header row. */
+.roster-row--ship {
+    padding-top: 1px;
+    padding-bottom: 1px;
+    padding-left: 18px;
+}
+
+.roster-row--ship .roster-name {
+    -unity-font-style: normal;
+}

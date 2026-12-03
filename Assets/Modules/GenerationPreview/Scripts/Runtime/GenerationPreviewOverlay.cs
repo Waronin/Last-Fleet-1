@@ -23,16 +23,13 @@ namespace LastFleet.GenerationPreview
         const float PanelWidth = 420f;
         const float Margin = 10f;
 
-        // Below the UI Toolkit top bar (56 px), until the fleet roster replaces this panel.
+        // Below the UI Toolkit top bar (56 px) and right of the fleet roster (16 + 300 px).
         const float TopPixels = 64f;
+        const float LeftPixels = 330f;
 
         [SerializeField] GenerationPreviewController _controller;
 
-        const float DoubleClickSeconds = 0.35f;
-
         Vector2 _scrollPosition;
-        object _lastClickedEntry;
-        float _lastClickTime = float.NegativeInfinity;
 
         void Awake()
         {
@@ -45,7 +42,7 @@ namespace LastFleet.GenerationPreview
 
         void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(Margin, TopPixels, PanelWidth, Screen.height - TopPixels - Margin));
+            GUILayout.BeginArea(new Rect(LeftPixels, TopPixels, PanelWidth, Screen.height - TopPixels - Margin));
             GUILayout.BeginVertical(GUI.skin.box);
             switch (_controller.Mode)
             {
@@ -76,7 +73,7 @@ namespace LastFleet.GenerationPreview
         void BlockPanelForShipInput(Rect panelInArea)
         {
             // GUI coordinates start top left, Input System screen coordinates bottom left.
-            Rect screen = new Rect(Margin + panelInArea.x, Screen.height - TopPixels - panelInArea.yMax, panelInArea.width, panelInArea.height);
+            Rect screen = new Rect(LeftPixels + panelInArea.x, Screen.height - TopPixels - panelInArea.yMax, panelInArea.width, panelInArea.height);
             _controller.ShipInput.SetBlockedScreenArea(this, screen);
         }
 
@@ -189,49 +186,11 @@ namespace LastFleet.GenerationPreview
             return text;
         }
 
-        /// <summary>Squad bar stand-in (GDD: Squad list): click selects, Shift adds, double click shows it.</summary>
+        /// <summary>Developer details of the selection; the HUD fleet roster lists and selects the ships.</summary>
         void DrawShips()
         {
             GUILayout.Space(6f);
-            GUILayout.Label("Capital ships and squads (click: select, Shift: add, double click: show)");
-            GUILayout.Label(GameTextResolver.Resolve(PeopleTexts.FleetPopulationLine.Format(
-                ("count", _controller.Population.TotalPeople), ("capacity", _controller.Population.TotalCapacity))));
             GUILayout.Label(DescribeInventory());
-            foreach (ShipAgent ship in _controller.Ships)
-            {
-                if (!ship.IsCapital || ship.Zone == null)
-                {
-                    continue;
-                }
-
-                string hangar = ship.TryGetComponent(out Hangar shipHangar)
-                    ? $", hangar {shipHangar.DockedShips.Count}/{shipHangar.Capacity}{(shipHangar.LaunchQueueCount > 0 ? $", launching {shipHangar.LaunchQueueCount}" : string.Empty)}"
-                    : string.Empty;
-                string storage = ship.TryGetComponent(out SupplyStorage shipStorage) ? $", stored {DescribeStock(shipStorage.Stock)}" : string.Empty;
-                string label = $"{(_controller.Selection.Contains(ship) ? "* " : string.Empty)}{ship.name} ({DescribeHull(ship)}) - {ship.Activity} " +
-                               $"in {ship.Zone.Record.PointOfInterest.Name}{DescribeTarget(ship)}{hangar}{storage}";
-                if (GUILayout.Button(label, GUI.skin.label))
-                {
-                    HandleEntryClick(ship, () => _controller.SelectShip(ship, Event.current.shift), ship);
-                }
-            }
-
-            foreach (Squad squad in _controller.Squads)
-            {
-                if (squad.Leader == null || squad.Leader.Zone == null)
-                {
-                    continue;
-                }
-
-                bool selected = _controller.Selection.Contains(squad.Leader);
-                string docked = squad.DockedCount > 0 ? $", {squad.DockedCount} docked" : string.Empty;
-                string label = $"{(selected ? "* " : string.Empty)}{squad.Name} ({squad.Members.Count}{docked}) - {squad.Activity} " +
-                               $"in {squad.Leader.Zone.Record.PointOfInterest.Name}{DescribeTarget(squad.Leader)}";
-                if (GUILayout.Button(label, GUI.skin.label))
-                {
-                    HandleEntryClick(squad, () => _controller.SelectSquad(squad, Event.current.shift), squad.Leader);
-                }
-            }
             GUILayout.Label("G: form squad   H: return to hangar   Ctrl+H: recall all   L: launch selected");
 
             foreach (ShipAgent ship in _controller.Selection.Ships)
@@ -241,30 +200,6 @@ namespace LastFleet.GenerationPreview
             }
 
             GUILayout.Label($"Control groups (Ctrl+number: store, number: recall, twice: show): {DescribeGroups()}");
-        }
-
-        void HandleEntryClick(object entry, System.Action select, ShipAgent focusTarget)
-        {
-            bool isDoubleClick = entry == _lastClickedEntry && Time.unscaledTime - _lastClickTime <= DoubleClickSeconds;
-            _lastClickedEntry = entry;
-            _lastClickTime = Time.unscaledTime;
-
-            select();
-            if (isDoubleClick)
-            {
-                _controller.FocusShip(focusTarget);
-            }
-        }
-
-        string DescribeTarget(ShipAgent ship)
-        {
-            if (ship.TargetZoneIndex < 0 || ship.TargetZoneIndex == ship.Zone.Record.PointOfInterestIndex)
-            {
-                return string.Empty;
-            }
-
-            string charge = ship.Activity == ShipActivity.ChargingJump ? $", jump in {ship.JumpChargeRemainingSeconds:0.0} s" : string.Empty;
-            return $" -> {_controller.CurrentSystem.Zones[ship.TargetZoneIndex].PointOfInterest.Name}{charge}";
         }
 
         static string DescribeHull(ShipAgent ship)
@@ -284,11 +219,6 @@ namespace LastFleet.GenerationPreview
             string cargo = mining.Cargo.IsEmpty ? "empty" : $"{mining.Cargo.Resource} {mining.Cargo.Amount:0}/{mining.Cargo.Capacity:0}";
             string bonus = mining.State == MiningState.Extracting ? $", yield x{mining.YieldMultiplier:0.00}" : string.Empty;
             return $", mining {mining.State}, cargo {cargo}{bonus}";
-        }
-
-        static string DescribeStock(SupplyStock stock)
-        {
-            return $"Fuel {stock.AmountOf(Supply.Fuel):0}, Metal {stock.AmountOf(Supply.Metal):0}, Water {stock.AmountOf(Supply.Water):0}";
         }
 
         string DescribeGroups()
