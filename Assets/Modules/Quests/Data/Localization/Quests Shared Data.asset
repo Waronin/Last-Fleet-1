@@ -19,14 +19,6 @@ MonoBehaviour:
     m_Key: marker
     m_Metadata:
       m_Items: []
-  - m_Id: 418983936
-    m_Key: log.header
-    m_Metadata:
-      m_Items: []
-  - m_Id: 418983937
-    m_Key: log.step
-    m_Metadata:
-      m_Items: []
   - m_Id: 418983938
     m_Key: log.system
     m_Metadata:
@@ -269,10 +261,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1224790031020043
     m_Key: notice.request-reward-overflow
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1224790031020044
-    m_Key: log.requests
     m_Metadata:
       m_Items: []
   - m_Id: 1224790031020045

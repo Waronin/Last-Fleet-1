@@ -108,6 +108,12 @@ namespace LastFleet.Hud
 
         public static readonly GameTextKey SelectionDetails = new GameTextKey(Table, "selection.details");
 
+        /// <summary>{step}, {count}, {title}: the current step in the quest window</summary>
+        public static readonly GameTextKey QuestDetailStep = new GameTextKey(Table, "quests.detail-step");
+
+        /// <summary>Button and window title of the accepted station deliveries</summary>
+        public static readonly GameTextKey QuestRequests = new GameTextKey(Table, "quests.requests");
+
         public static readonly GameTextKey JumpButton = new GameTextKey(Table, "top-bar.jump-button");
 
         /// <summary>{remaining}</summary>

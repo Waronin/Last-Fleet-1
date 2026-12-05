@@ -10,11 +10,6 @@ namespace LastFleet.Quests
         /// <summary>{chain}, {step}, {count} — on the galaxy map and in the jump warning.</summary>
         public static readonly GameTextKey Marker = new GameTextKey(Table, "marker");
 
-        public static readonly GameTextKey LogHeader = new GameTextKey(Table, "log.header");
-
-        /// <summary>{chain}, {step}, {count}, {title}</summary>
-        public static readonly GameTextKey LogStep = new GameTextKey(Table, "log.step");
-
         /// <summary>{system}</summary>
         public static readonly GameTextKey LogSystem = new GameTextKey(Table, "log.system");
 
@@ -185,8 +180,6 @@ namespace LastFleet.Quests
 
         /// <summary>{station}, {lost}, {supply}</summary>
         public static readonly GameTextKey RequestRewardOverflow = new GameTextKey(Table, "notice.request-reward-overflow");
-
-        public static readonly GameTextKey LogRequestsHeader = new GameTextKey(Table, "log.requests");
 
         /// <summary>{station}, {wanted}, {reward}, {stock}</summary>
         public static readonly GameTextKey LogRequest = new GameTextKey(Table, "log.request");

@@ -1,0 +1,126 @@
+/*
+ * Quests on the right below the room the feed keeps (designer decision 2026-12-06): one button per chain with its
+ * name and step, the quest window opens to the left of the buttons. The selection panel's height is capped so the
+ * two never meet.
+ */
+.quest-panel {
+    position: absolute;
+    right: 16px;
+    top: 210px;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.quest-panel--hidden {
+    display: none;
+}
+
+.quest-list {
+    width: 200px;
+}
+
+.quest-button {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 0 4px 0;
+    border-left-width: 3px;
+    border-left-color: var(--hud-fleet);
+}
+
+.quest-button--done {
+    border-left-color: var(--hud-button-border);
+}
+
+.quest-button--open {
+    border-color: var(--hud-fleet);
+    background-color: rgb(44, 56, 76);
+}
+
+/* The chain moved on: lit for a moment. */
+.quest-button--changed {
+    background-color: rgb(78, 68, 40);
+    border-color: var(--hud-warning);
+}
+
+.quest-button__name {
+    flex-grow: 1;
+    -unity-text-align: middle-left;
+    flex-shrink: 1;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+
+.quest-button__step {
+    color: var(--hud-muted);
+    font-size: 11px;
+    padding: 0;
+    margin: 0 0 0 6px;
+}
+
+/* A check drawn from two borders, so it does not depend on a font glyph. */
+.quest-button__check {
+    width: 5px;
+    height: 10px;
+    margin: -2px 8px 0 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-color: var(--hud-ok);
+    rotate: 45deg;
+}
+
+.quest-button__cross {
+    color: var(--hud-critical);
+    font-size: 14px;
+    padding: 0;
+    margin: 0 6px 0 0;
+}
+
+.quest-detail {
+    width: 320px;
+    margin-right: 8px;
+    padding: 8px 10px 10px 10px;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--hud-fleet);
+}
+
+.quest-detail--closed {
+    display: none;
+}
+
+.quest-detail__head {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.quest-detail__title {
+    color: var(--hud-text);
+    -unity-font-style: bold;
+    font-size: 14px;
+    padding: 0;
+    margin: 0;
+}
+
+.quest-detail__close {
+    color: var(--hud-muted);
+    font-size: 16px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    padding: 0 4px;
+    margin: 0;
+}
+
+.quest-detail__close:hover {
+    color: var(--hud-text);
+}
+
+.quest-detail__line {
+    color: var(--hud-text);
+    font-size: 12px;
+    white-space: normal;
+    padding: 0;
+    margin: 3px 0 0 0;
+}

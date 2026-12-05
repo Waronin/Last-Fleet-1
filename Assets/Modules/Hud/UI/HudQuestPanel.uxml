@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudQuestPanel.uss" />
+    <ui:VisualElement name="quest-panel" class="quest-panel quest-panel--hidden" picking-mode="Ignore">
+        <ui:VisualElement name="quest-detail" class="quest-detail quest-detail--closed">
+            <ui:VisualElement class="quest-detail__head">
+                <ui:Label name="quest-detail-title" class="quest-detail__title" />
+                <ui:VisualElement class="hud-spacer" />
+                <ui:Button name="quest-detail-close" class="quest-detail__close" text="×" />
+            </ui:VisualElement>
+            <ui:VisualElement name="quest-detail-lines" />
+        </ui:VisualElement>
+        <ui:VisualElement name="quest-list" class="quest-list" />
+    </ui:VisualElement>
+</ui:UXML>

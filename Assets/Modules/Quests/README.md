@@ -55,7 +55,6 @@ Agreed with the designer on 2026-11-05. Change them only on purpose.
 | `QuestChainDefinition.WinsRun`, `QuestDirector.RunWon` / `RunLost` | Quests | A winning chain's completion raises `RunWon`; `context.LoseRun(reason)` ends every step and raises `RunLost`. The run owner shows the end. |
 | `RunEndWindow`, `RunSummary`, `RunOutcome` | RunEnd (own module) | IMGUI end screen over a dark veil: won/lost, reason, people, ships, game time, "New run". Knows nothing about quests. |
 | `RunEndFlow` | GenerationPreview | Glue: on `RunWon` waits until no radio call is open, then shows the end screen and stops time (`Time.timeScale = 0`); on `RunLost` at once, with 0 people and ships. "New run" starts the next galaxy seed (`GenerationPreviewController.StartNextRun`). |
-| `QuestLogPanel` | Quests/View | IMGUI quest log at the bottom middle; also lists accepted station requests. |
 | `SupplyRequest`, `SupplyRequestRules` | Quests/Requests | Small quests: a station wants an amount of fuel, metal or water and pays another supply at 1.5× or (20 %) an upgrade module. About every third inhabited, not hostile station asks; the amount grows with its people (100–600). |
 | `StationRequestBoard`, `SupplyRequestContact`, `StationRequestEntry` | Quests/Requests | Rolls requests when a zone is revealed (seeded by zone and station) and makes the station's people its contact: a hail or a docked crew hears the offer and can accept. Once accepted, the next crewed ship docked there hands the goods over from the industrial ships' stores as soon as there is enough, and the station pays. Jumping away lets open requests expire. Stations with a quest contact are skipped. |
 | `MeltdownQuest`, `MeltdownTexts` | Quests/Content/Meltdown | The Meltdown chain: settings, story dialogues, numbers. |
@@ -140,8 +139,8 @@ Newest first.
   quest log behind the end screen. The supernova only matters for the fleet; Pronin ships are not removed.
 - IMGUI panels with lazily created private `GUIStyle` fields need `[NonSerialized]` (see `RunEndWindow`).
 - Steps of a chain are only **saved for the run**. There is no save game yet.
-- The quest log and dialogue window are blockout IMGUI with no sound or portraits. A long log can grow into
-  the dialogue window.
+- The dialogue window is blockout IMGUI with no sound or portraits. The quest log is now the quest panel of the
+  HUD (`HudQuestPanel`, Hud README), which reads `QuestDirector` and `StationRequestBoard`.
 - `StationHailResponse` still always tells the truth. Lying stations can now be built as an `IStationContact`.
 
 ## Notes

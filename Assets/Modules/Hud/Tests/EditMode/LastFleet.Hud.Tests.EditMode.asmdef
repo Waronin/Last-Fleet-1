@@ -4,6 +4,8 @@
     "references": [
         "LastFleet.Hud",
         "LastFleet.Ships",
+        "LastFleet.Quests",
+        "LastFleet.Shared",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

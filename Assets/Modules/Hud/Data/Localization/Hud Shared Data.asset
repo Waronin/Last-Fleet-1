@@ -191,6 +191,14 @@ MonoBehaviour:
     m_Key: ship.in-hangar-of
     m_Metadata:
       m_Items: []
+  - m_Id: 783063692423168
+    m_Key: quests.detail-step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 783063725977600
+    m_Key: quests.requests
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -24,15 +24,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5599358745442254923
-  - m_Id: 418983936
-    m_Localized: Quests
-    m_Metadata:
-      m_Items: []
-  - m_Id: 418983937
-    m_Localized: "{chain} \u2013 step {step}/{count}: {title}"
-    m_Metadata:
-      m_Items:
-      - rid: 5599358745442254923
   - m_Id: 418983938
     m_Localized: In system {system}
     m_Metadata:
@@ -329,10 +320,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5599358745442254923
-  - m_Id: 1224790031020044
-    m_Localized: Requests
-    m_Metadata:
-      m_Items: []
   - m_Id: 1224790031020045
     m_Localized: '{station}: bring {wanted} (in stock: {stock}) for {reward}'
     m_Metadata:
@@ -347,7 +334,6 @@ MonoBehaviour:
         m_Entries: 
         m_SharedEntries:
         - id: 406401024
-        - id: 418983937
         - id: 418983938
         - id: 418983941
         - id: 418983942

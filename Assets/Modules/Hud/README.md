@@ -2,8 +2,8 @@
 
 Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
 roster (`HudFleetRoster`), the context menu (`HudContextMenu`), the feed (`HudFeed`), the jump panel
-(`HudJumpPanel`) and the ship window of the selection (`HudSelectionPanel`). Other IMGUI panels (dialogue, quest
-log, module window, developer overlay) belong to their own modules.
+(`HudJumpPanel`), the ship window of the selection (`HudSelectionPanel`) and the quest panel (`HudQuestPanel`).
+Other IMGUI panels (dialogue, module window, developer overlay) belong to their own modules.
 
 ## Top bar (UI Toolkit, migration step 1)
 
@@ -192,7 +192,7 @@ dialog (`FleetJumpDialog`, removed) and is the one place for the jump (designer 
 ## Selection panel (UI Toolkit, migration step 6)
 
 `HudSelectionPanel` with `UI/HudSelectionPanel.uxml` and `.uss`, bottom right as before (designer decision
-2026-12-03: the bottom centre stays free for the dialogue window and the quest log). It replaces the IMGUI ship
+2026-12-03: the bottom centre stays free for the dialogue window). It replaces the IMGUI ship
 window (`InspectionPanel`, removed); the content still comes from `ShipSelectionInspection` (Inspection).
 
 - Rows like the roster (designer decision 2026-12-03): selected ships of the same class, in the same place, on the
@@ -206,3 +206,21 @@ window (`InspectionPanel`, removed); the content still comes from `ShipSelection
 - Feedback of a command (e.g. "squad formed") now reaches the feed; the IMGUI window dropped it.
 - The panel blocks world clicks behind it.
 - Not yet (wireframe): aggregated key values per row (tank min., cargo) and the control group shortcut in the head.
+- Its height is capped at 50 % of the screen (was 60 %), so it never reaches the quest panel above it.
+
+## Quest panel (UI Toolkit, migration step 7)
+
+`HudQuestPanel` with `UI/HudQuestPanel.uxml` and `.uss`, on the right below the room the feed keeps (top 210 px).
+It replaces the IMGUI quest log at the bottom centre (`QuestLogPanel`, removed). Designer decisions 2026-12-06:
+
+- One button per quest chain with its name and step ("Meltdown 1/5"); everything else is in the quest window.
+  A finished chain keeps its button with a green check (drawn from borders, no font glyph), a failed one a red ×.
+  A chain that wins the run ends the run, so its check is rarely seen.
+- A click opens the quest window to the left of the buttons: step and title, objective, system ("in this system"
+  or its name), marked zone and the live status (e.g. a countdown). The open button is highlighted; another button
+  switches the window, the same button, its × or Escape close it (Escape after the context menu).
+- A button lights up for 1.5 s when its chain moves on: new chain, next step, retry, finished or failed
+  (`QuestProgressWatcher`).
+- Accepted station deliveries share one more button ("Lieferaufträge", with their count) whose window lists them.
+- Not modal: the game keeps running. Buttons and window block world clicks behind them, the gaps between do not.
+- Not yet: the quest line in the zone strip (wireframe ②) and pinning the window open across runs.

@@ -216,6 +216,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 4881576627124305994
+  - m_Id: 783063692423168
+    m_Localized: 'Step {step}/{count}: {title}'
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 783063725977600
+    m_Localized: Deliveries
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -245,3 +254,4 @@ MonoBehaviour:
         - id: 32302138208256
         - id: 32302138208258
         - id: 39486402146304
+        - id: 783063692423168
