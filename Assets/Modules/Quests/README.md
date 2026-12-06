@@ -53,7 +53,7 @@ Agreed with the designer on 2026-11-05. Change them only on purpose.
 | `StationProcessingStep` + `DockedRadiation` | Quests/Steps | Reusable: the carrier docks and hands the item over; work runs while a crewed ship is docked; docked crews take a dose. The result boards the docked crewed ship with the lowest dose; done when it lands in a hangar. A crewless carrier at the station gives the result back to the station; anywhere else it fails the step. |
 | `SupernovaStep` | Quests/Steps | Reusable finale: an inner `StationProcessingStep` without result (its own context reports to this step) holds the generator station; then a countdown. Leaving the system in time completes the step, running out calls `context.LoseRun`. |
 | `QuestChainDefinition.WinsRun`, `QuestDirector.RunWon` / `RunLost` | Quests | A winning chain's completion raises `RunWon`; `context.LoseRun(reason)` ends every step and raises `RunLost`. The run owner shows the end. |
-| `RunEndWindow`, `RunSummary`, `RunOutcome` | RunEnd (own module) | IMGUI end screen over a dark veil: won/lost, reason, people, ships, game time, "New run". Knows nothing about quests. |
+| `RunSummary`, `RunOutcome` | RunEnd (own module) | The end of a run: won/lost, reason, people, ships, game time. Knows nothing about quests. The screen is `HudRunEndWindow` (Hud). |
 | `RunEndFlow` | GenerationPreview | Glue: on `RunWon` waits until no radio call is open, then shows the end screen and stops time (`Time.timeScale = 0`); on `RunLost` at once, with 0 people and ships. "New run" starts the next galaxy seed (`GenerationPreviewController.StartNextRun`). |
 | `SupplyRequest`, `SupplyRequestRules` | Quests/Requests | Small quests: a station wants an amount of fuel, metal or water and pays another supply at 1.5× or (20 %) an upgrade module. About every third inhabited, not hostile station asks; the amount grows with its people (100–600). |
 | `StationRequestBoard`, `SupplyRequestContact`, `StationRequestEntry` | Quests/Requests | Rolls requests when a zone is revealed (seeded by zone and station) and makes the station's people its contact: a hail or a docked crew hears the offer and can accept. Once accepted, the next crewed ship docked there hands the goods over from the industrial ships' stores as soon as there is enough, and the station pays. Jumping away lets open requests expire. Stations with a quest contact are skipped. |
@@ -137,7 +137,7 @@ Newest first.
 - The **sacred rock** is only marked by size and its place beside the station; it has no own marker in the zone.
 - **Supernova**: the star does not change on any map, and after a lost run the chain stays "active" in the
   quest log behind the end screen. The supernova only matters for the fleet; Pronin ships are not removed.
-- IMGUI panels with lazily created private `GUIStyle` fields need `[NonSerialized]` (see `RunEndWindow`).
+- IMGUI panels with lazily created private `GUIStyle` fields need `[NonSerialized]` (see `PrologueObjectivePanel`).
 - Steps of a chain are only **saved for the run**. There is no save game yet.
 - The dialogue window (`HudDialogueWindow`, Hud) is blockout UI Toolkit with no sound or portraits. The quest log is now the quest panel of the
   HUD (`HudQuestPanel`, Hud README), which reads `QuestDirector` and `StationRequestBoard`.

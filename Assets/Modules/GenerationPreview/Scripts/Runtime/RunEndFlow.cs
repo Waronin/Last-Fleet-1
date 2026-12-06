@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using LastFleet.Dialogue;
+using LastFleet.Hud;
 using LastFleet.People;
 using LastFleet.Quests;
 using LastFleet.RunEnd;
@@ -26,7 +27,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] DialogueService _dialogue;
         [SerializeField] ShipRegistry _fleet;
         [SerializeField] FleetPopulation _population;
-        [SerializeField] RunEndWindow _window;
+        [SerializeField] HudRunEndWindow _window;
         [SerializeField] RunTallyRecorder _tally;
         [SerializeField] CapitalShipLossWatch _lossWatch;
         [SerializeField] RunScoreRules _scoreRules = new RunScoreRules();

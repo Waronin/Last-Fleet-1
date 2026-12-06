@@ -259,8 +259,7 @@ namespace LastFleet.GenerationPreview.Editor
             HudZoneStrip zoneStrip = CreateZoneStrip(shipRegistry, proninRegistry, shipInput, quests);
             EditorAssetUtility.SetReferences(jumpPanel, ("_quests", quests));
 
-            RunEndWindow runEndWindow = questObject.AddComponent<RunEndWindow>();
-            EditorAssetUtility.SetReferences(runEndWindow, ("_shipInput", shipInput));
+            HudRunEndWindow runEndWindow = CreateRunEndWindow(shipInput);
 
             GameObject prologueObject = new GameObject("Prologue");
             PrologueDirector prologue = prologueObject.AddComponent<PrologueDirector>();
@@ -392,6 +391,23 @@ namespace LastFleet.GenerationPreview.Editor
             }
             HudDialogueWindow window = windowObject.AddComponent<HudDialogueWindow>();
             EditorAssetUtility.SetReferences(window, ("_document", document), ("_dialogue", dialogue), ("_shipInput", shipInput));
+        }
+
+        static HudRunEndWindow CreateRunEndWindow(ShipCommandInput shipInput)
+        {
+            GameObject windowObject = new GameObject("HUD Run End");
+            UIDocument document = windowObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            // Above every other HUD document, the context menu included: the veil covers the whole screen.
+            document.sortingOrder = 100f;
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudRunEndWindow.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD end screen layout " + HudFolder + "/HudRunEndWindow.uxml is missing.");
+            }
+            HudRunEndWindow window = windowObject.AddComponent<HudRunEndWindow>();
+            EditorAssetUtility.SetReferences(window, ("_document", document), ("_shipInput", shipInput));
+            return window;
         }
 
         static HudZoneStrip CreateZoneStrip(ShipRegistry fleet, ShipRegistry enemies, ShipCommandInput shipInput, QuestDirector quests)

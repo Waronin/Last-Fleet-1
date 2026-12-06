@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudRunEndWindow.uss" />
+    <ui:VisualElement name="run-end" class="run-end run-end--closed">
+        <ui:ScrollView class="run-end__scroll">
+            <ui:VisualElement class="run-end__box">
+                <ui:Label name="run-end-title" class="run-end__title" />
+                <ui:Label name="run-end-mood" class="run-end__mood" />
+                <ui:Label name="run-end-cause" class="run-end__cause" />
+                <ui:VisualElement name="run-end-lines" class="run-end__lines" />
+                <ui:Label name="run-end-total" class="run-end__total" />
+                <ui:Label name="run-end-best" class="run-end__best" />
+                <ui:Label name="run-end-ships-time" class="run-end__text" />
+                <ui:VisualElement name="run-end-history" class="run-end__history" />
+                <ui:Label name="run-end-skip" class="run-end__skip" />
+                <ui:Button name="run-end-new-run" class="hud-button hud-button--attention run-end__new-run" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

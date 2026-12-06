@@ -31,7 +31,7 @@ Agreed with the designer on 2026-11-18. Change them only on purpose.
 | `RunHistoryStore` | RunEnd | Reads and writes the history file; reports unreadable files. |
 | `RunComparison`, `RunEndReport` | RunEnd | Changes since the last run, records and best total; everything the screen shows. |
 | `RunEndReveal` | RunEnd | Timing of the build-up. |
-| `RunEndWindow` | RunEnd | The screen (IMGUI). |
+| `HudRunEndWindow`, `RunEndScreenText` | Hud | The screen (UI Toolkit, Hud README: end screen). |
 | `CapitalShipLossWatch` | RunEnd | Reports the defeat when the last capital ship falls. |
 | `RunTallyRecorder` | GenerationPreview | Feeds the tally from the population, water, recoveries, crew transfers, quests and fleet losses. |
 | `RunEndFlow` | GenerationPreview | Builds the summary, saves and compares it, shows the screen, pauses the game and starts the next run. |

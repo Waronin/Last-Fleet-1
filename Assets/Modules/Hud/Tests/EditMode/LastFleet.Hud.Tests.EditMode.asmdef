@@ -6,6 +6,7 @@
         "LastFleet.Ships",
         "LastFleet.Quests",
         "LastFleet.Shared",
+        "LastFleet.RunEnd",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

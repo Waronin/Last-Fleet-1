@@ -3,8 +3,8 @@
 Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
 roster (`HudFleetRoster`), the context menu (`HudContextMenu`), the feed (`HudFeed`), the jump panel
 (`HudJumpPanel`), the ship window of the selection (`HudSelectionPanel`), the quest panel (`HudQuestPanel`), the zone strip
-(`HudZoneStrip`), the module window (`HudModuleWindow`) and the dialogue window (`HudDialogueWindow`). Other IMGUI panels (run end,
-prologue objective) belong to their own modules; the developer overlay
+(`HudZoneStrip`), the module window (`HudModuleWindow`), the dialogue window (`HudDialogueWindow`) and the end screen
+(`HudRunEndWindow`). The one other IMGUI panel (prologue objective) belongs to its own module; the developer overlay
 (`GenerationPreviewOverlay`) is hidden by default and shown with F1.
 
 ## Top bar (UI Toolkit, migration step 1)
@@ -90,7 +90,7 @@ keeps it right of the object, flips it left at the screen edge and keeps it belo
   scan it while unscanned, else small ships dock).
 - Closes after a verb, on Escape (before Escape leaves the zone or system map), on a click into empty space,
   on a mode switch and when the target is gone. Clicking another object opens its menu instead.
-- Known limit: IMGUI panels (developer overlay, run end window) still draw above UI Toolkit, so they can cover
+- Known limit: IMGUI panels (developer overlay, prologue objective) still draw above UI Toolkit, so they can cover
   the menu until they are migrated.
 - Not yet: the hover tooltip; at most 5 verbs (a stranded, inhabited station can show 6).
 
@@ -275,3 +275,18 @@ decisions 2026-12-06:
   frame.
 - Answers are buttons only (the number keys select control groups); a node without answers has "Weiter" or
   "Schließen". The game keeps running; only clicks on the window are kept from the ships.
+
+## End screen (UI Toolkit, migration step 11)
+
+`HudRunEndWindow` with `UI/HudRunEndWindow.uxml` and `.uss`; `RunEndScreenText` resolves a report's texts once when
+the screen opens. It replaces `RunEndWindow` (RunEnd, removed) with the same presentation (RunEnd README:
+decisions); `RunEndFlow` (GenerationPreview) still owns the run, saves the history, pauses the game and starts
+the next run.
+
+- A dark veil over the whole screen takes every click; its document sorts above all other HUD documents
+  (sorting order 100), so the roster, panels and context menu stay behind it.
+- Golden title, frame and total for a victory, red for a defeat. Lines keep their place from the start and
+  appear one after another; the total counts up; a click anywhere skips. Points in green; the change since the
+  last run in green when better, red when worse, grey when unchanged (`RunLineTone`).
+- Best total, the latest runs (this one highlighted) and "Neuer Lauf" appear once the build-up is done; the
+  button does nothing before that. On a small screen the box scrolls.

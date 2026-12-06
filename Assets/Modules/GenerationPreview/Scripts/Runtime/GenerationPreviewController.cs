@@ -114,7 +114,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] HudModuleWindow _moduleWindow;
         [SerializeField] QuestDirector _quests;
         [Tooltip("Optional. While the end screen is open, the preview takes no input.")]
-        [SerializeField] RunEndWindow _runEndWindow;
+        [SerializeField] HudRunEndWindow _runEndWindow;
         [Tooltip("Optional. Its warnings go into the notice feed.")]
         [SerializeField] FleetWaterSupply _water;
         [Tooltip("Optional. Lets stations be evacuated from the station panel.")]

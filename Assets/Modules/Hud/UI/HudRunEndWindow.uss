@@ -1,0 +1,188 @@
+/* The end screen: a dark veil over the whole screen and the account centred on it (RunEnd README: presentation). */
+.run-end {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+}
+
+.run-end--closed {
+    display: none;
+}
+
+.run-end__scroll {
+    max-height: 100%;
+    flex-grow: 0;
+}
+
+.run-end__scroll > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
+    align-items: center;
+}
+
+.run-end__box {
+    width: 640px;
+    margin: 16px 0;
+    padding: 18px 24px 20px 24px;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--hud-critical);
+}
+
+.run-end--won .run-end__box {
+    border-color: rgb(255, 214, 102);
+}
+
+.run-end__title {
+    color: var(--hud-critical);
+    font-size: 28px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+}
+
+.run-end--won .run-end__title,
+.run-end--won .run-end__cause,
+.run-end--won .run-end__total {
+    color: rgb(255, 214, 102);
+}
+
+.run-end__mood {
+    color: var(--hud-text);
+    font-size: 14px;
+    -unity-font-style: italic;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding: 0;
+    margin: 4px 0 0 0;
+}
+
+.run-end__cause,
+.run-end__text {
+    color: var(--hud-text);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding: 0;
+    margin: 4px 0 0 0;
+}
+
+.run-end__lines {
+    margin-top: 14px;
+}
+
+.run-end__line {
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+}
+
+.run-end__line-label {
+    flex-grow: 1;
+    color: var(--hud-text);
+    font-size: 14px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Losses are listed without points. */
+.run-end__line-label--fact {
+    color: var(--hud-muted);
+}
+
+.run-end__line-points {
+    width: 80px;
+    color: rgb(153, 242, 153);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+    padding: 0;
+    margin: 0;
+}
+
+.run-end__line-compare {
+    width: 160px;
+    font-size: 13px;
+    -unity-text-align: middle-right;
+    padding: 0;
+    margin: 0;
+}
+
+.run-end__line-compare--better {
+    color: rgb(140, 230, 140);
+}
+
+.run-end__line-compare--worse {
+    color: rgb(255, 128, 115);
+}
+
+.run-end__line-compare--same {
+    color: var(--hud-muted);
+}
+
+.run-end__total {
+    color: var(--hud-text);
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 12px 0 0 0;
+}
+
+.run-end__best {
+    color: var(--hud-muted);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 2px 0 0 0;
+}
+
+.run-end__best--record {
+    color: rgb(255, 214, 102);
+}
+
+.run-end__history {
+    margin-top: 10px;
+}
+
+.run-end__history-title {
+    color: var(--hud-text);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0 0 2px 0;
+}
+
+.run-end__history-run,
+.run-end__history-run--current {
+    color: var(--hud-muted);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+}
+
+/* This run, first in the list. */
+.run-end__history-run--current {
+    color: rgb(255, 214, 102);
+}
+
+.run-end__skip {
+    color: var(--hud-muted);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    height: 30px;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+.run-end__new-run {
+    height: 30px;
+    font-size: 14px;
+    margin: 10px 0 0 0;
+}
