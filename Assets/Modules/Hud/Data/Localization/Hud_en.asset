@@ -225,6 +225,20 @@ MonoBehaviour:
     m_Localized: Deliveries
     m_Metadata:
       m_Items: []
+  - m_Id: 1053418248024064
+    m_Localized: Planet {name}
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 1053418285772800
+    m_Localized: Moon {name}
+    m_Metadata:
+      m_Items:
+      - rid: 4881576627124305994
+  - m_Id: 1053418285772801
+    m_Localized: new
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -255,3 +269,5 @@ MonoBehaviour:
         - id: 32302138208258
         - id: 39486402146304
         - id: 783063692423168
+        - id: 1053418248024064
+        - id: 1053418285772800

@@ -114,6 +114,15 @@ namespace LastFleet.Hud
         /// <summary>Button and window title of the accepted station deliveries</summary>
         public static readonly GameTextKey QuestRequests = new GameTextKey(Table, "quests.requests");
 
+        /// <summary>{name}: a planet on its zone tab, e.g. "Planet IV"</summary>
+        public static readonly GameTextKey ZoneStripPlanet = new GameTextKey(Table, "zone-strip.planet");
+
+        /// <summary>{name}: a moon on its zone tab, e.g. "Mond IV-a"</summary>
+        public static readonly GameTextKey ZoneStripMoon = new GameTextKey(Table, "zone-strip.moon");
+
+        /// <summary>A revealed zone not viewed yet</summary>
+        public static readonly GameTextKey ZoneStripNew = new GameTextKey(Table, "zone-strip.new");
+
         public static readonly GameTextKey JumpButton = new GameTextKey(Table, "top-bar.jump-button");
 
         /// <summary>{remaining}</summary>

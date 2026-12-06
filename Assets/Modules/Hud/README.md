@@ -2,8 +2,9 @@
 
 Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
 roster (`HudFleetRoster`), the context menu (`HudContextMenu`), the feed (`HudFeed`), the jump panel
-(`HudJumpPanel`), the ship window of the selection (`HudSelectionPanel`) and the quest panel (`HudQuestPanel`).
-Other IMGUI panels (dialogue, module window, developer overlay) belong to their own modules.
+(`HudJumpPanel`), the ship window of the selection (`HudSelectionPanel`), the quest panel (`HudQuestPanel`) and the zone strip
+(`HudZoneStrip`). Other IMGUI panels (dialogue, module window) belong to their own modules; the developer overlay
+(`GenerationPreviewOverlay`) is hidden by default and shown with F1.
 
 ## Top bar (UI Toolkit, migration step 1)
 
@@ -210,7 +211,7 @@ window (`InspectionPanel`, removed); the content still comes from `ShipSelection
 
 ## Quest panel (UI Toolkit, migration step 7)
 
-`HudQuestPanel` with `UI/HudQuestPanel.uxml` and `.uss`, on the right below the room the feed keeps (top 210 px).
+`HudQuestPanel` with `UI/HudQuestPanel.uxml` and `.uss`, on the right below the room the feed keeps (top 246 px).
 It replaces the IMGUI quest log at the bottom centre (`QuestLogPanel`, removed). Designer decisions 2026-12-06:
 
 - One button per quest chain with its name and step ("Meltdown 1/5"); everything else is in the quest window.
@@ -223,4 +224,24 @@ It replaces the IMGUI quest log at the bottom centre (`QuestLogPanel`, removed).
   (`QuestProgressWatcher`).
 - Accepted station deliveries share one more button ("Lieferaufträge", with their count) whose window lists them.
 - Not modal: the game keeps running. Buttons and window block world clicks behind them, the gaps between do not.
-- Not yet: the quest line in the zone strip (wireframe ②) and pinning the window open across runs.
+- Not yet: pinning the window open across runs. The wireframe's objective line beside the zone strip is left out:
+  the quest buttons show name and step, the window the rest.
+
+## Zone strip (UI Toolkit, migration step 8)
+
+`HudZoneStrip` with `UI/HudZoneStrip.uxml` and `.uss`, directly below the top bar (top 64 px, full width), on the
+system map and in a zone; hidden on the galaxy map. Roster, feed, jump panel (top 100 px) and quest panel
+(top 246 px) moved down to make room. Designer decisions 2026-12-06:
+
+- Only revealed zones get a tab, in the system's order, so the strip never reorders itself. Unexplored zones are
+  still chosen on the system map. The tab names drop the system's name ("Station 3"); planets and moons get their
+  kind in front ("Mond II-a"), since their name is only a numeral (`ZoneTabName`).
+- Own ships in blue as "capital · small" ("1·7"; one number if only one kind is there), enemies as a red number
+  with a red frame (`ZoneShipTally`). Docked ships count where their carrier is.
+- A magenta ◆ marks a zone a quest step points to. A zone revealed while the player is in the system shows "neu"
+  until it is viewed; zones already revealed on arrival do not (`ZoneNewness`).
+- The viewed zone is highlighted; a click on a tab views that zone (`ZoneChosen`, answered by the preview
+  controller). Tab / Shift+Tab still cycle the revealed zones.
+- The strip replaces the zone list of the developer overlay for players. The overlay (seeds, zone contents, ship
+  states, developer keys) stays for development: hidden by default, F1 shows or hides it.
+- Not yet: a minimap, and scrolling when more tabs are revealed than fit in one row (they are cut off on the right).

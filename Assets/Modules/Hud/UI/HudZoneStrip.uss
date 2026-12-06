@@ -1,0 +1,80 @@
+/*
+ * Zone strip below the top bar (wireframe note 2, designer decisions 2026-12-06): one tab per revealed zone, own
+ * ships blue as "capital · small", enemies red. Roster, feed, jump panel and quests sit below it (top 100 px).
+ */
+.zone-strip {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 64px;
+    height: 28px;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+}
+
+.zone-strip--hidden {
+    display: none;
+}
+
+.zone-tab {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--hud-text);
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: var(--hud-border);
+    padding: 4px 10px;
+    margin: 0 6px 0 0;
+}
+
+.zone-tab:hover {
+    background-color: rgb(48, 52, 59);
+}
+
+.zone-tab--current {
+    border-color: var(--hud-fleet);
+    background-color: rgb(29, 42, 61);
+}
+
+/* Enemies in the zone. */
+.zone-tab--hot {
+    border-color: var(--hud-critical);
+}
+
+.zone-tab__name {
+    padding: 0;
+    margin: 0;
+}
+
+.zone-tab__own {
+    color: var(--hud-fleet);
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0 0 0 6px;
+}
+
+.zone-tab__enemies {
+    color: var(--hud-critical);
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0 0 0 6px;
+}
+
+/* Quest stations are magenta on the system map as well. */
+.zone-tab__quest {
+    color: rgb(230, 110, 230);
+    padding: 0;
+    margin: 0 0 0 6px;
+}
+
+.zone-tab__new {
+    color: var(--hud-fleet);
+    font-size: 11px;
+    -unity-font-style: italic;
+    padding: 0;
+    margin: 0 0 0 6px;
+}

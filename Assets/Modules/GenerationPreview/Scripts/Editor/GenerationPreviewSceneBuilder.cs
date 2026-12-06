@@ -265,6 +265,7 @@ namespace LastFleet.GenerationPreview.Editor
             EditorAssetUtility.SetReferences(requests, ("_zoneWorld", zoneWorld), ("_fleet", shipRegistry), ("_dialogue", dialogue),
                 ("_rewards", rewards));
             HudQuestPanel questPanel = CreateQuestPanel(quests, requests, shipInput);
+            HudZoneStrip zoneStrip = CreateZoneStrip(shipRegistry, proninRegistry, shipInput, quests);
             EditorAssetUtility.SetReferences(jumpPanel, ("_quests", quests));
 
             RunEndWindow runEndWindow = questObject.AddComponent<RunEndWindow>();
@@ -284,7 +285,7 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_galaxyMapView", mapView), ("_starSystemView", systemView), ("_zoneWorld", zoneWorld),
                 ("_environment", environment), ("_cameraRig", cameraRig), ("_shipRegistry", shipRegistry),
                 ("_shipInput", shipInput), ("_groupInput", groupInput), ("_hangarInput", hangarInput), ("_mining", mining),
-                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpPanel", jumpPanel), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_feed", feed), ("_selectionPanel", selectionPanel), ("_questPanel", questPanel), ("_quests", quests),
+                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpPanel", jumpPanel), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_feed", feed), ("_selectionPanel", selectionPanel), ("_questPanel", questPanel), ("_zoneStrip", zoneStrip), ("_quests", quests),
                 ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_mines", mines), ("_mineTargeting", mineTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
                 ("_cruiserPrefab", CombatShipPrefabBuilder.LoadOrCreateCruiser()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateFighter()),
@@ -371,6 +372,21 @@ namespace LastFleet.GenerationPreview.Editor
             HudFeed feed = feedObject.AddComponent<HudFeed>();
             EditorAssetUtility.SetReferences(feed, ("_document", document), ("_shipInput", shipInput));
             return feed;
+        }
+
+        static HudZoneStrip CreateZoneStrip(ShipRegistry fleet, ShipRegistry enemies, ShipCommandInput shipInput, QuestDirector quests)
+        {
+            GameObject stripObject = new GameObject("HUD Zone Strip");
+            UIDocument document = stripObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudZoneStrip.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD zone strip layout " + HudFolder + "/HudZoneStrip.uxml is missing.");
+            }
+            HudZoneStrip strip = stripObject.AddComponent<HudZoneStrip>();
+            EditorAssetUtility.SetReferences(strip, ("_document", document), ("_fleet", fleet), ("_enemies", enemies), ("_shipInput", shipInput), ("_quests", quests));
+            return strip;
         }
 
         static HudQuestPanel CreateQuestPanel(QuestDirector quests, StationRequestBoard requests, ShipCommandInput shipInput)

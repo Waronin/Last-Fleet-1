@@ -1,8 +1,8 @@
-/* Event feed, top right below the top bar (wireframe note 4): events only, at most three, newest first. */
+/* Event feed, top right below the top bar and the zone strip (wireframe note 4): events only, at most three, newest first. */
 .feed {
     position: absolute;
     right: 16px;
-    top: 64px;
+    top: 100px;
     width: 300px;
 }
 

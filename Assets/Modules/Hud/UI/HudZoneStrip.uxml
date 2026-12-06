@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudZoneStrip.uss" />
+    <ui:VisualElement name="zone-strip" class="zone-strip zone-strip--hidden" picking-mode="Ignore" />
+</ui:UXML>

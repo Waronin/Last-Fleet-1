@@ -110,6 +110,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] HudFeed _feed;
         [SerializeField] HudSelectionPanel _selectionPanel;
         [SerializeField] HudQuestPanel _questPanel;
+        [SerializeField] HudZoneStrip _zoneStrip;
         [SerializeField] QuestDirector _quests;
         [Tooltip("Optional. While the end screen is open, the preview takes no input.")]
         [SerializeField] RunEndWindow _runEndWindow;
@@ -193,7 +194,7 @@ namespace LastFleet.GenerationPreview
         {
             if (_galaxyMapView == null || _starSystemView == null || _zoneWorld == null || _environment == null ||
                 _cameraRig == null || _shipRegistry == null || _shipInput == null || _groupInput == null ||
-                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpPanel == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _selectionPanel == null || _questPanel == null || _quests == null ||
+                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpPanel == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _selectionPanel == null || _questPanel == null || _zoneStrip == null || _quests == null ||
                 _refineryPrefab == null || _tankerPrefab == null || _linerPrefab == null || _harvesterPrefab == null || _shuttlePrefab == null ||
                 _cruiserPrefab == null || _fighterPrefab == null)
             {
@@ -284,6 +285,7 @@ namespace LastFleet.GenerationPreview
             _quests.MarkersChanged += RefreshQuestMarkers;
             _topBar.JumpMapRequested += ShowGalaxyMap;
             _fleetRoster.FocusRequested += FocusShip;
+            _zoneStrip.ZoneChosen += ViewZone;
             _fleetRoster.Notice += ShowNotice;
             _selectionPanel.Notice += ShowNotice;
             _contextMenu.Notice += ShowNotice;
@@ -392,6 +394,7 @@ namespace LastFleet.GenerationPreview
             _quests.MarkersChanged -= RefreshQuestMarkers;
             _topBar.JumpMapRequested -= ShowGalaxyMap;
             _fleetRoster.FocusRequested -= FocusShip;
+            _zoneStrip.ZoneChosen -= ViewZone;
             _fleetRoster.Notice -= ShowNotice;
             _selectionPanel.Notice -= ShowNotice;
             _contextMenu.Notice -= ShowNotice;
@@ -788,6 +791,7 @@ namespace LastFleet.GenerationPreview
             _contextMenu.Close();
             _autoEnterZoneIndex = -1;
             Mode = GenerationPreviewMode.GalaxyMap;
+            _zoneStrip.Hide();
             _jumpPanel.ShowPlan(SelectedSystemIndex);
             _shipInput.SetActiveZone(null);
             _starSystemView.SetVisible(false);
@@ -988,6 +992,7 @@ namespace LastFleet.GenerationPreview
             _jumpPanel.HidePlan();
             Mode = GenerationPreviewMode.StarSystem;
             CurrentZone = null;
+            _zoneStrip.Show(CurrentSystem, -1);
             _shipInput.SetActiveZone(null);
             _galaxyMapView.SetVisible(false);
             _starSystemView.SetVisible(true);
@@ -1033,6 +1038,7 @@ namespace LastFleet.GenerationPreview
             _jumpPanel.HidePlan();
             Mode = GenerationPreviewMode.Zone;
             CurrentZone = view;
+            _zoneStrip.Show(CurrentSystem, view.Record.PointOfInterestIndex);
             _lastZone = view;
             _galaxyMapView.SetVisible(false);
             _starSystemView.SetVisible(false);

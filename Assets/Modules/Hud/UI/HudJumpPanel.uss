@@ -1,7 +1,7 @@
-/* The one place for the jump (wireframe note 12): top centre below the top bar. */
+/* The one place for the jump (wireframe note 12): top centre below the top bar and the zone strip. */
 .jump-panel {
     position: absolute;
-    top: 64px;
+    top: 100px;
     left: 50%;
     width: 600px;
     translate: -50% 0;

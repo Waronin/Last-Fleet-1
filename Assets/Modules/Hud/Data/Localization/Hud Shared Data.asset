@@ -199,6 +199,18 @@ MonoBehaviour:
     m_Key: quests.requests
     m_Metadata:
       m_Items: []
+  - m_Id: 1053418248024064
+    m_Key: zone-strip.planet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053418285772800
+    m_Key: zone-strip.moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053418285772801
+    m_Key: zone-strip.new
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

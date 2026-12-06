@@ -10,26 +10,28 @@ using LastFleet.Ships;
 using LastFleet.StarSystem;
 using LastFleet.Zones;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace LastFleet.GenerationPreview
 {
     /// <summary>
-    /// Developer overlay for the generation preview. Uses IMGUI and English text on purpose; only the
-    /// recent player notices are resolved in the selected language. Player-facing UI will use the
-    /// project's UI framework.
+    /// Developer overlay for the generation preview: seeds, zone contents, ship states and the developer keys.
+    /// Uses IMGUI and English text on purpose. Hidden by default; F1 shows or hides it (designer decision
+    /// 2026-12-06), since the player HUD in UI Toolkit now covers what players need.
     /// </summary>
     public sealed class GenerationPreviewOverlay : MonoBehaviour
     {
         const float PanelWidth = 420f;
         const float Margin = 10f;
 
-        // Below the UI Toolkit top bar (56 px) and right of the fleet roster (16 + 300 px).
-        const float TopPixels = 64f;
+        // Below the UI Toolkit top bar and zone strip (100 px) and right of the fleet roster (16 + 300 px).
+        const float TopPixels = 100f;
         const float LeftPixels = 330f;
 
         [SerializeField] GenerationPreviewController _controller;
 
         Vector2 _scrollPosition;
+        bool _isShown;
 
         void Awake()
         {
@@ -40,8 +42,34 @@ namespace LastFleet.GenerationPreview
             }
         }
 
+        void Update()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard == null || !keyboard.f1Key.wasPressedThisFrame)
+            {
+                return;
+            }
+            _isShown = !_isShown;
+            if (!_isShown)
+            {
+                _controller.ShipInput.ClearBlockedScreenArea(this);
+            }
+        }
+
+        void OnDisable()
+        {
+            if (_controller != null)
+            {
+                _controller.ShipInput.ClearBlockedScreenArea(this);
+            }
+        }
+
         void OnGUI()
         {
+            if (!_isShown)
+            {
+                return;
+            }
             float top = TopPixels;
             // IMGUI draws above UI Toolkit, so the overlay moves below the jump panel while that shows.
             if (_controller.JumpPanel.TryGetScreenArea(out Rect jumpPanel))

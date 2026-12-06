@@ -6,7 +6,7 @@
 .quest-panel {
     position: absolute;
     right: 16px;
-    top: 210px;
+    top: 246px;
     flex-direction: row;
     align-items: flex-start;
 }

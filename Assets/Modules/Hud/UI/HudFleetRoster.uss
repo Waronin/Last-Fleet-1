@@ -1,8 +1,8 @@
-/* Left below the top bar, as in the wireframe's quiet phase. */
+/* Left below the top bar and the zone strip, as in the wireframe's quiet phase. */
 .roster {
     position: absolute;
     left: 16px;
-    top: 64px;
+    top: 100px;
     width: 300px;
     max-height: 70%;
     padding: 8px 8px 6px 8px;
