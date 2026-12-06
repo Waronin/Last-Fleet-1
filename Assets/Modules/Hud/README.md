@@ -3,7 +3,8 @@
 Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
 roster (`HudFleetRoster`), the context menu (`HudContextMenu`), the feed (`HudFeed`), the jump panel
 (`HudJumpPanel`), the ship window of the selection (`HudSelectionPanel`), the quest panel (`HudQuestPanel`), the zone strip
-(`HudZoneStrip`) and the module window (`HudModuleWindow`). Other IMGUI panels (dialogue) belong to their own modules; the developer overlay
+(`HudZoneStrip`), the module window (`HudModuleWindow`) and the dialogue window (`HudDialogueWindow`). Other IMGUI panels (run end,
+prologue objective) belong to their own modules; the developer overlay
 (`GenerationPreviewOverlay`) is hidden by default and shown with F1.
 
 ## Top bar (UI Toolkit, migration step 1)
@@ -89,7 +90,7 @@ keeps it right of the object, flips it left at the screen edge and keeps it belo
   scan it while unscanned, else small ships dock).
 - Closes after a verb, on Escape (before Escape leaves the zone or system map), on a click into empty space,
   on a mode switch and when the target is gone. Clicking another object opens its menu instead.
-- Known limit: IMGUI panels (developer overlay, dialogue window) still draw above UI Toolkit, so they can cover
+- Known limit: IMGUI panels (developer overlay, run end window) still draw above UI Toolkit, so they can cover
   the menu until they are migrated.
 - Not yet: the hover tooltip; at most 5 verbs (a stranded, inhabited station can show 6).
 
@@ -258,3 +259,19 @@ replaces `FleetModuleWindow` (FleetModules, removed); the rules stay in `FleetMo
 - With full slots, "Ersetzen" asks which installed module to replace (one button per module, "Zurück" to cancel).
 - Not modal: the game keeps running; the window blocks world clicks behind it. Its old "Schließen" button is
   dropped for the × of the other HUD windows.
+
+## Dialogue window (UI Toolkit, migration step 10)
+
+`HudDialogueWindow` with `UI/HudDialogueWindow.uxml` and `.uss`, bottom centre. It replaces `DialogueWindow`
+(Dialogue, removed); conversations, their queue and deadlines stay in `DialogueService` (Quests README). Designer
+decisions 2026-12-06:
+
+- Bottom centre as before, but down at the screen edge (16 px, like the selection panel). The wireframe's compact
+  radio panel above the roster (note 8) was not taken: the list stays as it is, and the centre stays covered
+  while a conversation is open.
+- The full line always shows; there is no short version to unfold, since nodes have only one text.
+- Head: speaker, and "+n" for conversations waiting behind this one (replaces the line "Weitere Funksprüche").
+- A node with a deadline shows a shrinking bar and "Noch n s, dann: …"; the answer the deadline takes has a blue
+  frame.
+- Answers are buttons only (the number keys select control groups); a node without answers has "Weiter" or
+  "Schließen". The game keeps running; only clicks on the window are kept from the ships.

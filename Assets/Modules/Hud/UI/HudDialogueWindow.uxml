@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudDialogueWindow.uss" />
+    <ui:VisualElement name="dialogue-window" class="dialogue-window dialogue-window--closed">
+        <ui:VisualElement class="dialogue-window__head">
+            <ui:Label name="dialogue-speaker" class="dialogue-window__speaker" />
+            <ui:VisualElement class="hud-spacer" />
+            <ui:Label name="dialogue-waiting" class="dialogue-window__waiting" />
+        </ui:VisualElement>
+        <ui:Label name="dialogue-line" class="dialogue-window__line" />
+        <ui:VisualElement name="dialogue-deadline" class="dialogue-window__deadline">
+            <ui:VisualElement class="dialogue-window__deadline-bar">
+                <ui:VisualElement name="dialogue-deadline-fill" class="dialogue-window__deadline-fill" />
+            </ui:VisualElement>
+            <ui:Label name="dialogue-deadline-text" class="dialogue-window__deadline-text" />
+        </ui:VisualElement>
+        <ui:VisualElement name="dialogue-choices" class="dialogue-window__choices" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -23,10 +23,6 @@ MonoBehaviour:
     m_Key: button.end
     m_Metadata:
       m_Items: []
-  - m_Id: 2088316928
-    m_Key: line.waiting
-    m_Metadata:
-      m_Items: []
   - m_Id: 4455547419570176
     m_Key: line.time-left
     m_Metadata:

@@ -35,7 +35,7 @@ Agreed with the designer on 2026-11-05. Change them only on purpose.
 | `DialogueBuilder` | Dialogue/Model | Writes a script in reading order: `Say(id, speaker, line)`, then `Choice(label, next, consequence)` or `Then(next)`. `Message(speaker, line)` for a single radio call. |
 | `DialogueConversation` | Dialogue/Model | A running conversation: `Continue`, `Choose`. A choice's consequence runs before the next node shows. |
 | `DialogueService` | Dialogue | The shown conversation and a queue of waiting ones. |
-| `DialogueWindow` | Dialogue | IMGUI window in the lower middle. Answers are buttons only, because the number keys select control groups. |
+| `HudDialogueWindow` | Hud | UI Toolkit window at the bottom centre (Hud README). Answers are buttons only, because the number keys select control groups. |
 | `QuestChainDefinition`, `QuestStepDefinition` | Quests/Model | What the author writes: title, objective, failure rule, factory for the step logic (null = written down, not playable yet). |
 | `QuestChain` | Quests/Model | Progress in a run: current step, its system, state, attempt. |
 | `QuestSystemPicker`, `QuestTimer` | Quests/Model | Next-step placement; a countdown on game time. |
@@ -73,7 +73,7 @@ Hooks added to other modules for quests, all generic:
 - `Inspection`: a hail goes to the station's contact while it has something to say, and can be repeated.
 - `Hud`: `HudJumpPanel` names the quest step in the target system (optional reference).
 - `GenerationPreview`: the controller starts Meltdown in `StartNewRun` and calls `SystemEntered` after
-  `ZoneWorld.Show`. The scene builder adds a *Quests* object (dialogue service and window, director, log).
+  `ZoneWorld.Show`. The scene builder adds a *Quests* object (dialogue service, director, request board); the dialogue window is a HUD document.
 
 ## Small quests (station requests)
 
@@ -139,7 +139,7 @@ Newest first.
   quest log behind the end screen. The supernova only matters for the fleet; Pronin ships are not removed.
 - IMGUI panels with lazily created private `GUIStyle` fields need `[NonSerialized]` (see `RunEndWindow`).
 - Steps of a chain are only **saved for the run**. There is no save game yet.
-- The dialogue window is blockout IMGUI with no sound or portraits. The quest log is now the quest panel of the
+- The dialogue window (`HudDialogueWindow`, Hud) is blockout UI Toolkit with no sound or portraits. The quest log is now the quest panel of the
   HUD (`HudQuestPanel`, Hud README), which reads `QuestDirector` and `StationRequestBoard`.
 - `StationHailResponse` still always tells the truth. Lying stations can now be built as an `IStationContact`.
 

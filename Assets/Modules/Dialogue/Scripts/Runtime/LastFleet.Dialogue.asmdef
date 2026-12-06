@@ -3,8 +3,7 @@
     "rootNamespace": "LastFleet.Dialogue",
     "references": [
         "LastFleet.Shared",
-        "LastFleet.Localization",
-        "LastFleet.ShipControl"
+        "LastFleet.Localization"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

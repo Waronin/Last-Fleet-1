@@ -15,7 +15,8 @@
         "LastFleet.FleetModules",
         "LastFleet.Zones",
         "LastFleet.StarSystem",
-        "LastFleet.Inspection"
+        "LastFleet.Inspection",
+        "LastFleet.Dialogue"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

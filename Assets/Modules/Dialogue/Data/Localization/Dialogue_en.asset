@@ -27,11 +27,6 @@ MonoBehaviour:
     m_Localized: Close
     m_Metadata:
       m_Items: []
-  - m_Id: 2088316928
-    m_Localized: 'More calls waiting: {count}'
-    m_Metadata:
-      m_Items:
-      - rid: 5599358745442254922
   - m_Id: 4455547419570176
     m_Localized: '{seconds} s left, then: {choice}'
     m_Metadata:
@@ -45,5 +40,4 @@ MonoBehaviour:
       data:
         m_Entries: 
         m_SharedEntries:
-        - id: 2088316928
         - id: 4455547419570176

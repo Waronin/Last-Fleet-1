@@ -1,0 +1,89 @@
+/* The open conversation: bottom centre as the IMGUI window was, but down at the edge (designer 2026-12-06). */
+.dialogue-window {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    width: 520px;
+    max-height: 45%;
+    translate: -50% 0;
+    padding: 8px 10px 10px 10px;
+    background-color: var(--hud-panel);
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--hud-fleet);
+}
+
+.dialogue-window--closed {
+    display: none;
+}
+
+.dialogue-window__head {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.dialogue-window__speaker {
+    color: var(--hud-fleet);
+    -unity-font-style: bold;
+    font-size: 13px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Conversations waiting behind this one. */
+.dialogue-window__waiting {
+    color: var(--hud-muted);
+    font-size: 12px;
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0;
+}
+
+.dialogue-window__line {
+    color: var(--hud-text);
+    font-size: 13px;
+    white-space: normal;
+    padding: 0;
+    margin: 0;
+}
+
+.dialogue-window__deadline {
+    margin-top: 8px;
+}
+
+.dialogue-window__deadline-bar {
+    height: 6px;
+    border-radius: 3px;
+    background-color: rgb(58, 62, 70);
+    overflow: hidden;
+}
+
+.dialogue-window__deadline-fill {
+    height: 100%;
+    background-color: var(--hud-fleet);
+}
+
+.dialogue-window__deadline-text {
+    color: var(--hud-muted);
+    font-size: 11px;
+    padding: 0;
+    margin: 3px 0 0 0;
+}
+
+.dialogue-window__choices {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.dialogue-window__choice {
+    flex-grow: 1;
+    margin: 0 4px 4px 0;
+    white-space: normal;
+}
+
+/* The answer taken when the deadline runs out. */
+.dialogue-window__choice--default {
+    border-color: var(--hud-fleet);
+}

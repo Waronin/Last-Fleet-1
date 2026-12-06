@@ -12,8 +12,5 @@ namespace LastFleet.Dialogue
 
         /// <summary>{seconds}, {choice} taken when the time runs out</summary>
         public static readonly GameTextKey TimeLeftLine = new GameTextKey(Table, "line.time-left");
-
-        /// <summary>{count}</summary>
-        public static readonly GameTextKey WaitingLine = new GameTextKey(Table, "line.waiting");
     }
 }

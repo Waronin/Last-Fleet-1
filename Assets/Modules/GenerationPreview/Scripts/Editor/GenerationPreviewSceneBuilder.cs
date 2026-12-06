@@ -242,8 +242,7 @@ namespace LastFleet.GenerationPreview.Editor
 
             GameObject questObject = new GameObject("Quests");
             DialogueService dialogue = questObject.AddComponent<DialogueService>();
-            DialogueWindow dialogueWindow = questObject.AddComponent<DialogueWindow>();
-            EditorAssetUtility.SetReferences(dialogueWindow, ("_dialogue", dialogue), ("_shipInput", shipInput));
+            CreateDialogueWindow(dialogue, shipInput);
             DistressCallRadio distressCalls = pursuitObject.AddComponent<DistressCallRadio>();
             EditorAssetUtility.SetReferences(distressCalls, ("_receiver", lateSignals), ("_dialogue", dialogue), ("_scouting", scouting));
             QuestDirector quests = questObject.AddComponent<QuestDirector>();
@@ -379,6 +378,20 @@ namespace LastFleet.GenerationPreview.Editor
             HudModuleWindow window = windowObject.AddComponent<HudModuleWindow>();
             EditorAssetUtility.SetReferences(window, ("_document", document), ("_modules", modules), ("_shipInput", shipInput));
             return window;
+        }
+
+        static void CreateDialogueWindow(DialogueService dialogue, ShipCommandInput shipInput)
+        {
+            GameObject windowObject = new GameObject("HUD Dialogue Window");
+            UIDocument document = windowObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudDialogueWindow.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD dialogue window layout " + HudFolder + "/HudDialogueWindow.uxml is missing.");
+            }
+            HudDialogueWindow window = windowObject.AddComponent<HudDialogueWindow>();
+            EditorAssetUtility.SetReferences(window, ("_document", document), ("_dialogue", dialogue), ("_shipInput", shipInput));
         }
 
         static HudZoneStrip CreateZoneStrip(ShipRegistry fleet, ShipRegistry enemies, ShipCommandInput shipInput, QuestDirector quests)
