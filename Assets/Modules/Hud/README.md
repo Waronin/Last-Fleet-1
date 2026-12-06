@@ -2,8 +2,8 @@
 
 Player HUD, being migrated from IMGUI to UI Toolkit. In UI Toolkit: the top bar (`HudTopBar`), the fleet
 roster (`HudFleetRoster`), the context menu (`HudContextMenu`), the feed (`HudFeed`), the jump panel
-(`HudJumpPanel`), the ship window of the selection (`HudSelectionPanel`), the quest panel (`HudQuestPanel`) and the zone strip
-(`HudZoneStrip`). Other IMGUI panels (dialogue, module window) belong to their own modules; the developer overlay
+(`HudJumpPanel`), the ship window of the selection (`HudSelectionPanel`), the quest panel (`HudQuestPanel`), the zone strip
+(`HudZoneStrip`) and the module window (`HudModuleWindow`). Other IMGUI panels (dialogue) belong to their own modules; the developer overlay
 (`GenerationPreviewOverlay`) is hidden by default and shown with F1.
 
 ## Top bar (UI Toolkit, migration step 1)
@@ -245,3 +245,16 @@ system map and in a zone; hidden on the galaxy map. Roster, feed, jump panel (to
 - The strip replaces the zone list of the developer overlay for players. The overlay (seeds, zone contents, ship
   states, developer keys) stays for development: hidden by default, F1 shows or hides it.
 - Not yet: a minimap, and scrolling when more tabs are revealed than fit in one row (they are cut off on the right).
+
+## Module window (UI Toolkit, migration step 9)
+
+`HudModuleWindow` with `UI/HudModuleWindow.uxml` and `.uss`, centred in the upper screen as the IMGUI window was. It
+replaces `FleetModuleWindow` (FleetModules, removed); the rules stay in `FleetModuleService` (FleetModules README).
+
+- The top bar's module button (slots in use, waiting modules; it stands out while one waits) or U opens it; U,
+  Escape (after the context menu) or its × close it. The preview controller routes U and Escape. A new run closes it.
+- Slots: installed modules with name and effect, free slots in grey. Below, the offer of the waiting module with
+  "Einbauen" per module and "Modul verwerfen".
+- With full slots, "Ersetzen" asks which installed module to replace (one button per module, "Zurück" to cancel).
+- Not modal: the game keeps running; the window blocks world clicks behind it. Its old "Schließen" button is
+  dropped for the × of the other HUD windows.

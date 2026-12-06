@@ -5,8 +5,7 @@
         "LastFleet.Shared",
         "LastFleet.Localization",
         "LastFleet.Ships",
-        "LastFleet.Rewards",
-        "LastFleet.ShipControl"
+        "LastFleet.Rewards"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

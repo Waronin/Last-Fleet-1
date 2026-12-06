@@ -147,10 +147,6 @@ MonoBehaviour:
     m_Key: button.back
     m_Metadata:
       m_Items: []
-  - m_Id: 905523212
-    m_Key: button.close
-    m_Metadata:
-      m_Items: []
   - m_Id: 905523213
     m_Key: hud.button
     m_Metadata:

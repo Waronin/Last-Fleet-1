@@ -40,7 +40,6 @@ namespace LastFleet.FleetModules
         public static readonly GameTextKey ReplaceButton = new GameTextKey(Table, "button.replace");
         public static readonly GameTextKey DiscardButton = new GameTextKey(Table, "button.discard");
         public static readonly GameTextKey BackButton = new GameTextKey(Table, "button.back");
-        public static readonly GameTextKey CloseButton = new GameTextKey(Table, "button.close");
 
         /// <summary>{used}, {slots}</summary>
         public static readonly GameTextKey HudButton = new GameTextKey(Table, "hud.button");

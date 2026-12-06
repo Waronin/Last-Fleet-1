@@ -157,10 +157,6 @@ MonoBehaviour:
     m_Localized: Back
     m_Metadata:
       m_Items: []
-  - m_Id: 905523212
-    m_Localized: Close (U)
-    m_Metadata:
-      m_Items: []
   - m_Id: 905523213
     m_Localized: 'Modules {used}/{slots} [U]'
     m_Metadata:

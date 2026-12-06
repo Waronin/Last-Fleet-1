@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="HudCommon.uss" />
+    <Style src="HudModuleWindow.uss" />
+    <ui:VisualElement name="module-window" class="module-window module-window--closed">
+        <ui:VisualElement class="module-window__head">
+            <ui:Label name="module-window-title" class="module-window__title" />
+            <ui:VisualElement class="hud-spacer" />
+            <ui:Button name="module-window-close" class="module-window__close" text="×" />
+        </ui:VisualElement>
+        <ui:ScrollView class="module-window__scroll">
+            <ui:VisualElement name="module-window-content" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

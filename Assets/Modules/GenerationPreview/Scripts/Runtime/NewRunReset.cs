@@ -1,4 +1,5 @@
 using LastFleet.FleetModules;
+using LastFleet.Hud;
 using LastFleet.Provisions;
 using LastFleet.Rewards;
 using UnityEngine;
@@ -16,7 +17,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] RewardDelivery _rewards;
         [SerializeField] FleetModuleService _fleetModules;
         [Tooltip("Optional.")]
-        [SerializeField] FleetModuleWindow _fleetModuleWindow;
+        [SerializeField] HudModuleWindow _fleetModuleWindow;
         [Tooltip("Optional.")]
         [SerializeField] FleetWaterSupply _water;
 

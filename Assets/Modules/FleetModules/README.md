@@ -14,7 +14,7 @@ Agreed with the designer on 2026-11-17. Change them only on purpose.
 | --- | --- |
 | Slots | **3–5 fleet-wide slots, to be tested.** Set on `FleetModuleService` in the Inspector (`_slotCount`, default **4**). |
 | Getting one | Finds and request rewards still give an **upgrade module** (`ItemKind.UpgradeModule`). Each one offers a **choice of 3** different modules that are not installed yet; the player picks one. |
-| When | The choice **waits**: a notice says a module is ready, the top-middle button shows the count, **U** opens the window. The game keeps running. The offer is rolled once and kept until answered. |
+| When | The choice **waits**: a notice says a module is ready, the module button in the top bar shows the count, **U** opens the window. The game keeps running. The offer is rolled once and kept until answered. |
 | Installing | **Instant and free.** No metal, no engineer time. |
 | Full slots | The new module **replaces** an installed one, which is **destroyed**. No storage, no swapping back. The player may also **discard** a waiting module. |
 | Stacking | A module can be installed only once; shares of the same stat from different modules add up (cargo bays −10 % and plating +30 % hull = +20 %). |
@@ -47,7 +47,7 @@ Hull changes keep a ship's intact share (50 % stays 50 %).
 | `FleetModuleSlots` | FleetModules | Plain slot state: install, replace. |
 | `FleetModuleOffer` | FleetModules | Rolls the 3 offered modules. |
 | `FleetModuleService` | FleetModules | Takes waiting modules from `FleetInventory`, keeps the offer, installs, applies effects, sends notices. |
-| `FleetModuleWindow` | FleetModules | Prototype IMGUI: top-middle button and the window (U / Esc). |
+| `HudModuleWindow` | Hud | The window in UI Toolkit (Hud README: module window); the top bar's module button, U and Esc open and close it. Replaced the IMGUI `FleetModuleWindow` on 2026-12-06. |
 
 ## Open
 

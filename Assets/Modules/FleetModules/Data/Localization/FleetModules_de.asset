@@ -157,10 +157,6 @@ MonoBehaviour:
     m_Localized: "Zur\xFCck"
     m_Metadata:
       m_Items: []
-  - m_Id: 905523212
-    m_Localized: "Schlie\xDFen (U)"
-    m_Metadata:
-      m_Items: []
   - m_Id: 905523213
     m_Localized: 'Module {used}/{slots} [U]'
     m_Metadata:

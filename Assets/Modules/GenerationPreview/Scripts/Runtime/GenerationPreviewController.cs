@@ -111,6 +111,7 @@ namespace LastFleet.GenerationPreview
         [SerializeField] HudSelectionPanel _selectionPanel;
         [SerializeField] HudQuestPanel _questPanel;
         [SerializeField] HudZoneStrip _zoneStrip;
+        [SerializeField] HudModuleWindow _moduleWindow;
         [SerializeField] QuestDirector _quests;
         [Tooltip("Optional. While the end screen is open, the preview takes no input.")]
         [SerializeField] RunEndWindow _runEndWindow;
@@ -194,7 +195,7 @@ namespace LastFleet.GenerationPreview
         {
             if (_galaxyMapView == null || _starSystemView == null || _zoneWorld == null || _environment == null ||
                 _cameraRig == null || _shipRegistry == null || _shipInput == null || _groupInput == null ||
-                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpPanel == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _selectionPanel == null || _questPanel == null || _zoneStrip == null || _quests == null ||
+                _hangarInput == null || _mining == null || _scouting == null || _population == null || _docking == null || _search == null || _rewards == null || _combat == null || _pursuit == null || _lateSignals == null || _proninAttack == null || _fleetJump == null || _jumpPanel == null || _topBar == null || _fleetRoster == null || _contextMenu == null || _feed == null || _selectionPanel == null || _questPanel == null || _zoneStrip == null || _moduleWindow == null || _quests == null ||
                 _refineryPrefab == null || _tankerPrefab == null || _linerPrefab == null || _harvesterPrefab == null || _shuttlePrefab == null ||
                 _cruiserPrefab == null || _fighterPrefab == null)
             {
@@ -481,7 +482,17 @@ namespace LastFleet.GenerationPreview
                 ShowNotice(GameText.Verbatim($"Pursuit countdown and jump drive skipped ahead by {DeveloperPursuitSkipSeconds:0} s."));
             }
 
-            // Escape closes the quest window first, unless the context menu is open, which is closer to the pointer.
+            if (keyboard.uKey.wasPressedThisFrame)
+            {
+                _moduleWindow.Toggle();
+                return;
+            }
+            // Escape closes an open window before it navigates, the context menu first, as it is closest to the pointer.
+            if (keyboard.escapeKey.wasPressedThisFrame && !_contextMenu.IsOpen && _moduleWindow.IsOpen)
+            {
+                _moduleWindow.Close();
+                return;
+            }
             if (keyboard.escapeKey.wasPressedThisFrame && !_contextMenu.IsOpen && _questPanel.IsDetailOpen)
             {
                 _questPanel.CloseDetail();

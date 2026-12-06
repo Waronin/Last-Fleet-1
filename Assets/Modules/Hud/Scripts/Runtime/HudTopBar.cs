@@ -36,7 +36,7 @@ namespace LastFleet.Hud
         [SerializeField] FleetPopulation _population;
         [SerializeField] ShipCommandInput _shipInput;
         [Tooltip("Optional. Without it the top bar shows no module button.")]
-        [SerializeField] FleetModuleWindow _moduleWindow;
+        [SerializeField] HudModuleWindow _moduleWindow;
 
         VisualElement _bar;
         Label _pursuitLabel;

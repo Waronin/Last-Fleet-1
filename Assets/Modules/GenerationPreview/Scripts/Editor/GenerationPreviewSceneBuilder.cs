@@ -214,8 +214,6 @@ namespace LastFleet.GenerationPreview.Editor
 
             HudSelectionPanel selectionPanel = CreateSelectionPanel(shipRegistry, shipInput);
 
-            GameObject supplyBarObject = new GameObject("Supply Bar");
-
             GameObject pursuitObject = new GameObject("Pursuit Clock");
             PursuitClock pursuit = pursuitObject.AddComponent<PursuitClock>();
             LateSignalReceiver lateSignals = pursuitObject.AddComponent<LateSignalReceiver>();
@@ -237,13 +235,7 @@ namespace LastFleet.GenerationPreview.Editor
 
             FleetModuleService fleetModules = shipsObject.AddComponent<FleetModuleService>();
             EditorAssetUtility.SetReferences(fleetModules, ("_fleet", shipRegistry), ("_rewards", rewards));
-            FleetModuleWindow fleetModuleWindow = supplyBarObject.AddComponent<FleetModuleWindow>();
-            SerializedObject moduleWindowData = new SerializedObject(fleetModuleWindow);
-            EditorAssetUtility.FindProperty(moduleWindowData, "_modules").objectReferenceValue = fleetModules;
-            EditorAssetUtility.FindProperty(moduleWindowData, "_shipInput").objectReferenceValue = shipInput;
-            // The UI Toolkit top bar shows the module button.
-            EditorAssetUtility.FindProperty(moduleWindowData, "_showHudButton").boolValue = false;
-            moduleWindowData.ApplyModifiedPropertiesWithoutUndo();
+            HudModuleWindow fleetModuleWindow = CreateModuleWindow(fleetModules, shipInput);
 
             HudTopBar topBar = CreateTopBar(pursuit, fleetJump, mining, water, population, shipInput, fleetModuleWindow);
             HudFleetRoster fleetRoster = CreateFleetRoster(shipRegistry, shipInput);
@@ -285,7 +277,7 @@ namespace LastFleet.GenerationPreview.Editor
                 ("_galaxyMapView", mapView), ("_starSystemView", systemView), ("_zoneWorld", zoneWorld),
                 ("_environment", environment), ("_cameraRig", cameraRig), ("_shipRegistry", shipRegistry),
                 ("_shipInput", shipInput), ("_groupInput", groupInput), ("_hangarInput", hangarInput), ("_mining", mining),
-                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpPanel", jumpPanel), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_feed", feed), ("_selectionPanel", selectionPanel), ("_questPanel", questPanel), ("_zoneStrip", zoneStrip), ("_quests", quests),
+                ("_scouting", scouting), ("_population", population), ("_docking", docking), ("_search", search), ("_rewards", rewards), ("_combat", combat), ("_pursuit", pursuit), ("_lateSignals", lateSignals), ("_proninAttack", proninAttack), ("_fleetJump", fleetJump), ("_jumpPanel", jumpPanel), ("_topBar", topBar), ("_fleetRoster", fleetRoster), ("_contextMenu", contextMenu), ("_feed", feed), ("_selectionPanel", selectionPanel), ("_questPanel", questPanel), ("_zoneStrip", zoneStrip), ("_moduleWindow", fleetModuleWindow), ("_quests", quests),
                 ("_runEndWindow", runEndWindow), ("_water", water), ("_evacuation", evacuation), ("_requests", requests), ("_repairs", repairs), ("_strandedShips", strandedShips), ("_hulkBodies", hulkBodies), ("_abandonedShips", abandonedShips), ("_crewTransfer", crewTransfer), ("_emp", emp), ("_empTargeting", empTargeting), ("_mines", mines), ("_mineTargeting", mineTargeting), ("_fuelReturn", fuelReturn), ("_fleetModules", fleetModules), ("_prologue", prologue),
                 ("_cruiserPrefab", CombatShipPrefabBuilder.LoadOrCreateCruiser()),
                 ("_fighterPrefab", CombatShipPrefabBuilder.LoadOrCreateFighter()),
@@ -327,7 +319,7 @@ namespace LastFleet.GenerationPreview.Editor
         const string HudFolder = "Assets/Modules/Hud/UI";
 
         static HudTopBar CreateTopBar(PursuitClock pursuit, FleetJumpService fleetJump, MiningCoordinator mining, FleetWaterSupply water,
-            FleetPopulation population, ShipCommandInput shipInput, FleetModuleWindow moduleWindow)
+            FleetPopulation population, ShipCommandInput shipInput, HudModuleWindow moduleWindow)
         {
             GameObject topBarObject = new GameObject("HUD Top Bar");
             UIDocument document = topBarObject.AddComponent<UIDocument>();
@@ -372,6 +364,21 @@ namespace LastFleet.GenerationPreview.Editor
             HudFeed feed = feedObject.AddComponent<HudFeed>();
             EditorAssetUtility.SetReferences(feed, ("_document", document), ("_shipInput", shipInput));
             return feed;
+        }
+
+        static HudModuleWindow CreateModuleWindow(FleetModuleService modules, ShipCommandInput shipInput)
+        {
+            GameObject windowObject = new GameObject("HUD Module Window");
+            UIDocument document = windowObject.AddComponent<UIDocument>();
+            document.panelSettings = LoadOrCreateHudPanelSettings();
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(HudFolder + "/HudModuleWindow.uxml");
+            if (document.visualTreeAsset == null)
+            {
+                throw new System.InvalidOperationException("The HUD module window layout " + HudFolder + "/HudModuleWindow.uxml is missing.");
+            }
+            HudModuleWindow window = windowObject.AddComponent<HudModuleWindow>();
+            EditorAssetUtility.SetReferences(window, ("_document", document), ("_modules", modules), ("_shipInput", shipInput));
+            return window;
         }
 
         static HudZoneStrip CreateZoneStrip(ShipRegistry fleet, ShipRegistry enemies, ShipCommandInput shipInput, QuestDirector quests)
