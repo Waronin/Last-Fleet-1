@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 842608640
-    m_Localized: Admiral Voss, cruiser
+    m_Localized: Admiral Hawke, cruiser
     m_Metadata:
       m_Items: []
   - m_Id: 850997248
@@ -40,7 +40,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 850997251
-    m_Localized: Admiral Voss here. My cruiser and its fighters have joined you. From now on the Pronin are on our heels; do not stay anywhere too long.
+    m_Localized: Admiral Hawke here. My cruiser and its fighters have joined you. From now on the Pronin are on our heels; do not stay anywhere too long.
     m_Metadata:
       m_Items: []
   - m_Id: 850997252
@@ -92,7 +92,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 850997264
-    m_Localized: 'Admiral Voss, cruiser. We heard your call and jumped after you. My fighters are yours: select them in the squad list and launch them with L.'
+    m_Localized: 'Admiral Hawke, cruiser. We heard your call and jumped after you. My fighters are yours: select them in the squad list and launch them with L.'
     m_Metadata:
       m_Items: []
   - m_Id: 850997265

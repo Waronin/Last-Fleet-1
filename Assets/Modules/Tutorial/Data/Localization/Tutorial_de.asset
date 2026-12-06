@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 842608640
-    m_Localized: Admiral Voss, Kreuzer
+    m_Localized: Admiral Hawke, Kreuzer
     m_Metadata:
       m_Items: []
   - m_Id: 850997248
@@ -40,7 +40,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 850997251
-    m_Localized: "Hier Admiral Voss. Mein Kreuzer und seine J\xE4ger haben sich euch angeschlossen. Ab jetzt sind uns die Pronin auf den Fersen; bleibt nirgends zu lange."
+    m_Localized: "Hier Admiral Hawke. Mein Kreuzer und seine J\xE4ger haben sich euch angeschlossen. Ab jetzt sind uns die Pronin auf den Fersen; bleibt nirgends zu lange."
     m_Metadata:
       m_Items: []
   - m_Id: 850997252
@@ -92,7 +92,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 850997264
-    m_Localized: "Hier Admiral Voss, Kreuzer. Wir haben euren Ruf geh\xF6rt und sind euch nachgesprungen. Meine J\xE4ger geh\xF6ren dir: W\xE4hle sie in der Staffelliste aus und starte sie mit L."
+    m_Localized: "Hier Admiral Hawke, Kreuzer. Wir haben euren Ruf geh\xF6rt und sind euch nachgesprungen. Meine J\xE4ger geh\xF6ren dir: W\xE4hle sie in der Staffelliste aus und starte sie mit L."
     m_Metadata:
       m_Items: []
   - m_Id: 850997265

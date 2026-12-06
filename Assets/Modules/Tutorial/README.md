@@ -29,9 +29,9 @@ Agreed with the designer on 2026-11-17. Change them only on purpose.
 | 4 | Ellis | Send harvesters to mine | a harvester's mining loop is active |
 | 5 | Ellis | Deliver the first load | fuel, metal or water rose above the amount at the step's start |
 | 6 | Ellis | Recall the small ships | 20 s pass; **3 Pronin fighters** jump in at the jump point zone when the step begins |
-| 7 | Admiral Voss (cruiser) | Launch the cruiser's fighters | a fighter of the fleet is out of its hangar; the cruiser with two squads of 4 fighters jumps in when the step begins |
-| 8 | Voss | Destroy the Pronin fighters | none of the raid's fighters is left |
-| 9 | Voss | Jump to another system | the fleet jumped; the drive is released when the step begins |
+| 7 | Admiral Hawke (cruiser) | Launch the cruiser's fighters | a fighter of the fleet is out of its hangar; the cruiser with two squads of 4 fighters jumps in when the step begins |
+| 8 | Hawke | Destroy the Pronin fighters | none of the raid's fighters is left |
+| 9 | Hawke | Jump to another system | the fleet jumped; the drive is released when the step begins |
 
 After the jump Ellis says the clock is running now.
 

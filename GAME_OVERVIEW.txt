@@ -666,7 +666,7 @@ Im Nahduell braucht ein Jäger etwa 7,5 s für einen Pronin-Jäger, umgekehrt si
   4. Harvester zum Abbau schicken.
   5. Die erste Ladung abliefern.
   6. Die kleinen Schiffe zurückrufen: **3 Pronin-Jäger** springen am Sprungpunkt ein.
-  7. Admiral Voss: Der **Kreuzer** mit zwei Jägerstaffeln kommt 20 s später an, die Jäger starten.
+  7. Admiral Hawke: Der **Kreuzer** mit zwei Jägerstaffeln kommt 20 s später an, die Jäger starten.
   8. Die Pronin-Jäger zerstören.
   9. In ein anderes System springen. Der Antrieb ist jetzt frei und sofort bereit.
 - Bis zum Kampf fliegt nur die zivile Flotte, das Militär kommt erst in Schritt 7 dazu.

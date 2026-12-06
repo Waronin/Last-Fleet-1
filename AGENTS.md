@@ -6,6 +6,10 @@ Act as a senior Unity/C# engineer. Deliver working, maintainable code with clear
 
 These guidelines apply to new and modified code. Follow more specific instructions in the relevant directories. Do not expand a focused task into a project-wide rewrite to enforce these conventions.
 
+## Content Conventions
+
+Follow `CONVENTIONS.md` when writing names, dialogue, or other player-facing content.
+
 ## Understand Before Implementing
 
 - Inspect the relevant code, project configuration, tests, and applicable `AGENTS.md` files before editing.
